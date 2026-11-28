@@ -167,9 +167,7 @@ class const CheckInTrendsLineChart({
                 DateFormat('MMM d').format(date),
                 style: EText.body.small.secondary
                     .size(9)
-                    .copyWith(
-                      color: Colors.white.withValues(alpha: 0.7),
-                    ),
+                    .copyWith(color: Colors.white.withValues(alpha: 0.7)),
               ),
             );
           }
@@ -194,9 +192,7 @@ class const CheckInTrendsLineChart({
               '$v',
               style: EText.body.small.secondary
                   .size(9)
-                  .copyWith(
-                    color: Colors.white.withValues(alpha: 0.7),
-                  ),
+                  .copyWith(color: Colors.white.withValues(alpha: 0.7)),
             ),
           );
         },

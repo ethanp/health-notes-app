@@ -20,8 +20,10 @@ class const SymptomSuggestion({
           );
 
   @override
-  int get hashCode =>
-      SymptomNormalizer.pipeJoinedNormalizedPair(majorComponent, minorComponent).hashCode;
+  int get hashCode => SymptomNormalizer.pipeJoinedNormalizedPair(
+    majorComponent,
+    minorComponent,
+  ).hashCode;
 
   @override
   String toString() {

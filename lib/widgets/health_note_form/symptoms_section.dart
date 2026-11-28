@@ -239,7 +239,12 @@ class const SymptomsSection({
             .toggleMajorPin(component.normalizedName);
       },
       onCreate: (name) {
-        onUpdate(index, majorComponent: name, minorComponent: '');
+        onUpdate(
+          index,
+          majorComponent: name,
+          minorComponent: '',
+          conditionId: '',
+        );
       },
     );
   }
@@ -272,7 +277,7 @@ class const SymptomsSection({
       onSelect: (name) {
         onUpdate(index, minorComponent: name);
         if (componentIndex == null) return;
-        _autoLinkCondition(
+        _applyPairDefaults(
           ref,
           index,
           symptom.majorComponent,
@@ -290,7 +295,7 @@ class const SymptomsSection({
             );
       },
       onCreate: (name) {
-        onUpdate(index, minorComponent: name);
+        onUpdate(index, minorComponent: name, conditionId: '');
       },
     );
   }
@@ -304,7 +309,7 @@ class const SymptomsSection({
   ) {
     final defaultMinor = componentIndex.getDefaultMinor(majorName) ?? '';
     onUpdate(index, minorComponent: defaultMinor);
-    _autoLinkCondition(
+    _applyPairDefaults(
       ref,
       index,
       majorName,
@@ -314,7 +319,7 @@ class const SymptomsSection({
     );
   }
 
-  void _autoLinkCondition(
+  void _applyPairDefaults(
     WidgetRef ref,
     int index,
     String majorName,
@@ -322,14 +327,12 @@ class const SymptomsSection({
     SymptomComponentIndex componentIndex,
     Set<String> activeConditionIds,
   ) {
-    final conditionId = componentIndex.getAutoLinkedCondition(
+    final defaultConditionId = componentIndex.getDefaultConditionId(
       majorName,
       minorName,
       activeConditionIds,
     );
-    if (conditionId != null) {
-      onUpdate(index, conditionId: conditionId);
-    }
+    onUpdate(index, conditionId: defaultConditionId ?? '');
 
     final defaultSeverity = componentIndex.getDefaultSeverity(
       majorName,
@@ -419,10 +422,7 @@ class const SymptomsSection({
               children: [
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.m),
-                  child: Text(
-                    'Link to Condition',
-                    style: EText.headline.small,
-                  ),
+                  child: Text('Link to condition', style: EText.sectionTitle),
                 ),
                 ...activeConditions.map(
                   (condition) => ListTile(

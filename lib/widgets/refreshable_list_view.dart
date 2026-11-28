@@ -31,7 +31,7 @@ class const RefreshableListView<T>({
     final EdgeInsets resolved = (padding ?? EdgeInsets.zero).resolve(
       Directionality.of(context),
     );
-    return ETabBarOverlay.paddingOf(context, contentPadding: resolved);
+    return resolved.plusBottomInset(context);
   }
 
   Widget sliverList() {

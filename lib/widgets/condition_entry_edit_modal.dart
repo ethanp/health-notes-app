@@ -72,7 +72,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Edit Entry', style: EText.headline.small),
+            Text('Edit entry', style: EText.sectionTitle),
             VSpace.xs,
             Text(
               DateFormat('EEEE, MMMM d, y').format(widget.entry.entryDate),

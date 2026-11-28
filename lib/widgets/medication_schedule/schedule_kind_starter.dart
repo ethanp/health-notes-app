@@ -10,9 +10,9 @@ class const ScheduleKindStarter({
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: ETabBarOverlay.paddingOf(context),
+      padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
-        Text('What kind of course?', style: EText.headline.small),
+        Text('What kind of course?', style: EText.sectionTitle),
         VSpace.m,
         ScheduleKindStarterCard(
           title: 'Taper',
@@ -47,7 +47,7 @@ class const ScheduleKindStarterCard({
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: EText.label.large.primary),
+                Text(title, style: EText.cardTitle),
                 VSpace.s,
                 Text(caption, style: EText.body.medium.tertiary),
               ],

@@ -34,7 +34,7 @@ class const ScheduleCard({
             Expanded(
               child: Text(
                 schedule.medicationName.display,
-                style: EText.label.large.primary,
+                style: EText.cardTitle,
               ),
             ),
             HSpace.s,

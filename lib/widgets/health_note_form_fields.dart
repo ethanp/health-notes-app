@@ -164,7 +164,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
     );
 
     return ListView(
-      padding: ETabBarOverlay.paddingOf(context),
+      padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
         VSpace.s,
         DateTimeSection(

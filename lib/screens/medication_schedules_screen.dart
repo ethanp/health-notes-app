@@ -103,7 +103,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: ETabBarOverlay.paddingOf(context),
+        padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           ..._section(context, title: 'Active', schedules: active),
           if (active.isNotEmpty && ended.isNotEmpty) VSpace.l,
@@ -120,7 +120,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
   }) {
     if (schedules.isEmpty) return [];
     return [
-      Text(title, style: EText.label.large.primary),
+      Text(title, style: EText.sectionTitle),
       VSpace.s,
       ...schedules.map(
         (schedule) => ScheduleCard(

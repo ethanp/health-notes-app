@@ -72,7 +72,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: ETabBarOverlay.paddingOf(context),
+        padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           nameSection(),
           VSpace.l,

@@ -66,7 +66,7 @@ class _FilterModalState() extends State<FilterModal> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Filter by Date', style: EText.headline.small),
+          Text('Filter by date', style: EText.sectionTitle),
           VSpace.m,
           Row(
             children: [
@@ -122,7 +122,7 @@ class _FilterModalState() extends State<FilterModal> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Filter by Drug', style: EText.headline.small),
+          Text('Filter by drug', style: EText.sectionTitle),
           VSpace.m,
           if (widget.availableDrugs.isEmpty)
             Text('No drugs recorded yet', style: EText.body.medium.tertiary)
@@ -159,7 +159,7 @@ class _FilterModalState() extends State<FilterModal> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Select Date', style: EText.headline.small),
+              Text('Select date', style: EText.sectionTitle),
               IconButton(
                 tooltip: 'Close date picker',
                 onPressed: () => setState(() => _isDatePickerVisible = false),

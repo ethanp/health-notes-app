@@ -81,10 +81,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            widget.date.weekdayMonthDayYear,
-            style: EText.headline.small.primary,
-          ),
+          Text(widget.date.weekdayMonthDayYear, style: EText.sectionTitle),
           IconButton(
             tooltip: 'Close',
             onPressed: () => Navigator.of(context).pop(),
@@ -116,7 +113,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(checkIn.metricName, style: EText.label.large.primary),
+                    Text(checkIn.metricName, style: EText.cardTitle),
                     VSpace.xs,
                     Text(
                       checkIn.dateTime.hourMinuteAmPm,
@@ -153,7 +150,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
 
     return ListView.builder(
       controller: scrollController,
-      padding: ETabBarOverlay.paddingOf(context),
+      padding: ELayout.pagePadding.plusBottomInset(context),
       itemCount: checkInsForDate.length,
       itemBuilder: (context, index) {
         return checkInItem(checkInsForDate[index]);

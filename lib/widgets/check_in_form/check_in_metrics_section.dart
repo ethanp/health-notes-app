@@ -16,7 +16,7 @@ class const CheckInMetricsSection({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Your Ratings', style: EText.headline.small),
+          Text('Your ratings', style: EText.sectionTitle),
           VSpace.m,
           ...selectedMetrics.entries.map(_metricRatingSelector),
         ],
@@ -142,11 +142,7 @@ class const CheckInMetricsErrorState({
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
-            Icons.warning_amber,
-            size: 48,
-            color: EColors.danger,
-          ),
+          const Icon(Icons.warning_amber, size: 48, color: EColors.danger),
           VSpace.m,
           Text('Failed to load metrics', style: EText.headline.small),
           VSpace.s,
@@ -156,10 +152,7 @@ class const CheckInMetricsErrorState({
             textAlign: TextAlign.center,
           ),
           VSpace.m,
-          FilledButton(
-            onPressed: onRetry,
-            child: const Text('Retry'),
-          ),
+          FilledButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),
     );

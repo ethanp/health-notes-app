@@ -153,15 +153,12 @@ class _MedicationScheduleFormState()
   }
 
   EdgeInsets get _editorPadding {
-    return ETabBarOverlay.paddingOf(
-      context,
-      contentPadding: EdgeInsets.fromLTRB(
-        AppSpacing.m,
-        AppSpacing.m,
-        AppSpacing.m,
-        AppSpacing.l,
-      ),
-    );
+    return EdgeInsets.fromLTRB(
+      AppSpacing.m,
+      AppSpacing.m,
+      AppSpacing.m,
+      AppSpacing.l,
+    ).plusBottomInset(context);
   }
 
   Widget _startDateRow() {

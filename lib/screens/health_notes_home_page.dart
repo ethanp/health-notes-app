@@ -31,6 +31,7 @@ class _HealthNotesHomePageState()
     extends ConsumerState<HealthNotesHomePage>
     with TickerProviderStateMixin {
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _historyScrollController = ScrollController();
   String _searchQuery = '';
   DateTime? _selectedDate;
   DrugName? _selectedDrug;
@@ -56,6 +57,7 @@ class _HealthNotesHomePageState()
   @override
   void dispose() {
     _searchController.dispose();
+    _historyScrollController.dispose();
     _animationController.dispose();
     super.dispose();
   }
@@ -73,9 +75,7 @@ class _HealthNotesHomePageState()
 
   void navigateToView(HealthNote note) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => HealthNoteViewScreen(note: note),
-      ),
+      MaterialPageRoute<void>(builder: (_) => HealthNoteViewScreen(note: note)),
     );
   }
 
@@ -290,21 +290,20 @@ class _HealthNotesHomePageState()
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverFillRemaining(
-          hasScrollBody: false,
-          child: AnimatedWelcomeCard(
-            title: 'Welcome to Health Notes',
-            message:
-                'Start tracking your health journey by adding your first note',
-            icon: Icons.favorite,
-            iconColor: EColors.accent,
-            action: FilledButton.icon(
-              onPressed: showAddNoteModal,
-              icon: const Icon(Icons.add),
-              label: const Text('Add First Note'),
+            hasScrollBody: false,
+            child: AnimatedWelcomeCard(
+              title: 'Welcome to Health Notes',
+              message: 'Start tracking your health journey by adding your first note',
+              icon: Icons.favorite,
+              iconColor: EColors.accent,
+              action: FilledButton.icon(
+                onPressed: showAddNoteModal,
+                icon: const Icon(Icons.add),
+                label: const Text('Add First Note'),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
       ),
     );
   }
@@ -321,12 +320,25 @@ class _HealthNotesHomePageState()
       return visibleNotes.isNotEmpty;
     }).toList();
 
-    return RefreshableListView<GroupedHealthNotes>(
-      onReloadRequested: () async {
-        await ref.read(healthNotesProvider.notifier).refreshNotes();
-      },
-      items: visibleGroups,
-      itemBuilder: (group) => groupedNotesSection(group, filteredNoteIds),
+    return EHistoryDateScrubber(
+      days: visibleGroups.mapL(
+        (group) => EHistoryDateScrubberDay(
+          date: group.date,
+          itemCount: group.notes
+              .where((note) => filteredNoteIds.contains(note.id))
+              .length,
+        ),
+      ),
+      scrollController: _historyScrollController,
+      child: RefreshableListView<GroupedHealthNotes>(
+        controller: _historyScrollController,
+        primary: false,
+        onReloadRequested: () async {
+          await ref.read(healthNotesProvider.notifier).refreshNotes();
+        },
+        items: visibleGroups,
+        itemBuilder: (group) => groupedNotesSection(group, filteredNoteIds),
+      ),
     );
   }
 
@@ -377,11 +389,7 @@ class _HealthNotesHomePageState()
       ),
       alignment: Alignment.centerRight,
       padding: const EdgeInsets.only(right: AppSpacing.l),
-      child: const Icon(
-        Icons.delete,
-        color: Colors.white,
-        size: 30,
-      ),
+      child: const Icon(Icons.delete, color: Colors.white, size: 30),
     );
   }
 

@@ -75,7 +75,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
         VSpace.m,
         _grabber(),
         VSpace.m,
-        Text(widget.title, style: EText.headline.small),
+        Text(widget.title, style: EText.sectionTitle),
         if (widget.subtitle != null) ...[
           VSpace.xs,
           Text(widget.subtitle!, style: EText.body.small),

@@ -93,7 +93,7 @@ class _AppliedToolPickerSheetState()
     return paddingHorizontal(
       Row(
         children: [
-          Expanded(child: Text('Select a tool', style: EText.headline.small)),
+          Expanded(child: Text('Select a tool', style: EText.sectionTitle)),
           IconButton(
             tooltip: 'Close',
             onPressed: () => Navigator.of(context).pop(),

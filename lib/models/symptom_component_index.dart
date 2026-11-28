@@ -52,21 +52,30 @@ class SymptomComponentIndex({
   }
 
   int getDefaultSeverity(String majorName, String minorName) {
-    final key = SymptomNormalizer.pipeJoinedNormalizedPair(majorName, minorName);
+    final key = SymptomNormalizer.pipeJoinedNormalizedPair(
+      majorName,
+      minorName,
+    );
     return _pairSeverities[key] ?? 5;
   }
 
-  String? getAutoLinkedCondition(
+  /// The condition the newest note with this symptom pair was linked to, or
+  /// null when that newest use had no condition or the condition is no longer
+  /// active. Older uses are ignored: removing the link on the newest note
+  /// means the pair no longer defaults to one.
+  String? getDefaultConditionId(
     String majorName,
     String minorName,
     Set<String> activeConditionIds,
   ) {
-    final key = SymptomNormalizer.pipeJoinedNormalizedPair(majorName, minorName);
-    final conditionId = _pairConditions[key];
-    if (conditionId != null && activeConditionIds.contains(conditionId)) {
-      return conditionId;
-    }
-    return null;
+    final key = SymptomNormalizer.pipeJoinedNormalizedPair(
+      majorName,
+      minorName,
+    );
+    final newestConditionId = _pairConditions[key];
+    if (newestConditionId == null) return null;
+    if (!activeConditionIds.contains(newestConditionId)) return null;
+    return newestConditionId;
   }
 
   bool get isEmpty => _majorComponents.isEmpty;

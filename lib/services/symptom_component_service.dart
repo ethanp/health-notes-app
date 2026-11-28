@@ -60,11 +60,15 @@ class SymptomComponentService() {
               .update(normalizedMinor, (c) => c + 1, ifAbsent: () => 1);
         }
 
-        final pairKey = SymptomNormalizer.pipeJoinedNormalizedPair(major, minor);
+        final pairKey = SymptomNormalizer.pipeJoinedNormalizedPair(
+          major,
+          minor,
+        );
         pairSeverities.putIfAbsent(pairKey, () => symptom.severityLevel);
-        if (symptom.hasLinkedCondition) {
-          pairConditions.putIfAbsent(pairKey, () => symptom.conditionId!);
-        }
+        pairConditions.putIfAbsent(
+          pairKey,
+          () => symptom.hasLinkedCondition ? symptom.conditionId! : '',
+        );
       }
     }
 

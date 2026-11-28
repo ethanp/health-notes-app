@@ -30,8 +30,9 @@ class const HealthNotesActivityCalendar({
           date: date,
           quantity: count,
           scale: scale,
-          caption: (quantity) =>
-              quantity == 0 ? 'No notes' : '$quantity note${quantity == 1 ? '' : 's'}',
+          caption: (quantity) => quantity == 0
+              ? 'No notes'
+              : '$quantity note${quantity == 1 ? '' : 's'}',
         );
       },
       quantityOn: (date) => activityData[date.startOfDay] ?? 0,

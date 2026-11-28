@@ -21,13 +21,11 @@ class const ConditionBadge({required final String conditionId})
         if (condition == null) return const SizedBox.shrink();
 
         return GestureDetector(
-          onTap: () =>
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      ConditionDetailScreen(conditionId: conditionId),
-                ),
-              ),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => ConditionDetailScreen(conditionId: conditionId),
+            ),
+          ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: AppComponents.tintedSolidDecoration(

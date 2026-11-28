@@ -30,7 +30,7 @@ class const AppliedToolsSection({
 
   Widget _header(BuildContext context) {
     return ESectionHeader(
-      title: 'Applied Tools',
+      title: 'Applied tools',
       trailing: isEditable
           ? IconButton(
               tooltip: 'Add tool',
@@ -78,7 +78,7 @@ class const AppliedToolsSection({
         children: [
           Row(
             children: [
-              Expanded(child: Text(tool.toolName, style: EText.label.large)),
+              Expanded(child: Text(tool.toolName, style: EText.cardTitle)),
               IconButton(
                 tooltip: 'Remove tool',
                 onPressed: () => onRemove(index),

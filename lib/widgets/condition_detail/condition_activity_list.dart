@@ -21,7 +21,7 @@ class const ConditionActivityList({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ESectionHeader(title: 'Daily Entries'),
+        ESectionHeader(title: 'Daily entries'),
         VSpace.s,
         ConditionEntriesList(
           entries: entries,
@@ -30,7 +30,7 @@ class const ConditionActivityList({
         ),
         if (linkedSymptoms.isNotEmpty) ...[
           VSpace.l,
-          ESectionHeader(title: 'Linked Symptoms'),
+          ESectionHeader(title: 'Linked symptoms'),
           VSpace.s,
           ConditionLinkedSymptoms(linkedSymptoms: linkedSymptoms),
         ],
@@ -114,11 +114,7 @@ class const ConditionEntryCard({
               const Spacer(),
               ConditionSeverityIndicator(severity: entry.severity),
               HSpace.s,
-              Icon(
-                Icons.chevron_right,
-                size: 14,
-                color: EColors.textMuted,
-              ),
+              Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),
         ),

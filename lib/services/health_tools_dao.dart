@@ -34,9 +34,10 @@ class HealthToolsDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> deleteCategory(String id) async {
-    await _localDatabase.execute('DELETE FROM health_tools WHERE category_id = ?', [
-      id,
-    ]);
+    await _localDatabase.execute(
+      'DELETE FROM health_tools WHERE category_id = ?',
+      [id],
+    );
     await _localDatabase.execute(
       'DELETE FROM health_tool_categories WHERE id = ?',
       [id],

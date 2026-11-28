@@ -160,7 +160,9 @@ Future<void> importLegacySqliteIfNeeded(PowerSyncDatabase database) async {
 
 Future<bool> _powerSyncHasAnyRows(PowerSyncDatabase database) async {
   for (final table in _productTables) {
-    final existing = await database.getOptional('SELECT id FROM $table LIMIT 1');
+    final existing = await database.getOptional(
+      'SELECT id FROM $table LIMIT 1',
+    );
     if (existing != null) return true;
   }
   return false;

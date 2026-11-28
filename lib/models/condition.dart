@@ -23,9 +23,7 @@ abstract class Condition with _$Condition {
     @Default(ConditionStatus.active)
     ConditionStatus status,
     @JsonKey(name: 'color_value') @Default(0xFFE57373) int colorValue,
-    @JsonKey(name: 'icon_code_point')
-    @Default(0xf584)
-    int iconCodePoint,
+    @JsonKey(name: 'icon_code_point') @Default(0xf584) int iconCodePoint,
     @Default('') String notes,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,

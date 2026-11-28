@@ -19,18 +19,67 @@ class const DateTimeSection({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Date & Time', style: EText.headline.small),
+          Text('Date & time', style: EText.sectionTitle),
           VSpace.m,
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.calendar_today),
-            title: Text(
-              DateFormat('EEEE, MMMM d, yyyy').format(selectedDateTime),
-            ),
-            subtitle: Text(DateFormat('h:mm a').format(selectedDateTime)),
-            onTap: () => _pickDateTime(context),
+          Row(
+            children: [
+              Expanded(
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.calendar_today),
+                  title: Text(
+                    DateFormat('EEEE, MMMM d, yyyy').format(selectedDateTime),
+                  ),
+                  subtitle: Text(DateFormat('h:mm a').format(selectedDateTime)),
+                  onTap: () => _pickDateTime(context),
+                ),
+              ),
+              _timeShiftButtons(),
+            ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _timeShiftButtons() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _timeShiftButton('+1hr', const Duration(hours: 1)),
+            _timeShiftButton('+15min', const Duration(minutes: 15)),
+          ],
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _timeShiftButton('-1hr', const Duration(hours: -1)),
+            _timeShiftButton('-15min', const Duration(minutes: -15)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// Disabled when the shift would land after now: a note can't be in the future.
+  Widget _timeShiftButton(String label, Duration shift) {
+    final DateTime shiftedDateTime = selectedDateTime.add(shift);
+    return SizedBox(
+      width: 64,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          minimumSize: const Size(0, 30),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.compact,
+        ),
+        onPressed: shiftedDateTime.isAfter(DateTime.now())
+            ? null
+            : () => onDateTimeChanged(shiftedDateTime),
+        child: Text(label),
       ),
     );
   }

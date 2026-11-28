@@ -22,7 +22,7 @@ class const ConditionStatisticsSection({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Statistics', style: EText.label.large.primary),
+          Text('Statistics', style: EText.sectionTitle),
           VSpace.m,
           Row(
             children: [

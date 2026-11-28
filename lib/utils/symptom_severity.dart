@@ -39,8 +39,7 @@ class SymptomSeverity() {
     return captions[severity] ?? 'Unknown severity';
   }
 
-  static bool isValid(int severity) =>
-      severity >= min && severity <= max;
+  static bool isValid(int severity) => severity >= min && severity <= max;
 
   static Color fourBucketGreenYellowOrangeRed(int severity) {
     if (severity <= 3) return EColors.success;
@@ -50,8 +49,6 @@ class SymptomSeverity() {
   }
 
   static String displayDigit(int severity) {
-    return isValid(severity) || severity == 0
-        ? severity.toString()
-        : 'Unknown';
+    return isValid(severity) || severity == 0 ? severity.toString() : 'Unknown';
   }
 }

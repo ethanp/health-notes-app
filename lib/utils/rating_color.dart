@@ -56,12 +56,7 @@ class RatingColor() {
     switch (type) {
       case MetricType.lowerIsBetter:
       case MetricType.higherIsBetter:
-        return [
-          0.0,
-          0.5 * kChartPlotAreaRatio,
-          1.0 * kChartPlotAreaRatio,
-          1.0,
-        ];
+        return [0.0, 0.5 * kChartPlotAreaRatio, 1.0 * kChartPlotAreaRatio, 1.0];
       case MetricType.middleIsBest:
         return [
           0.0,

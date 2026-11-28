@@ -46,7 +46,7 @@ class const LibraryScreen() extends ConsumerWidget {
         onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: ETabBarOverlay.paddingOf(context),
+          padding: ELayout.pagePadding.plusBottomInset(context),
           itemCount: LibrarySlot.values.length,
           separatorBuilder: (_, _) => VSpace.s,
           itemBuilder: (context, slotIndex) {
@@ -101,7 +101,7 @@ class const _LibrarySlotRow({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(slot.label, style: EText.label.large.primary),
+        Text(slot.label, style: EText.cardTitle),
         VSpace.xs,
         Text(slot.subtitle, style: EText.body.small.tertiary),
       ],

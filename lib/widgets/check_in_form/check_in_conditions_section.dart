@@ -48,7 +48,7 @@ class const CheckInConditionsSection({
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text('Active Conditions', style: EText.headline.small),
+        Text('Active conditions', style: EText.sectionTitle),
         TextButton.icon(
           onPressed: onAddCondition,
           icon: const Icon(Icons.add, size: 18),
@@ -123,10 +123,7 @@ class const CheckInConditionEntryCard({
       decoration: BoxDecoration(
         color: EColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.small),
-        border: Border.all(
-          color: draft.color.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        border: Border.all(color: draft.color.withValues(alpha: 0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,16 +153,10 @@ class const CheckInConditionEntryCard({
             radius: 14,
             borderWidth: 0,
           ),
-          child: Icon(
-            Icons.healing,
-            size: 14,
-            color: draft.color,
-          ),
+          child: Icon(Icons.healing, size: 14, color: draft.color),
         ),
         HSpace.s,
-        Expanded(
-          child: Text(draft.conditionName, style: EText.label.large.primary),
-        ),
+        Expanded(child: Text(draft.conditionName, style: EText.cardTitle)),
         IconButton(
           tooltip: 'Remove condition',
           onPressed: onRemoved,

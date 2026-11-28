@@ -39,11 +39,7 @@ class const ToolNoteCard({
                     VSpace.xs,
                     Row(
                       children: [
-                        Icon(
-                          Icons.build,
-                          size: 14,
-                          color: EColors.accent,
-                        ),
+                        Icon(Icons.build, size: 14, color: EColors.accent),
                         HSpace.xs,
                         Text(
                           appliedTool.toolName,
@@ -73,11 +69,7 @@ class const ToolNoteCard({
                 ),
               ),
               HSpace.s,
-              Icon(
-                Icons.chevron_right,
-                size: 14,
-                color: EColors.textMuted,
-              ),
+              Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),
         ),

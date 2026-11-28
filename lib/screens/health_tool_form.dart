@@ -66,7 +66,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: ETabBarOverlay.paddingOf(context),
+          padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
             VSpace.m,
@@ -84,7 +84,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tool Name', style: EText.headline.small),
+          Text('Tool name', style: EText.sectionTitle),
           VSpace.m,
           TextField(
             controller: _nameController,
@@ -110,7 +110,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Description', style: EText.headline.small),
+          Text('Description', style: EText.sectionTitle),
           VSpace.s,
           Text(
             'Describe what this tool is and how to use it',
@@ -143,7 +143,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Category', style: EText.headline.small),
+          Text('Category', style: EText.sectionTitle),
           VSpace.m,
           categoriesAsync.when(
             data: (categories) => categoryContent(categories),

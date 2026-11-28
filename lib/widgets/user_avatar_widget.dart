@@ -45,11 +45,7 @@ class const UserAvatarWidget({
         color: EColors.textMuted,
         shape: BoxShape.circle,
       ),
-      child: Icon(
-        Icons.account_circle,
-        size: size,
-        color: Colors.white,
-      ),
+      child: Icon(Icons.account_circle, size: size, color: Colors.white),
     );
   }
 }

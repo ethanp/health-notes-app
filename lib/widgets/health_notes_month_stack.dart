@@ -25,7 +25,6 @@ class const HealthNotesMonthStack({
   final String? multiSelectActionLabel,
   final List<ECalendarInstantQuantity> instantQuantities = const [],
 }) extends StatelessWidget {
-
   static EPeriodQuartileHeatmapScale periodQuartileScale({
     required Iterable<num> observedQuantities,
     required String unitTitle,
@@ -139,7 +138,7 @@ class const HealthNotesMonthStack({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: EText.headline.small),
+          Text(title, style: EText.cardTitle),
           if (!showCharts) ...[
             VSpace.s,
             Text(subtitle, style: EText.body.small.muted),

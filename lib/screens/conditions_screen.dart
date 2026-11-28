@@ -74,45 +74,43 @@ class const ConditionsScreen() extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           if (activeConditions.isNotEmpty) ...[
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            sliver: SliverToBoxAdapter(
-              child: const ESectionHeader(title: 'Active'),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) =>
-                    conditionCard(context, ref, activeConditions[index]),
-                childCount: activeConditions.length,
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              sliver: SliverToBoxAdapter(
+                child: const ESectionHeader(title: 'Active'),
               ),
             ),
-          ),
-        ],
-        if (resolvedConditions.isNotEmpty) ...[
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-            sliver: SliverToBoxAdapter(
-              child: const ESectionHeader(title: 'Resolved'),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) =>
-                    conditionCard(context, ref, resolvedConditions[index]),
-                childCount: resolvedConditions.length,
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) =>
+                      conditionCard(context, ref, activeConditions[index]),
+                  childCount: activeConditions.length,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+          if (resolvedConditions.isNotEmpty) ...[
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              sliver: SliverToBoxAdapter(
+                child: const ESectionHeader(title: 'Resolved'),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) =>
+                      conditionCard(context, ref, resolvedConditions[index]),
+                  childCount: resolvedConditions.length,
+                ),
+              ),
+            ),
+          ],
           SliverToBoxAdapter(
-            child: SizedBox(
-              height: 32 + context.overlaidTabBarInset,
-            ),
+            child: SizedBox(height: 32 + MediaQuery.paddingOf(context).bottom),
           ),
         ],
       ),
@@ -142,10 +140,7 @@ class const ConditionsScreen() extends ConsumerWidget {
   }
 
   void showAddConditionForm(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const ConditionForm(),
-      ),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const ConditionForm()));
   }
 }

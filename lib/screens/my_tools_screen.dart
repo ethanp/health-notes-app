@@ -158,7 +158,7 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(category.name, style: EText.label.large),
+        Text(category.name, style: EText.cardTitle),
         VSpace.xs,
         Text(
           category.description,

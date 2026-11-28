@@ -27,7 +27,7 @@ class const ConditionDetailHeader({required final Condition condition})
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(condition.name, style: EText.headline.small),
+                Text(condition.name, style: EText.sectionTitle),
                 VSpace.xs,
                 Text(
                   condition.dateRangeCaption,

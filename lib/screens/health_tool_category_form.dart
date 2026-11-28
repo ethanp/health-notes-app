@@ -83,7 +83,7 @@ class _HealthToolCategoryFormState()
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: ETabBarOverlay.paddingOf(context),
+          padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
             VSpace.m,
@@ -103,7 +103,7 @@ class _HealthToolCategoryFormState()
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Category Name', style: EText.headline.small),
+          Text('Category name', style: EText.sectionTitle),
           VSpace.m,
           TextField(
             controller: _nameController,
@@ -129,7 +129,7 @@ class _HealthToolCategoryFormState()
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Description', style: EText.headline.small),
+          Text('Description', style: EText.sectionTitle),
           VSpace.s,
           Text(
             'Describe what this category is for',
@@ -162,7 +162,7 @@ class _HealthToolCategoryFormState()
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Icon', style: EText.headline.small),
+          Text('Icon', style: EText.sectionTitle),
           VSpace.m,
           iconChoices(),
         ],
@@ -207,7 +207,7 @@ class _HealthToolCategoryFormState()
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Color', style: EText.headline.small),
+          Text('Color', style: EText.sectionTitle),
           VSpace.m,
           colorChoices(),
         ],

@@ -86,7 +86,7 @@ class const ConditionTimelineCard({required final Condition condition})
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(condition.name, style: EText.label.large.primary),
+              Text(condition.name, style: EText.cardTitle),
               VSpace.xs,
               Text(
                 condition.dateRangeCaption,
@@ -101,9 +101,7 @@ class const ConditionTimelineCard({required final Condition condition})
   }
 
   Widget statusBadge() {
-    final color = condition.isActive
-        ? EColors.warning
-        : EColors.success;
+    final color = condition.isActive ? EColors.warning : EColors.success;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: AppComponents.tintedSolidDecoration(

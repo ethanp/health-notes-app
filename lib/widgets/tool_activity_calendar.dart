@@ -26,8 +26,9 @@ class const ToolActivityCalendar({
           date: date,
           quantity: count,
           scale: scale,
-          caption: (quantity) =>
-              quantity == 0 ? 'No uses' : '$quantity use${quantity == 1 ? '' : 's'}',
+          caption: (quantity) => quantity == 0
+              ? 'No uses'
+              : '$quantity use${quantity == 1 ? '' : 's'}',
         );
       },
       quantityOn: (date) => activityData[date.startOfDay] ?? 0,

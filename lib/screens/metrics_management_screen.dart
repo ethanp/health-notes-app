@@ -107,10 +107,7 @@ class _MetricsManagementScreenState()
     }
 
     return ListView.builder(
-      padding: ETabBarOverlay.paddingOf(
-        context,
-        contentPadding: EdgeInsets.fromLTRB(16, 8, 16, 16),
-      ),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 16).plusBottomInset(context),
       itemCount: metrics.length,
       itemBuilder: (context, index) => metricTile(metrics[index]),
     );

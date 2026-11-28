@@ -97,7 +97,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: ETabBarOverlay.paddingOf(context),
+            padding: ELayout.pagePadding.plusBottomInset(context),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 if (tool != null) ...[toolHeaderCard(tool), VSpace.l],
@@ -145,7 +145,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(tool.name, style: EText.headline.small),
+                    Text(tool.name, style: EText.sectionTitle),
                     VSpace.xs,
                     categoryAsync.when(
                       data: (category) => category != null
@@ -199,7 +199,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Statistics', style: EText.label.large.primary),
+          Text('Statistics', style: EText.sectionTitle),
           VSpace.m,
           Row(
             children: [
@@ -276,7 +276,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Health Notes (${notes.length})', style: EText.headline.small),
+        Text('Health notes (${notes.length})', style: EText.sectionTitle),
         VSpace.s,
         ...notes.map((note) => ToolNoteCard(note: note, toolId: widget.toolId)),
       ],

@@ -90,10 +90,12 @@ class _AnimatedWelcomeCardState()
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                (widget.iconColor ?? EColors.accent)
-                                    .withValues(alpha: 0.1),
-                                (widget.iconColor ?? EColors.accent)
-                                    .withValues(alpha: 0.05),
+                                (widget.iconColor ?? EColors.accent).withValues(
+                                  alpha: 0.1,
+                                ),
+                                (widget.iconColor ?? EColors.accent).withValues(
+                                  alpha: 0.05,
+                                ),
                               ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -216,7 +218,7 @@ class _AnimatedProgressCardState()
                 ),
                 HSpace.s,
               ],
-              Expanded(child: Text(widget.title, style: EText.label.large)),
+              Expanded(child: Text(widget.title, style: EText.cardTitle)),
             ],
           ),
           VSpace.s,

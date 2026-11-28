@@ -110,12 +110,8 @@ class _HealthToolCategoryScreenState()
   Widget toolHeader(HealthTool tool) {
     return Row(
       children: [
-        Expanded(child: Text(tool.name, style: EText.label.large)),
-        const Icon(
-          Icons.chevron_right,
-          color: EColors.textMuted,
-          size: 16,
-        ),
+        Expanded(child: Text(tool.name, style: EText.cardTitle)),
+        const Icon(Icons.chevron_right, color: EColors.textMuted, size: 16),
       ],
     );
   }
@@ -140,7 +136,7 @@ class _HealthToolCategoryScreenState()
               padding: const EdgeInsets.all(AppSpacing.m),
               child: Column(
                 children: [
-                  Text(tool.name, style: EText.headline.small),
+                  Text(tool.name, style: EText.sectionTitle),
                   VSpace.s,
                   Text(tool.description, style: EText.body.medium.muted),
                 ],

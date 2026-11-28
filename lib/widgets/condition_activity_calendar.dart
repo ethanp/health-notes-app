@@ -38,7 +38,8 @@ class const ConditionActivityCalendar({
       subtitle: 'Color shows severity from entries and linked symptoms',
       legend: _severityLegend(),
       presentationFor: (date) {
-        final dayData = activityData[date.startOfDay] ?? const ConditionDayData();
+        final dayData =
+            activityData[date.startOfDay] ?? const ConditionDayData();
         if (!dayData.hasActivity) {
           return HealthNotesMonthStack.severityDay(
             date: date,
@@ -57,7 +58,8 @@ class const ConditionActivityCalendar({
         );
       },
       quantityOn: (date) {
-        final dayData = activityData[date.startOfDay] ?? const ConditionDayData();
+        final dayData =
+            activityData[date.startOfDay] ?? const ConditionDayData();
         return dayData.hasActivity ? dayData.checkInSeverityOrMaxSymptom : 0;
       },
       firstActiveDay: activityData.isEmpty ? null : activityData.keys.min,

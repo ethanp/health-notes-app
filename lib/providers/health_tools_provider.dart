@@ -54,7 +54,9 @@ class HealthToolsNotifier() extends _$HealthToolsNotifier {
 
   Future<void> addTool(HealthTool tool) async {
     final toolsDao = await ref.read(healthToolsDaoProvider.future);
-    final stored = tool.id.isEmpty ? tool.copyWith(id: DataUtils.uuid.v4()) : tool;
+    final stored = tool.id.isEmpty
+        ? tool.copyWith(id: DataUtils.uuid.v4())
+        : tool;
     await toolsDao.upsertTool(stored);
     ref.invalidateSelf();
   }

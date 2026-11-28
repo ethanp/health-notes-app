@@ -57,8 +57,10 @@ class ScheduleStepDraft({
 
 class ScheduleDoseDraft({required var DoseWhen when, String amountText = ''}) {
   factory fromDose(ScheduledDose dose) {
-    return ScheduleDoseDraft(when: dose.when, amountText: _amountText(dose.amount))
-      ..id = dose.id;
+    return ScheduleDoseDraft(
+      when: dose.when,
+      amountText: _amountText(dose.amount),
+    )..id = dose.id;
   }
 
   static String _amountText(double amount) {

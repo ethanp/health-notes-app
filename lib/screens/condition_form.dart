@@ -87,7 +87,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
           ),
       ],
       body: SingleChildScrollView(
-        padding: ETabBarOverlay.paddingOf(context),
+        padding: ELayout.pagePadding.plusBottomInset(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

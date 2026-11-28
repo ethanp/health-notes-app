@@ -44,7 +44,7 @@ class _CheckInTrendsChartState() extends State<CheckInTrendsChart> {
 
     final metrics = _sortedMetricNames();
     return CheckInTrendsChrome(
-      header: Text('Trends', style: EText.headline.small),
+      header: Text('Trends', style: EText.sectionTitle),
       dateRangeSelector: CheckInTrendsDateRangeSelector(
         selectedDateRange: _selectedDateRange,
         onDateRangeSelected: (filter) {

@@ -39,7 +39,9 @@ class SymptomNormalizer() {
 class CaseInsensitiveAggregator<T>() {
   static final TextNormalizer _normalizer = CaseInsensitiveNormalizer();
 
-  static Map<String, int> countByCaseInsensitiveDisplay(Iterable<String> items) {
+  static Map<String, int> countByCaseInsensitiveDisplay(
+    Iterable<String> items,
+  ) {
     final Map<String, String> displayNames = {};
     final Map<String, int> counts = {};
 

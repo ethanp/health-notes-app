@@ -148,7 +148,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
     return Row(
       children: [
         Expanded(
-          child: Text('Add ${widget.drugName}', style: EText.headline.small),
+          child: Text('Add ${widget.drugName}', style: EText.sectionTitle),
         ),
         IconButton(
           tooltip: 'Close',
@@ -164,9 +164,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
     final dayWord = count == 1 ? 'day' : 'days';
     final sortedDates = widget.dates.toList()..sort();
     final previewDates = sortedDates.take(3).toList();
-    final preview = previewDates
-        .map((date) => date.monthDayYear)
-        .join(', ');
+    final preview = previewDates.map((date) => date.monthDayYear).join(', ');
     final overflowSuffix = count > 3 ? ' +${count - 3} more' : '';
     return Text(
       '$count $dayWord: $preview$overflowSuffix',

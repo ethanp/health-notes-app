@@ -22,8 +22,7 @@ class const SeverityActivityCalendar({
   Widget build(BuildContext context) {
     return HealthNotesMonthStack(
       title: '$itemName Activity',
-      subtitle:
-          'Color intensity indicates symptom severity. Translucent days show no recorded activity.',
+      subtitle: 'Color intensity indicates symptom severity. Translucent days show no recorded activity.',
       legend: _severityLegend(),
       presentationFor: (date) {
         final severity = activityData[date.startOfDay] ?? 0;
@@ -123,8 +122,7 @@ class const DosageActivityCalendar({
     final scale = scaleFor(observedDosages: activityData.values, unit: unit);
     return HealthNotesMonthStack(
       title: '$drugName Activity',
-      subtitle:
-          'Color intensity indicates dosage amount. Translucent days show no recorded doses.',
+      subtitle: 'Color intensity indicates dosage amount. Translucent days show no recorded doses.',
       legend: EHeatmapLegend(scale: scale),
       presentationFor: (date) {
         final dosage = activityData[date.startOfDay] ?? 0.0;
@@ -139,6 +137,7 @@ class const DosageActivityCalendar({
       },
       quantityOn: (date) => activityData[date.startOfDay] ?? 0,
       firstActiveDay: activityData.isEmpty ? null : activityData.keys.min,
+      initialChartDayCount: 45,
       measureTitle: 'dosage',
       formatMeasure: (quantity) =>
           '${quantity.wholeNumberOrTrimmedDecimal}$unit',

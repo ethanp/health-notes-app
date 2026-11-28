@@ -110,7 +110,7 @@ class _ConditionDetailScreenState()
       body: ActivityChartMode(
         showCharts: showCharts,
         child: SingleChildScrollView(
-          padding: ETabBarOverlay.paddingOf(context),
+          padding: ELayout.pagePadding.plusBottomInset(context),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

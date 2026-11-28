@@ -32,10 +32,7 @@ class const HealthNoteCard({
   Widget _buildHeader() {
     return Align(
       alignment: Alignment.centerLeft,
-      child: Text(
-        note.dateTime.hourMinuteAmPm,
-        style: EText.body.small.muted,
-      ),
+      child: Text(note.dateTime.hourMinuteAmPm, style: EText.body.small.muted),
     );
   }
 

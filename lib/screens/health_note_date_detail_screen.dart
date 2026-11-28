@@ -55,7 +55,7 @@ class const HealthNoteDateDetailScreen({
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(date.weekdayMonthDayYear, style: EText.headline.small.primary),
+          Text(date.weekdayMonthDayYear, style: EText.sectionTitle),
           IconButton(
             tooltip: 'Close',
             onPressed: () => Navigator.of(context).pop(),
@@ -68,7 +68,7 @@ class const HealthNoteDateDetailScreen({
 
   Widget notesList(BuildContext context, List<HealthNote> filteredNotes) {
     return ListView.builder(
-      padding: ETabBarOverlay.paddingOf(context),
+      padding: ELayout.pagePadding.plusBottomInset(context),
       itemCount: filteredNotes.length,
       itemBuilder: (context, index) {
         final note = filteredNotes[index];

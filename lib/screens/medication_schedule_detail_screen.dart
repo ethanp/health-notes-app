@@ -63,7 +63,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
         ),
       ],
       body: ListView(
-        padding: ETabBarOverlay.paddingOf(context),
+        padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           Row(
             children: [

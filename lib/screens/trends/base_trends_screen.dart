@@ -139,7 +139,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: ETabBarOverlay.paddingOf(context),
+            padding: ELayout.pagePadding.plusBottomInset(context),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 buildViewSelector(segments, activeIndex),
