@@ -1,7 +1,9 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quick_actions/quick_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_notes/providers/sync_provider.dart';
+import 'package:health_notes/screens/health_note_form.dart';
 import 'package:health_notes/screens/health_notes_home_page.dart';
 import 'package:health_notes/screens/library_screen.dart';
 import 'package:health_notes/screens/trends_screen.dart';
@@ -31,16 +33,36 @@ class const HealthNotesHome() extends ConsumerStatefulWidget {
 }
 
 class _HealthNotesHomeState() extends ConsumerState<HealthNotesHome> {
+  static const _addNoteQuickActionType = 'add_note';
+
   late final SyncNotifier _syncNotifier;
 
   @override
   void initState() {
     super.initState();
     _syncNotifier = ref.read(syncProvider.notifier);
+    _registerAddNoteQuickAction();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncNotifier.forceSyncAllData();
     });
+  }
+
+  /// The "Note" item (plus icon) on the app icon's long-press menu opens the Add
+  /// Health Note form. Also fires on a cold launch from the menu.
+  void _registerAddNoteQuickAction() {
+    const QuickActions quickActions = QuickActions();
+    quickActions.initialize((type) {
+      if (type != _addNoteQuickActionType || !mounted) return;
+      HealthNoteForm.showAddNote(context);
+    });
+    quickActions.setShortcutItems(const [
+      ShortcutItem(
+        type: _addNoteQuickActionType,
+        localizedTitle: 'Note',
+        icon: 'AddNoteShortcutIcon',
+      ),
+    ]);
   }
 
   @override

@@ -13,6 +13,19 @@ class const HealthNoteForm({
   final Function()? onCancel,
   final Function()? onSuccess,
 }) extends ConsumerStatefulWidget {
+  /// Opens the blank Add Health Note form. Used by the Notes tab's add
+  /// buttons and the home screen "+ Note" quick action.
+  static Future<void> showAddNote(BuildContext context) {
+    return Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const HealthNoteForm(
+          title: 'Add Health Note',
+          saveButtonText: 'Save',
+        ),
+      ),
+    );
+  }
+
   @override
   ConsumerState<HealthNoteForm> createState() => _HealthNoteFormState();
 }

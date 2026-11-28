@@ -62,17 +62,6 @@ class _HealthNotesHomePageState()
     super.dispose();
   }
 
-  void showAddNoteModal() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const HealthNoteForm(
-          title: 'Add Health Note',
-          saveButtonText: 'Save',
-        ),
-      ),
-    );
-  }
-
   void navigateToView(HealthNote note) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => HealthNoteViewScreen(note: note)),
@@ -126,7 +115,7 @@ class _HealthNotesHomePageState()
           const ESyncPhaseIcon(),
           IconButton(
             tooltip: 'Add note',
-            onPressed: showAddNoteModal,
+            onPressed: () => HealthNoteForm.showAddNote(context),
             icon: const Icon(Icons.add),
           ),
         ],
@@ -273,7 +262,7 @@ class _HealthNotesHomePageState()
         icon: Icons.favorite,
         iconColor: EColors.accent,
         action: FilledButton.icon(
-          onPressed: showAddNoteModal,
+          onPressed: () => HealthNoteForm.showAddNote(context),
           icon: const Icon(Icons.add),
           label: const Text('Add First Note'),
         ),
@@ -297,7 +286,7 @@ class _HealthNotesHomePageState()
               icon: Icons.favorite,
               iconColor: EColors.accent,
               action: FilledButton.icon(
-                onPressed: showAddNoteModal,
+                onPressed: () => HealthNoteForm.showAddNote(context),
                 icon: const Icon(Icons.add),
                 label: const Text('Add First Note'),
               ),
@@ -398,14 +387,14 @@ class _HealthNotesHomePageState()
     final today = now.startOfDay;
     final yesterday = today.shiftedByDays(-1);
     final groupDate = date.startOfDay;
-    final formattedDate = DateFormat('MMM d, yyyy').format(date);
+    final formattedDate = date.monthDayCaption;
 
     if (groupDate == today) {
       return 'Today ($formattedDate)';
     } else if (groupDate == yesterday) {
       return 'Yesterday ($formattedDate)';
     } else {
-      return DateFormat('EEEE, MMMM d, yyyy').format(date);
+      return date.weekdayDateOmittingCurrentYear;
     }
   }
 
