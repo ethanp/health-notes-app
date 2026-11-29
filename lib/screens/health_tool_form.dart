@@ -7,7 +7,6 @@ import 'package:health_notes/models/health_tool_category.dart';
 import 'package:health_notes/providers/health_tools_provider.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const HealthToolForm({
   final HealthTool? tool,
@@ -69,9 +68,9 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
           padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
-            VSpace.m,
+            VSpace.lg,
             descriptionSection(),
-            VSpace.m,
+            VSpace.lg,
             categorySection(categoriesAsync),
           ],
         ),
@@ -85,7 +84,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Tool name', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -95,7 +94,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
               filled: true,
               fillColor: EColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.small),
+                borderRadius: ELayout.borderRadiusSm,
                 borderSide: const BorderSide(color: EColors.surfaceRaised),
               ),
             ),
@@ -111,12 +110,12 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Description', style: EText.sectionTitle),
-          VSpace.s,
+          VSpace.sm,
           Text(
             'Describe what this tool is and how to use it',
             style: EText.body.medium.tertiary,
           ),
-          VSpace.m,
+          VSpace.lg,
           TextField(
             controller: _descriptionController,
             style: EText.body.medium,
@@ -128,7 +127,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
               filled: true,
               fillColor: EColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.small),
+                borderRadius: ELayout.borderRadiusSm,
                 borderSide: const BorderSide(color: EColors.surfaceRaised),
               ),
             ),
@@ -144,7 +143,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Category', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           categoriesAsync.when(
             data: (categories) => categoryContent(categories),
             loading: () => ELoadingState(message: 'Loading categories...'),
@@ -175,12 +174,12 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
 
   Widget singleCategoryDisplay(HealthToolCategory category) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.all(ELayout.spaceMd),
       decoration: AppComponents.inputField,
       child: Row(
         children: [
           Icon(Icons.check_circle, color: EColors.accent, size: 20),
-          HSpace.s,
+          HSpace.sm,
           Text(category.name, style: EText.body.medium),
         ],
       ),

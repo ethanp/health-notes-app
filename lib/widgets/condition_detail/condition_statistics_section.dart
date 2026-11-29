@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/condition.dart';
 import 'package:health_notes/models/condition_entry.dart';
 import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const ConditionStatisticsSection({
   required final Condition condition,
@@ -23,7 +21,7 @@ class const ConditionStatisticsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Statistics', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(
@@ -33,7 +31,7 @@ class const ConditionStatisticsSection({
                   unit: 'days',
                 ),
               ),
-              HSpace.m,
+              HSpace.lg,
               Expanded(
                 child: ConditionStatCard(
                   label: 'Entries',
@@ -43,7 +41,7 @@ class const ConditionStatisticsSection({
               ),
             ],
           ),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(
@@ -53,7 +51,7 @@ class const ConditionStatisticsSection({
                   unit: '/10',
                 ),
               ),
-              HSpace.m,
+              HSpace.lg,
               Expanded(
                 child: ConditionStatCard(
                   label: 'Symptoms',
@@ -77,10 +75,10 @@ class const ConditionStatCard({
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.all(ELayout.spaceMd),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

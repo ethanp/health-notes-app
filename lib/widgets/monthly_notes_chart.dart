@@ -115,17 +115,15 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                   final count = spot.y.toInt();
                   return LineTooltipItem(
                     '$count notes\n',
-                    EText.body.small.copyWith(
+                    EText.body.tiny.copyWith(
                       color: EColors.accent,
                       fontWeight: FontWeight.w600,
-                      fontSize: 11,
                     ),
                     children: [
                       TextSpan(
                         text: _monthAbbreviationAndYear(monthKey),
-                        style: EText.body.small.copyWith(
+                        style: EText.body.tiny.copyWith(
                           color: Colors.white,
-                          fontSize: 10,
                         ),
                       ),
                     ],
@@ -141,25 +139,19 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
   }
 
   String _monthAbbreviation(String monthKey) {
-    try {
-      final parts = monthKey.split('-');
-      if (parts.length == 2) {
-        final month = int.parse(parts[1]);
-        return DateFormat('MMM').format(DateTime(2000, month));
-      }
-    } catch (_) {}
-    return monthKey;
+    final parts = monthKey.split('-');
+    if (parts.length != 2) return monthKey;
+    final month = int.tryParse(parts[1]);
+    if (month == null) return monthKey;
+    return DateFormat('MMM').format(DateTime(2000, month));
   }
 
   String _monthAbbreviationAndYear(String monthKey) {
-    try {
-      final parts = monthKey.split('-');
-      if (parts.length == 2) {
-        final year = int.parse(parts[0]);
-        final month = int.parse(parts[1]);
-        return DateFormat("MMM ''yy").format(DateTime(year, month));
-      }
-    } catch (_) {}
-    return monthKey;
+    final parts = monthKey.split('-');
+    if (parts.length != 2) return monthKey;
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    if (year == null || month == null) return monthKey;
+    return DateFormat("MMM ''yy").format(DateTime(year, month));
   }
 }

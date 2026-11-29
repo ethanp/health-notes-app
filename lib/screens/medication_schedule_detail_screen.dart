@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_notes/models/medication_schedule.dart';
 import 'package:health_notes/providers/medication_schedules_provider.dart';
 import 'package:health_notes/screens/medication_schedule_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 import 'package:health_notes/widgets/medication_schedule/schedule_kind_chip.dart';
 import 'package:health_notes/widgets/medication_schedule/schedule_scaffold.dart';
@@ -68,7 +66,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
           Row(
             children: [
               ScheduleKindChip(kind: schedule.kind),
-              HSpace.s,
+              HSpace.sm,
               Expanded(
                 child: Text(
                   schedule.listCaption,
@@ -78,13 +76,13 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
             ],
           ),
           if (schedule.notes.isNotEmpty) ...[
-            VSpace.s,
+            VSpace.sm,
             Text(schedule.notes, style: EText.body.medium),
           ],
-          VSpace.l,
+          VSpace.xl,
           ..._stepCards(schedule),
           if (schedule.isListedAsActive) ...[
-            VSpace.l,
+            VSpace.xl,
             OutlinedButton(
               onPressed: () => _stopSchedule(context, ref, schedule),
               child: const Text('Stop schedule'),
@@ -132,7 +130,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
         range.end!.isBefore(today.startOfDay) &&
         !isCurrent;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.s),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceSm),
       child: Opacity(
         opacity: isPast ? 0.55 : 1,
         child: ECard(

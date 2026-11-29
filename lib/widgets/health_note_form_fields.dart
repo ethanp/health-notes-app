@@ -11,7 +11,6 @@ import 'package:health_notes/models/symptom.dart';
 import 'package:health_notes/providers/health_notes_provider.dart';
 import 'package:health_notes/providers/medication_schedules_provider.dart';
 import 'package:health_notes/screens/medication_schedules_screen.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/health_note_form/applied_tools_section.dart';
 import 'package:health_notes/widgets/health_note_form/date_time_section.dart';
 import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
@@ -166,7 +165,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
     return ListView(
       padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
-        VSpace.s,
+        VSpace.sm,
         DateTimeSection(
           isEditable: widget.isEditable,
           selectedDateTime: _selectedDateTime,
@@ -175,7 +174,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
             widget.onDateTimeChanged?.call(newDateTime);
           },
         ),
-        VSpace.m,
+        VSpace.lg,
         SymptomsSection(
           isEditable: widget.isEditable,
           symptoms: _symptoms,
@@ -184,7 +183,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
           onRemove: removeSymptom,
           onUpdate: updateSymptom,
         ),
-        VSpace.m,
+        VSpace.lg,
         MedicationsSection(
           isEditable: widget.isEditable,
           drugDoses: _drugDoses,
@@ -206,7 +205,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
             error: (_, _) => false,
           ),
         ),
-        VSpace.m,
+        VSpace.lg,
         AppliedToolsSection(
           isEditable: widget.isEditable,
           appliedTools: _appliedTools,
@@ -215,13 +214,13 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
           onRemove: removeAppliedTool,
           onUpdateNote: updateAppliedToolNote,
         ),
-        VSpace.m,
+        VSpace.lg,
         GeneralNotesSection(
           isEditable: widget.isEditable,
           notesController: _notesController,
           onNotesChanged: widget.onNotesChanged,
         ),
-        VSpace.of(40),
+        const SizedBox(height: 40),
       ],
     );
   }
@@ -353,8 +352,8 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
 
   void updateAppliedToolNote(int index, String value) {
     setState(() {
-      final current = _appliedTools[index];
-      _appliedTools[index] = current.copyWith(note: value);
+      final appliedTool = _appliedTools[index];
+      _appliedTools[index] = appliedTool.copyWith(note: value);
     });
   }
 }

@@ -7,8 +7,6 @@ import 'package:health_notes/models/drug_name.dart';
 import 'package:health_notes/models/medication_schedule.dart';
 import 'package:health_notes/providers/medication_recommendations_provider.dart';
 import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const MedicationSuggestion({
   required final String label,
@@ -22,7 +20,7 @@ class const MedicationSuggestionChips({
   Widget build(BuildContext context) {
     if (suggestions.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      padding: const EdgeInsets.only(top: ELayout.spaceMd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -41,7 +39,7 @@ class const MedicationSuggestionChips({
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: EColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderRadius: ELayout.borderRadiusSm,
           border: Border.all(color: EColors.surfaceRaised),
         ),
         child: Text(suggestion.label, style: EText.body.medium),

@@ -13,8 +13,8 @@ class PinnedSymptomComponentsNotifier()
   }
 
   Future<void> toggleMajorPin(String normalizedName) async {
-    final current = await future;
-    final updated = current.toggleMajorPin(normalizedName);
+    final pinned = await future;
+    final updated = pinned.toggleMajorPin(normalizedName);
     state = AsyncData(updated);
     await PinnedSymptomComponentsService.save(updated);
   }
@@ -23,8 +23,8 @@ class PinnedSymptomComponentsNotifier()
     String normalizedMajor,
     String normalizedMinor,
   ) async {
-    final current = await future;
-    final updated = current.toggleMinorPin(normalizedMajor, normalizedMinor);
+    final pinned = await future;
+    final updated = pinned.toggleMinorPin(normalizedMajor, normalizedMinor);
     state = AsyncData(updated);
     await PinnedSymptomComponentsService.save(updated);
   }

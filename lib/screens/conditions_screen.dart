@@ -7,7 +7,6 @@ import 'package:health_notes/providers/conditions_provider.dart';
 import 'package:health_notes/providers/sync_provider.dart';
 import 'package:health_notes/screens/condition_detail_screen.dart';
 import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/condition_timeline_card.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
 import 'package:health_notes/widgets/sync_status_widget.dart';
@@ -75,13 +74,13 @@ class const ConditionsScreen() extends ConsumerWidget {
         slivers: [
           if (activeConditions.isNotEmpty) ...[
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              padding: const EdgeInsets.fromLTRB(ELayout.spaceLg, ELayout.spaceLg, ELayout.spaceLg, 8),
               sliver: SliverToBoxAdapter(
                 child: const ESectionHeader(title: 'Active'),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) =>
@@ -93,13 +92,13 @@ class const ConditionsScreen() extends ConsumerWidget {
           ],
           if (resolvedConditions.isNotEmpty) ...[
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              padding: const EdgeInsets.fromLTRB(ELayout.spaceLg, ELayout.spaceXl, ELayout.spaceLg, 8),
               sliver: SliverToBoxAdapter(
                 child: const ESectionHeader(title: 'Resolved'),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) =>
@@ -123,7 +122,7 @@ class const ConditionsScreen() extends ConsumerWidget {
     Condition condition,
   ) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: InkWell(
         onTap: () => navigateToDetail(context, condition),
         child: ConditionTimelineCard(condition: condition),

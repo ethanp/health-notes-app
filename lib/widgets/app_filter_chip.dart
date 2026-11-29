@@ -12,14 +12,14 @@ class const AppFilterChip({
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: AppAnimation.fast,
-        curve: AppAnimation.curve,
+        duration: EMotion.standard,
+        curve: EMotion.curve,
         decoration: isActive
             ? AppComponents.activeFilterChip
             : AppComponents.filterChip,
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.m,
-          vertical: AppSpacing.s,
+          horizontal: ELayout.spaceLg,
+          vertical: ELayout.spaceSm,
         ),
         child: Text(
           label,

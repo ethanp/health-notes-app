@@ -9,7 +9,6 @@ import 'package:health_notes/widgets/grouped_notes_section.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
 import 'package:health_notes/widgets/health_notes_search_field.dart';
 import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 abstract class const BaseTrendsScreen() extends ConsumerStatefulWidget {
   String get itemName;
@@ -143,7 +142,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 buildViewSelector(segments, activeIndex),
-                VSpace.of(20),
+                VSpace.xl,
                 ...segments[activeIndex].content,
               ]),
             ),
@@ -167,7 +166,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
         title: 'Notes',
         content: [
           buildSearchSection(),
-          VSpace.of(20),
+          VSpace.xl,
           buildNotesSection(filteredNotes),
         ],
       ),
@@ -244,7 +243,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Search Notes', style: EText.label.large),
-        VSpace.sm,
+        VSpace.md,
         HealthNotesSearchField(
           controller: searchController,
           placeholder: searchPlaceholder,

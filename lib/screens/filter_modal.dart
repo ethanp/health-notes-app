@@ -4,7 +4,6 @@ import 'package:health_notes/models/drug_name.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/app_filter_chip.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:intl/intl.dart';
 
 class const FilterModal({
@@ -46,14 +45,14 @@ class _FilterModalState() extends State<FilterModal> {
         ),
       ],
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.m),
+        padding: const EdgeInsets.all(ELayout.spaceLg),
         children: [
-          VSpace.of(20),
+          VSpace.xl,
           dateFilterSection(),
-          VSpace.of(20),
+          VSpace.xl,
           drugFilterSection(),
-          if (_isDatePickerVisible) ...[VSpace.of(20), inlineDatePicker()],
-          VSpace.of(40),
+          if (_isDatePickerVisible) ...[VSpace.xl, inlineDatePicker()],
+          const SizedBox(height: 40),
         ],
       ),
     );
@@ -61,17 +60,17 @@ class _FilterModalState() extends State<FilterModal> {
 
   Widget dateFilterSection() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.filterChip,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Filter by date', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(child: dateSelectorButton()),
-              if (_tempSelectedDate != null) ...[HSpace.s, clearDateButton()],
+              if (_tempSelectedDate != null) ...[HSpace.sm, clearDateButton()],
             ],
           ),
         ],
@@ -88,9 +87,9 @@ class _FilterModalState() extends State<FilterModal> {
         foregroundColor: _tempSelectedDate != null
             ? Colors.white
             : EColors.textPrimary,
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(vertical: ELayout.spaceMd),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderRadius: ELayout.borderRadiusSm,
         ),
       ),
       onPressed: () =>
@@ -117,13 +116,13 @@ class _FilterModalState() extends State<FilterModal> {
 
   Widget drugFilterSection() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.filterChip,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Filter by drug', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           if (widget.availableDrugs.isEmpty)
             Text('No drugs recorded yet', style: EText.body.medium.tertiary)
           else
@@ -151,7 +150,7 @@ class _FilterModalState() extends State<FilterModal> {
 
   Widget inlineDatePicker() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.inputField,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +166,7 @@ class _FilterModalState() extends State<FilterModal> {
               ),
             ],
           ),
-          VSpace.m,
+          VSpace.lg,
           CalendarDatePicker(
             initialDate: _tempSelectedDate ?? DateTime.now(),
             firstDate: DateTime(DateTime.now().year - 5),

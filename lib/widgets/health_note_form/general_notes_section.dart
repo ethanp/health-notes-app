@@ -2,7 +2,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/widgets/accent_border_card.dart';
 import 'package:health_notes/widgets/form_section_container.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const GeneralNotesSection({
   required final bool isEditable,
@@ -15,7 +14,7 @@ class const GeneralNotesSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(), VSpace.s, _content()],
+        children: [_header(), VSpace.sm, _content()],
       ),
     );
   }

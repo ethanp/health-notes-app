@@ -2,8 +2,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
 import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
 import 'package:health_notes/widgets/health_notes_month_stack.dart';
@@ -50,7 +48,7 @@ class const SeverityActivityCalendar({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Severity 0–10', style: EText.body.medium.white.semibold),
-        VSpace.s,
+        VSpace.sm,
         Wrap(
           spacing: 12,
           runSpacing: 8,
@@ -74,7 +72,7 @@ class const SeverityActivityCalendar({
           height: 16,
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(AppRadius.xs),
+            borderRadius: BorderRadius.circular(2),
             border: Border.all(
               color: severity == 0
                   ? EColors.borderStrong.withValues(alpha: 0.3)
@@ -190,11 +188,11 @@ class const CheckInsActivityCalendar({
   }
 
   Map<DateTime, int> checkInCountByDay() {
-    final data = <DateTime, int>{};
+    final checkInCountByDay = <DateTime, int>{};
     for (final checkIn in checkIns) {
       final dateKey = checkIn.dateTime.startOfDay;
-      data.update(dateKey, (count) => count + 1, ifAbsent: () => 1);
+      checkInCountByDay.update(dateKey, (count) => count + 1, ifAbsent: () => 1);
     }
-    return data;
+    return checkInCountByDay;
   }
 }

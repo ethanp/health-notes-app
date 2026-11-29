@@ -98,7 +98,7 @@ class CheckInMetricsDao(final SqliteConnection _localDatabase) {
     String? excludeId,
   }) async {
     final normalizedName = CaseInsensitiveNormalizer().normalize(name);
-    final existing = excludeId != null
+    final sameNameMetricRow = excludeId != null
         ? await _localDatabase.getOptional(
             'SELECT id FROM $_tableName WHERE user_id = ? AND LOWER(TRIM(name)) = ? '
             'AND id != ? AND is_deleted = 0 LIMIT 1',
@@ -109,7 +109,7 @@ class CheckInMetricsDao(final SqliteConnection _localDatabase) {
             'AND is_deleted = 0 LIMIT 1',
             [userId, normalizedName],
           );
-    return existing != null;
+    return sameNameMetricRow != null;
   }
 
   static CheckInMetric _mapToCheckInMetric(Map<String, dynamic> metricRow) {

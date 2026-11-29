@@ -7,8 +7,6 @@ import 'package:health_notes/models/medication_schedule.dart';
 import 'package:health_notes/app_identity.dart';
 import 'package:health_notes/providers/medication_recommendations_provider.dart';
 import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/data_utils.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 import 'package:health_notes/widgets/medication_suggestion_chips.dart';
@@ -47,18 +45,18 @@ class _MedicationScheduleFormState()
   @override
   void initState() {
     super.initState();
-    final existing = widget.existing;
+    final editedSchedule = widget.existing;
     _nameController = TextEditingController(
-      text: existing?.medicationName.display ?? '',
+      text: editedSchedule?.medicationName.display ?? '',
     );
-    _unitController = TextEditingController(text: existing?.unit ?? 'mg');
-    _notesController = TextEditingController(text: existing?.notes ?? '');
-    _startDate = existing?.startDate ?? DateTime.now().startOfDay;
-    _steps = existing == null
+    _unitController = TextEditingController(text: editedSchedule?.unit ?? 'mg');
+    _notesController = TextEditingController(text: editedSchedule?.notes ?? '');
+    _startDate = editedSchedule?.startDate ?? DateTime.now().startOfDay;
+    _steps = editedSchedule == null
         ? []
-        : existing.steps.map(ScheduleStepDraft.fromStep).toList();
-    if (existing != null) {
-      _scheduleKind = existing.kind;
+        : editedSchedule.steps.map(ScheduleStepDraft.fromStep).toList();
+    if (editedSchedule != null) {
+      _scheduleKind = editedSchedule.kind;
     }
   }
 
@@ -104,7 +102,7 @@ class _MedicationScheduleFormState()
       children: [
         if (_previewSentence.isNotEmpty) ...[
           Text(_previewSentence, style: EText.headline.small),
-          VSpace.l,
+          VSpace.xl,
         ],
         ScheduleFormFields.labeled(
           label: 'Medication',
@@ -115,22 +113,22 @@ class _MedicationScheduleFormState()
           typedName: _nameController.text,
           onNameSelected: _selectSuggestedMedicationName,
         ),
-        VSpace.m,
+        VSpace.lg,
         ScheduleFormFields.labeled(
           label: 'Unit',
           controller: _unitController,
           onChanged: (_) => setState(() {}),
         ),
-        VSpace.m,
+        VSpace.lg,
         _startDateRow(),
-        VSpace.m,
+        VSpace.lg,
         ScheduleFormFields.labeled(
           label: 'Note',
           controller: _notesController,
           hint: 'from ENT',
           onChanged: (_) => setState(() {}),
         ),
-        VSpace.l,
+        VSpace.xl,
         if (_scheduleKind == ScheduleKind.taper)
           TaperScheduleEditor(
             steps: _steps,
@@ -154,10 +152,10 @@ class _MedicationScheduleFormState()
 
   EdgeInsets get _editorPadding {
     return EdgeInsets.fromLTRB(
-      AppSpacing.m,
-      AppSpacing.m,
-      AppSpacing.m,
-      AppSpacing.l,
+      ELayout.spaceLg,
+      ELayout.spaceLg,
+      ELayout.spaceLg,
+      ELayout.spaceXl,
     ).plusBottomInset(context);
   }
 
@@ -166,7 +164,7 @@ class _MedicationScheduleFormState()
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Start date', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         OutlinedButton(
           onPressed: _pickStartDate,
           child: Text(_startDate.monthDayYear),
@@ -232,8 +230,8 @@ class _MedicationScheduleFormState()
     if (!mounted || !_editorScrollController.hasClients) return;
     _editorScrollController.animateTo(
       _editorScrollController.position.maxScrollExtent,
-      duration: AppAnimation.medium,
-      curve: AppAnimation.slideCurve,
+      duration: EMotion.emphasized,
+      curve: EMotion.curve,
     );
   }
 
@@ -327,16 +325,16 @@ class _MedicationScheduleFormState()
     setState(() => _isSaving = true);
     try {
       final now = DateTime.now();
-      final existing = widget.existing;
+      final editedSchedule = widget.existing;
       final schedule = _draftSchedule(
-        id: existing?.id ?? DataUtils.uuid.v4(),
+        id: editedSchedule?.id ?? DataUtils.uuid.v4(),
         userId: AppIdentity.localUserId,
-        createdAt: existing?.createdAt ?? now,
+        createdAt: editedSchedule?.createdAt ?? now,
         updatedAt: now,
-        endDate: existing?.endDate,
+        endDate: editedSchedule?.endDate,
       );
       final notifier = ref.read(medicationSchedulesProvider.notifier);
-      if (existing == null) {
+      if (editedSchedule == null) {
         await notifier.addSchedule(schedule);
       } else {
         await notifier.updateSchedule(schedule);

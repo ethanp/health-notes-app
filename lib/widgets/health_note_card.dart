@@ -2,7 +2,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 import 'package:health_notes/widgets/app_filter_chip.dart';
 import 'package:health_notes/widgets/note_summary_rows.dart';
@@ -22,7 +21,7 @@ class const HealthNoteCard({
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeader(),
-            if (_hasContent()) ...[VSpace.of(6), _buildContent()],
+            if (_hasContent()) ...[const SizedBox(height: 6), _buildContent()],
           ],
         ),
       ),

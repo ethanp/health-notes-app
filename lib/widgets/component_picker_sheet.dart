@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/symptom_component.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/health_notes_search_field.dart';
 
 class const ComponentPickerSheet({
@@ -28,7 +26,7 @@ class const ComponentPickerSheet({
       backgroundColor: EColors.backgroundLift,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadius.large),
+          top: Radius.circular(ELayout.radiusLg),
         ),
       ),
       builder: (sheetContext) => SizedBox(
@@ -72,17 +70,17 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
     final _GroupedComponents sections = _groupBySection(filteredComponents);
     return Column(
       children: [
-        VSpace.m,
+        VSpace.lg,
         _grabber(),
-        VSpace.m,
+        VSpace.lg,
         Text(widget.title, style: EText.sectionTitle),
         if (widget.subtitle != null) ...[
           VSpace.xs,
           Text(widget.subtitle!, style: EText.body.small),
         ],
-        VSpace.m,
+        VSpace.lg,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
           child: HealthNotesSearchField(
             controller: _searchController,
             placeholder: 'Search...',
@@ -95,7 +93,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
                   },
           ),
         ),
-        VSpace.m,
+        VSpace.lg,
         Expanded(child: _componentList(sections)),
       ],
     );
@@ -107,7 +105,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
       height: 4,
       decoration: BoxDecoration(
         color: EColors.textMuted,
-        borderRadius: BorderRadius.circular(AppRadius.xs),
+        borderRadius: BorderRadius.circular(2),
       ),
     );
   }
@@ -115,27 +113,27 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
   Widget _componentList(_GroupedComponents sections) {
     return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
       children: [
         if (sections.pinned.isNotEmpty) ...[
           _sectionHeader('PINNED'),
           ...sections.pinned.map(_componentRow),
-          VSpace.m,
+          VSpace.lg,
         ],
         if (sections.recent.isNotEmpty) ...[
           _sectionHeader('RECENT'),
           ...sections.recent.map(_componentRow),
-          VSpace.m,
+          VSpace.lg,
         ],
         if (sections.historical.isNotEmpty) ...[
           _sectionHeader('HISTORICAL'),
           ...sections.historical.map(_componentRow),
-          VSpace.m,
+          VSpace.lg,
         ],
         if (filteredComponents.isEmpty) ...[
-          VSpace.l,
+          VSpace.xl,
           Center(child: Text('No matches', style: EText.body.medium.secondary)),
-          VSpace.m,
+          VSpace.lg,
         ],
         _createNewRow(),
         VSpace.xl,
@@ -155,17 +153,17 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
         child: InkWell(
           onTap: () {
             widget.onSelect(component.name);
             Navigator.of(context).pop();
           },
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: ELayout.borderRadiusMd,
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.m,
-              vertical: AppSpacing.sm,
+              horizontal: ELayout.spaceLg,
+              vertical: ELayout.spaceMd,
             ),
             child: Row(
               children: [
@@ -179,7 +177,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
                         : EColors.textMuted,
                   ),
                 ),
-                HSpace.m,
+                HSpace.lg,
                 Expanded(
                   child: Text(
                     component.name.isEmpty ? '(none)' : component.name,
@@ -198,24 +196,24 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
   Widget _createNewRow() {
     return Material(
       color: EColors.surface,
-      borderRadius: BorderRadius.circular(AppRadius.medium),
+      borderRadius: ELayout.borderRadiusMd,
       child: InkWell(
         onTap: () => _showCreateDialog(context),
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
         child: Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.m,
-            vertical: AppSpacing.sm,
+            horizontal: ELayout.spaceLg,
+            vertical: ELayout.spaceMd,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
+            borderRadius: ELayout.borderRadiusMd,
             border: Border.all(color: EColors.accent.withValues(alpha: 0.3)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.add, size: 18, color: EColors.accent),
-              HSpace.s,
+              HSpace.sm,
               Text(
                 'Create New',
                 style: EText.body.medium.copyWith(color: EColors.accent),

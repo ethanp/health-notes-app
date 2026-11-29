@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const ScheduleKindStarter({
   required final ValueChanged<ScheduleKind> onKindSelected,
@@ -13,7 +11,7 @@ class const ScheduleKindStarter({
       padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
         Text('What kind of course?', style: EText.sectionTitle),
-        VSpace.m,
+        VSpace.lg,
         ScheduleKindStarterCard(
           title: 'Taper',
           caption: '40mg for 7 mornings, then 30mg for 3 mornings',
@@ -37,18 +35,18 @@ class const ScheduleKindStarterCard({
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.m),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceLg),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onActivated,
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: ELayout.borderRadiusMd,
           child: ECard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: EText.cardTitle),
-                VSpace.s,
+                VSpace.sm,
                 Text(caption, style: EText.body.medium.tertiary),
               ],
             ),

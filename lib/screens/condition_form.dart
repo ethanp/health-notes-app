@@ -6,7 +6,6 @@ import 'package:health_notes/providers/conditions_provider.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/color_picker_grid.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:intl/intl.dart';
 
 class const ConditionForm({
@@ -92,13 +91,13 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             nameField(),
-            VSpace.l,
+            VSpace.xl,
             startDateField(),
-            VSpace.l,
+            VSpace.xl,
             colorPicker(),
-            VSpace.l,
+            VSpace.xl,
             iconPicker(),
-            VSpace.l,
+            VSpace.xl,
             notesField(),
           ],
         ),
@@ -111,7 +110,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Condition Name', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: nameController,
           style: EText.body.medium,
@@ -121,7 +120,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
             filled: true,
             fillColor: EColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: const BorderSide(color: EColors.surfaceRaised),
             ),
           ),
@@ -135,11 +134,11 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Start Date', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         InkWell(
           onTap: pickStartDate,
           child: Container(
-            padding: const EdgeInsets.all(AppSpacing.m),
+            padding: const EdgeInsets.all(ELayout.spaceLg),
             decoration: AppComponents.inputField,
             child: Row(
               children: [
@@ -148,7 +147,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
                   color: EColors.textSecondary,
                   size: 20,
                 ),
-                HSpace.m,
+                HSpace.lg,
                 Text(
                   DateFormat('EEEE, MMMM d, y').format(startDate),
                   style: EText.body.medium,
@@ -166,7 +165,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Color', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         ColorPickerGrid(
           colors: ColorPickerGrid.defaultColors,
           selectedColor: Color(selectedColorValue),
@@ -182,7 +181,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Icon', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -192,13 +191,13 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
               onTap: () =>
                   setState(() => selectedIconCodePoint = icon.codePoint),
               child: Container(
-                width: 48,
-                height: 48,
+                width: ELayout.toolbarControlHeight,
+                height: ELayout.toolbarControlHeight,
                 decoration: BoxDecoration(
                   color: isSelected
                       ? Color(selectedColorValue).withValues(alpha: 0.2)
                       : EColors.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.medium),
+                  borderRadius: ELayout.borderRadiusMd,
                   border: Border.all(
                     color: isSelected
                         ? Color(selectedColorValue)
@@ -211,7 +210,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
                   color: isSelected
                       ? Color(selectedColorValue)
                       : EColors.textSecondary,
-                  size: 24,
+                  size: 20,
                 ),
               ),
             );
@@ -226,7 +225,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Notes', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: notesController,
           maxLines: 4,
@@ -237,7 +236,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
             filled: true,
             fillColor: EColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: const BorderSide(color: EColors.surfaceRaised),
             ),
           ),

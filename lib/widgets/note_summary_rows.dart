@@ -7,7 +7,6 @@ import 'package:health_notes/models/symptom.dart';
 import 'package:health_notes/screens/drug_trends_screen.dart';
 import 'package:health_notes/screens/symptom_trends_screen.dart';
 import 'package:health_notes/screens/tool_detail_screen.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
 import 'package:health_notes/widgets/accent_border_card.dart';
 import 'package:health_notes/widgets/condition_badge.dart';
@@ -38,7 +37,7 @@ class const SymptomSummaryRow({required final Symptom symptom})
             children: [
               Expanded(child: _nameText()),
               if (symptom.severityLevel > 0) ...[
-                HSpace.s,
+                HSpace.sm,
                 StatusTintChip(
                   text: '${symptom.severityLevel}',
                   color: severityColor,
@@ -115,7 +114,7 @@ class const MedicationSummaryRow({required final DrugDose dose})
             ),
           ),
           if (dose.dosage > 0) ...[
-            HSpace.s,
+            HSpace.sm,
             StatusTintChip(text: dose.displayDosage, color: EColors.accentGlow),
           ],
         ],

@@ -4,8 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/drug_dose.dart';
 import 'package:health_notes/models/drug_name.dart';
 import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
 import 'package:health_notes/widgets/form_section_container.dart';
 import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
@@ -35,7 +33,7 @@ class const MedicationsSection({
         isEditable: isEditable,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [_header(), VSpace.s, _content(context)],
+          children: [_header(), VSpace.sm, _content(context)],
         ),
       ),
     );
@@ -78,7 +76,7 @@ class const MedicationsSection({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (dueOccurrences.isNotEmpty) ...[_dueToday(), VSpace.m],
+        if (dueOccurrences.isNotEmpty) ...[_dueToday(), VSpace.lg],
         if (drugDoses.isEmpty && dueOccurrences.isEmpty) _emptyEditable(),
         ...drugDoses.asMap().entries.map((entry) {
           final index = entry.key;
@@ -103,7 +101,7 @@ class const MedicationsSection({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Due today', style: EText.label.large.size(12)),
-        VSpace.s,
+        VSpace.sm,
         Wrap(
           spacing: 8,
           runSpacing: 16,
@@ -127,7 +125,7 @@ class const MedicationsSection({
     DrugDoseControllers doseControllers,
   ) {
     return ECard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -141,7 +139,7 @@ class const MedicationsSection({
                   onChanged: (value) => onUpdate(index, name: DrugName(value)),
                 ),
               ),
-              HSpace.s,
+              HSpace.sm,
               IconButton(
                 tooltip: 'Remove medication',
                 onPressed: () => onRemove(index),
@@ -149,7 +147,7 @@ class const MedicationsSection({
               ),
             ],
           ),
-          VSpace.s,
+          VSpace.sm,
           Row(
             children: [
               Expanded(
@@ -164,7 +162,7 @@ class const MedicationsSection({
                   },
                 ),
               ),
-              HSpace.s,
+              HSpace.sm,
               SizedBox(
                 width: 80,
                 child: TextField(
@@ -206,7 +204,7 @@ class const MedicationsSection({
       filled: true,
       fillColor: EColors.surface,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         borderSide: const BorderSide(color: EColors.surfaceRaised),
       ),
     );

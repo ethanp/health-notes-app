@@ -18,7 +18,6 @@ import 'package:health_notes/widgets/sync_status_widget.dart';
 import 'package:health_notes/widgets/activity_chart_mode.dart';
 import 'package:health_notes/widgets/tool_activity_calendar.dart';
 import 'package:health_notes/widgets/tool_note_card.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const ToolDetailScreen({
   required final String toolId,
@@ -100,18 +99,18 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             padding: ELayout.pagePadding.plusBottomInset(context),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                if (tool != null) ...[toolHeaderCard(tool), VSpace.l],
+                if (tool != null) ...[toolHeaderCard(tool), VSpace.xl],
                 statisticsCard(sortedNotes),
-                VSpace.l,
+                VSpace.xl,
                 ToolActivityCalendar(
                   toolName: toolName,
                   activityData: activityData,
                   onDateTap: (context, date, count) =>
                       handleDateTap(context, date, count, sortedNotes),
                 ),
-                VSpace.l,
+                VSpace.xl,
                 searchSection(),
-                VSpace.l,
+                VSpace.xl,
                 notesSection(filteredNotes),
               ]),
             ),
@@ -131,16 +130,16 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
           Row(
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: ELayout.toolbarControlHeight,
+                height: ELayout.toolbarControlHeight,
                 decoration: AppComponents.tintedSolidDecoration(
                   EColors.accent,
-                  radius: AppRadius.medium,
+                  radius: ELayout.radiusMd,
                   borderWidth: 0,
                 ),
-                child: Icon(Icons.build, color: EColors.accent, size: 24),
+                child: Icon(Icons.build, color: EColors.accent, size: 20),
               ),
-              HSpace.m,
+              HSpace.lg,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,7 +159,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             ],
           ),
           if (tool.description.isNotEmpty) ...[
-            VSpace.m,
+            VSpace.lg,
             Text(tool.description, style: EText.body.medium.secondary),
           ],
         ],
@@ -173,7 +172,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Text(category.name, style: EText.caption),
     );
@@ -200,11 +199,11 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Statistics', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(child: statItem('Total Uses', '$totalUses')),
-              HSpace.m,
+              HSpace.lg,
               Expanded(
                 child: statItem(
                   'First Applied',
@@ -213,7 +212,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
               ),
             ],
           ),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(
@@ -222,7 +221,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
                   lastUse != null ? lastUse.monthDayYear : '-',
                 ),
               ),
-              HSpace.m,
+              HSpace.lg,
               Expanded(child: statItem('Uses / Month', avgPerMonth)),
             ],
           ),
@@ -233,10 +232,10 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
 
   Widget statItem(String label, String value) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.all(ELayout.spaceMd),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,7 +253,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Search Notes', style: EText.label.large),
-        VSpace.s,
+        VSpace.sm,
         HealthNotesSearchField(
           controller: searchController,
           placeholder: 'Search notes...',
@@ -277,28 +276,28 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Health notes (${notes.length})', style: EText.sectionTitle),
-        VSpace.s,
+        VSpace.sm,
         ...notes.map((note) => ToolNoteCard(note: note, toolId: widget.toolId)),
       ],
     );
   }
 
   Map<DateTime, int> toolUseCountByDay(List<HealthNote> notes) {
-    final data = <DateTime, int>{};
+    final countByDay = <DateTime, int>{};
 
     for (final note in notes) {
       final dateKey = note.dateTime.startOfDay;
       final usageCount = note.appliedTools
           .where((t) => t.toolId == widget.toolId)
           .length;
-      data.update(
+      countByDay.update(
         dateKey,
         (count) => count + usageCount,
         ifAbsent: () => usageCount,
       );
     }
 
-    return data;
+    return countByDay;
   }
 
   List<HealthNote> notesMatchingQuery(List<HealthNote> notes) {
@@ -350,7 +349,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             children: [
               usageBadge(count),
               if (appliedTool.note.isNotEmpty) ...[
-                VSpace.m,
+                VSpace.lg,
                 Text(appliedTool.note, style: EText.body.medium),
               ],
             ],
@@ -383,7 +382,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               usageBadge(count),
-              VSpace.m,
+              VSpace.lg,
               Text(
                 'Applied in ${notesForDate.length} note${notesForDate.length == 1 ? '' : 's'}',
                 style: EText.body.medium.white,
@@ -419,12 +418,12 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
   Widget usageBadge(int count) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.s,
+        horizontal: ELayout.spaceMd,
+        vertical: ELayout.spaceSm,
       ),
       decoration: BoxDecoration(
         color: EColors.accent.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(AppRadius.large),
+        borderRadius: ELayout.borderRadiusLg,
         border: Border.all(
           color: EColors.accent.withValues(alpha: 0.4),
           width: 1,

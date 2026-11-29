@@ -7,8 +7,6 @@ import 'package:health_notes/providers/sync_provider.dart';
 import 'package:health_notes/screens/conditions_screen.dart';
 import 'package:health_notes/screens/medication_schedules_screen.dart';
 import 'package:health_notes/screens/my_tools_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 enum LibrarySlot({
   required final IconData icon,
@@ -48,7 +46,7 @@ class const LibraryScreen() extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: ELayout.pagePadding.plusBottomInset(context),
           itemCount: LibrarySlot.values.length,
-          separatorBuilder: (_, _) => VSpace.s,
+          separatorBuilder: (_, _) => VSpace.sm,
           itemBuilder: (context, slotIndex) {
             final slot = LibrarySlot.values[slotIndex];
             return _LibrarySlotRow(
@@ -71,12 +69,12 @@ class const _LibrarySlotRow({
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onActivated,
-      borderRadius: BorderRadius.circular(AppRadius.medium),
+      borderRadius: ELayout.borderRadiusMd,
       child: ECard(
         child: Row(
           children: [
             _slotIcon(),
-            HSpace.m,
+            HSpace.lg,
             Expanded(child: _slotLabels()),
             const Icon(Icons.chevron_right, color: EColors.textTertiary),
           ],
@@ -91,7 +89,7 @@ class const _LibrarySlotRow({
       height: 36,
       decoration: BoxDecoration(
         color: EColors.accent.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Icon(slot.icon, size: 18, color: EColors.accent),
     );

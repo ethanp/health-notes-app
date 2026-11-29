@@ -3,11 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health_notes/models/applied_tool.dart';
 import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/applied_tool_picker_sheet.dart';
 import 'package:health_notes/widgets/form_section_container.dart';
 import 'package:health_notes/widgets/note_summary_rows.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const AppliedToolsSection({
   required final bool isEditable,
@@ -23,7 +21,7 @@ class const AppliedToolsSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(context), VSpace.s, _content(context)],
+        children: [_header(context), VSpace.sm, _content(context)],
       ),
     );
   }
@@ -72,7 +70,7 @@ class const AppliedToolsSection({
     TextEditingController noteController,
   ) {
     return ECard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -86,7 +84,7 @@ class const AppliedToolsSection({
               ),
             ],
           ),
-          VSpace.s,
+          VSpace.sm,
           TextField(
             controller: noteController,
             style: EText.body.medium,

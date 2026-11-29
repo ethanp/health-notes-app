@@ -15,7 +15,6 @@ import 'package:health_notes/widgets/condition_detail/condition_detail_header.da
 import 'package:health_notes/widgets/condition_detail/condition_statistics_section.dart';
 import 'package:health_notes/widgets/condition_entry_edit_modal.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/sync_status_widget.dart';
 import 'package:intl/intl.dart';
 
@@ -115,15 +114,15 @@ class _ConditionDetailScreenState()
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ConditionDetailHeader(condition: condition),
-              VSpace.l,
+              VSpace.xl,
               ConditionStatisticsSection(
                 condition: condition,
                 entries: entries,
                 linkedSymptoms: linkedSymptoms,
               ),
-              VSpace.l,
+              VSpace.xl,
               viewSelector(),
-              VSpace.l,
+              VSpace.xl,
               ...selectedViewContent(condition, entries, linkedSymptoms),
             ],
           ),

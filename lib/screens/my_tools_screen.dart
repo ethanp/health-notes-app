@@ -6,8 +6,6 @@ import 'package:health_notes/models/health_tool_category.dart';
 import 'package:health_notes/providers/health_tools_provider.dart';
 import 'package:health_notes/screens/health_tool_category_form.dart';
 import 'package:health_notes/screens/health_tool_category_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
 import 'package:health_notes/widgets/refreshable_list_view.dart';
 import 'package:health_notes/widgets/sync_status_widget.dart';
@@ -71,22 +69,22 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
       },
       items: categories,
       itemBuilder: (category) => categoryCard(category),
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
     );
   }
 
   Widget categoryCard(HealthToolCategory category) {
     return ECard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       padding: EdgeInsets.zero,
       child: InkWell(
         onTap: () => _navigateToCategory(category),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.m),
+          padding: const EdgeInsets.all(ELayout.spaceLg),
           child: Row(
             children: [
               categoryIcon(category),
-              HSpace.m,
+              HSpace.lg,
               Expanded(child: categoryDetails(category)),
               const Icon(
                 Icons.chevron_right,
@@ -140,16 +138,16 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
 
   Widget categoryIcon(HealthToolCategory category) {
     return Container(
-      width: 48,
-      height: 48,
+      width: ELayout.toolbarControlHeight,
+      height: ELayout.toolbarControlHeight,
       decoration: BoxDecoration(
         color: _parseColor(category.colorHex),
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
       ),
       child: Icon(
         _getIconData(category.iconName),
         color: Colors.white,
-        size: 24,
+        size: 20,
       ),
     );
   }

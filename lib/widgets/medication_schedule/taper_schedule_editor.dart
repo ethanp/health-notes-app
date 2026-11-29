@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 import 'schedule_form_fields.dart';
 import 'schedule_step_draft.dart';
@@ -22,7 +20,7 @@ class const TaperScheduleEditor({
         for (final stepIndex in steps.asMap().keys) ...[
           if (stepIndex > 0)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
+              padding: const EdgeInsets.symmetric(vertical: ELayout.spaceSm),
               child: Text('then', style: EText.label.medium.tertiary),
             ),
           TaperStepCard(
@@ -33,7 +31,7 @@ class const TaperScheduleEditor({
             onRemove: () => onRemoveStep(stepIndex),
           ),
         ],
-        VSpace.m,
+        VSpace.lg,
         OutlinedButton(onPressed: onAddStep, child: const Text('Then')),
       ],
     );
@@ -67,11 +65,11 @@ class const TaperStepCard({
                   onChanged: (_) => onChanged(),
                 ),
               ),
-              HSpace.s,
+              HSpace.sm,
               Text(unit),
-              HSpace.m,
+              HSpace.lg,
               const Text('for'),
-              HSpace.s,
+              HSpace.sm,
               SizedBox(
                 width: 64,
                 child: TextField(
@@ -84,7 +82,7 @@ class const TaperStepCard({
               ),
             ],
           ),
-          VSpace.s,
+          VSpace.sm,
           PartOfDayChoices(dose: dose, onChanged: onChanged),
           if (canRemove)
             Align(

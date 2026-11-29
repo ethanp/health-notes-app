@@ -1,7 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 
 class const BulkDoseSheet({
@@ -67,8 +66,8 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
           alignment: Alignment.bottomCenter,
           child: ClipRRect(
             borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(AppRadius.extraLarge),
-              topRight: Radius.circular(AppRadius.extraLarge),
+              topLeft: Radius.circular(ELayout.radiusXl),
+              topRight: Radius.circular(ELayout.radiusXl),
             ),
             child: Container(
               color: EColors.backgroundLift,
@@ -84,7 +83,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
                         maxHeight: screenHeight * 0.92,
                       ),
                       child: AnimatedPadding(
-                        duration: const Duration(milliseconds: 120),
+                        duration: EMotion.fast,
                         curve: Curves.easeOut,
                         padding: EdgeInsets.only(bottom: keyboardInset),
                         child: _sheetContent(),
@@ -105,25 +104,25 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          AppSpacing.m,
-          AppSpacing.s,
-          AppSpacing.m,
-          AppSpacing.l,
+          ELayout.spaceLg,
+          ELayout.spaceSm,
+          ELayout.spaceLg,
+          ELayout.spaceXl,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _grabber(),
-            VSpace.sm,
+            VSpace.md,
             _header(),
-            VSpace.s,
+            VSpace.sm,
             _datesSummary(),
-            VSpace.l,
+            VSpace.xl,
             _dosageField(),
-            VSpace.m,
+            VSpace.lg,
             _unitField(),
-            VSpace.l,
+            VSpace.xl,
             _addButton(),
           ],
         ),
@@ -138,7 +137,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
         height: 4,
         decoration: BoxDecoration(
           color: EColors.borderStrong,
-          borderRadius: BorderRadius.circular(AppRadius.xs),
+          borderRadius: BorderRadius.circular(2),
         ),
       ),
     );
@@ -177,7 +176,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Dosage amount', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: _dosageController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -191,7 +190,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
             filled: true,
             fillColor: EColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: const BorderSide(color: EColors.surfaceRaised),
             ),
           ),
@@ -205,7 +204,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Unit', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: _unitController,
           style: EText.body.medium,
@@ -217,7 +216,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
             filled: true,
             fillColor: EColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: const BorderSide(color: EColors.surfaceRaised),
             ),
           ),

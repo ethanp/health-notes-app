@@ -5,7 +5,6 @@ import 'package:health_notes/models/health_note.dart';
 import 'package:health_notes/providers/health_notes_provider.dart';
 import 'package:health_notes/screens/health_note_view_screen.dart';
 import 'package:health_notes/screens/trends/base_trends_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 import 'package:health_notes/utils/note_filter_utils.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
@@ -112,12 +111,12 @@ class _SubSymptomTrendsScreenState()
       padding: const EdgeInsets.only(top: 8),
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.s,
+          horizontal: ELayout.spaceMd,
+          vertical: ELayout.spaceSm,
         ),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.2),
-          borderRadius: BorderRadius.circular(AppRadius.large),
+          borderRadius: ELayout.borderRadiusLg,
           border: Border.all(color: color.withValues(alpha: 0.4), width: 1),
         ),
         child: Text(

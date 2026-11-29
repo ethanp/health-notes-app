@@ -1,16 +1,16 @@
 extension WholeNumberOrTrimmedDecimal on num {
   String get wholeNumberOrTrimmedDecimal {
-    final value = toDouble();
-    if (value.isNaN || value.isInfinite) {
-      return value.toString();
+    final number = toDouble();
+    if (number.isNaN || number.isInfinite) {
+      return number.toString();
     }
-    if (value.truncateToDouble() == value) {
-      return value.toInt().toString();
+    if (number.truncateToDouble() == number) {
+      return number.toInt().toString();
     }
 
-    final plain = value.toString();
+    final plain = number.toString();
     if (plain.contains('e') || plain.contains('E')) {
-      final expanded = value.toStringAsFixed(10);
+      final expanded = number.toStringAsFixed(10);
       return expanded.replaceFirst(RegExp(r'\.?0+$'), '');
     }
     return plain;

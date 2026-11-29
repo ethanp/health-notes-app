@@ -3,7 +3,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 enum SyncStatusType() {
   loading,
@@ -54,7 +53,7 @@ class SyncStatusWidget extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(AppSpacing.l),
+            padding: const EdgeInsets.all(ELayout.spaceXl),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
@@ -64,7 +63,7 @@ class SyncStatusWidget extends ConsumerWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(AppRadius.extraLarge),
+              borderRadius: ELayout.borderRadiusXl,
             ),
             child: const SizedBox(
               width: 40,
@@ -73,7 +72,7 @@ class SyncStatusWidget extends ConsumerWidget {
             ),
           ),
           if (message != null) ...[
-            VSpace.m,
+            VSpace.lg,
             Text(
               message!,
               style: EText.body.medium,
@@ -88,11 +87,11 @@ class SyncStatusWidget extends ConsumerWidget {
   Widget _syncingState(WidgetRef ref) {
     return Center(
       child: Container(
-        padding: const EdgeInsets.all(AppSpacing.l),
-        margin: const EdgeInsets.all(AppSpacing.l),
+        padding: const EdgeInsets.all(ELayout.spaceXl),
+        margin: const EdgeInsets.all(ELayout.spaceXl),
         decoration: BoxDecoration(
           gradient: AppComponents.cardGradient,
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: ELayout.borderRadiusMd,
           border: Border.all(
             color: EColors.surfaceRaised.withValues(alpha: 0.3),
             width: 1,
@@ -102,21 +101,21 @@ class SyncStatusWidget extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const ESyncPhaseIcon(),
-            VSpace.m,
+            VSpace.lg,
             Text(
               ref.watch(syncStatusCaptionProvider),
               style: EText.headline.small,
               textAlign: TextAlign.center,
             ),
             if (message != null) ...[
-              VSpace.s,
+              VSpace.sm,
               Text(
                 message!,
                 style: EText.body.medium.muted,
                 textAlign: TextAlign.center,
               ),
             ],
-            if (child != null) ...[VSpace.m, child!],
+            if (child != null) ...[VSpace.lg, child!],
           ],
         ),
       ),
@@ -127,13 +126,13 @@ class SyncStatusWidget extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         gradient: AppComponents.cardGradient,
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
         border: Border.all(
           color: EColors.surfaceRaised.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       child: Row(
         children: [
           const SizedBox(
@@ -141,7 +140,7 @@ class SyncStatusWidget extends ConsumerWidget {
             height: 20,
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
-          HSpace.m,
+          HSpace.lg,
           Expanded(
             child: Text(
               message ?? 'Loading...',
@@ -156,8 +155,8 @@ class SyncStatusWidget extends ConsumerWidget {
   Widget _errorState() {
     return Center(
       child: Container(
-        padding: const EdgeInsets.all(AppSpacing.l),
-        margin: const EdgeInsets.all(AppSpacing.l),
+        padding: const EdgeInsets.all(ELayout.spaceXl),
+        margin: const EdgeInsets.all(ELayout.spaceXl),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
@@ -167,7 +166,7 @@ class SyncStatusWidget extends ConsumerWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: ELayout.borderRadiusMd,
           border: Border.all(
             color: EColors.danger.withValues(alpha: 0.3),
             width: 1,
@@ -177,14 +176,14 @@ class SyncStatusWidget extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.warning, size: 48, color: EColors.danger),
-            VSpace.m,
+            VSpace.lg,
             Text(
               'Error',
               style: EText.headline.small,
               textAlign: TextAlign.center,
             ),
             if (errorMessage != null) ...[
-              VSpace.s,
+              VSpace.sm,
               Text(
                 errorMessage!,
                 style: EText.body.medium.muted,
@@ -192,10 +191,10 @@ class SyncStatusWidget extends ConsumerWidget {
               ),
             ],
             if (onRetry != null) ...[
-              VSpace.m,
+              VSpace.lg,
               FilledButton(onPressed: onRetry, child: const Text('Retry')),
             ],
-            if (child != null) ...[VSpace.m, child!],
+            if (child != null) ...[VSpace.lg, child!],
           ],
         ),
       ),

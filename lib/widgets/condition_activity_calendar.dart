@@ -5,8 +5,6 @@ import 'package:health_notes/models/condition.dart';
 import 'package:health_notes/models/condition_entry.dart';
 import 'package:health_notes/providers/conditions_provider.dart';
 import 'package:health_notes/services/condition_activity_aggregator.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
 import 'package:health_notes/widgets/health_notes_month_stack.dart';
 
@@ -96,11 +94,11 @@ class const ConditionActivityCalendar({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Severity 0–10', style: EText.body.small.muted),
-        VSpace.s,
+        VSpace.sm,
         Row(
           children: [
             Text('Mild', style: EText.body.small.muted),
-            HSpace.s,
+            HSpace.sm,
             ...List.generate(5, (index) {
               final severity = (index + 1) * 2;
               return Container(
@@ -109,11 +107,11 @@ class const ConditionActivityCalendar({
                 margin: const EdgeInsets.only(right: 2),
                 decoration: BoxDecoration(
                   color: SymptomSeverity.hslGreenToRed(severity),
-                  borderRadius: BorderRadius.circular(AppRadius.xs),
+                  borderRadius: BorderRadius.circular(2),
                 ),
               );
             }),
-            HSpace.s,
+            HSpace.sm,
             Text('Severe', style: EText.body.small.muted),
           ],
         ),

@@ -1,7 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 abstract final class ScheduleFormFields() {
   static InputDecoration decoration({String? hint}) {
@@ -11,11 +9,11 @@ abstract final class ScheduleFormFields() {
       filled: true,
       fillColor: EColors.surface,
       contentPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.m,
-        vertical: AppSpacing.s,
+        horizontal: ELayout.spaceLg,
+        vertical: ELayout.spaceSm,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         borderSide: const BorderSide(color: EColors.surfaceRaised),
       ),
     );
@@ -31,7 +29,7 @@ abstract final class ScheduleFormFields() {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: controller,
           style: EText.body.medium,

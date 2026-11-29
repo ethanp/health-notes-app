@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const AnimatedWelcomeCard({
   required final String title,
@@ -63,13 +61,13 @@ class _AnimatedWelcomeCardState()
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: const EdgeInsets.all(ELayout.spaceXl),
         child: AnimationLimiter(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: AnimationConfiguration.toStaggeredList(
-              duration: AppAnimation.slow,
+              duration: EMotion.emphasized,
               childAnimationBuilder: (widget) => SlideAnimation(
                 horizontalOffset: 50.0,
                 child: FadeInAnimation(child: widget),
@@ -86,7 +84,7 @@ class _AnimatedWelcomeCardState()
                       child: Transform.scale(
                         scale: _pulseAnimation.value,
                         child: Container(
-                          padding: const EdgeInsets.all(AppSpacing.l),
+                          padding: const EdgeInsets.all(ELayout.spaceXl),
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
@@ -101,7 +99,7 @@ class _AnimatedWelcomeCardState()
                               end: Alignment.bottomRight,
                             ),
                             borderRadius: BorderRadius.circular(
-                              AppRadius.extraLarge,
+                              ELayout.radiusXl,
                             ),
                             boxShadow: [
                               BoxShadow(
@@ -122,19 +120,19 @@ class _AnimatedWelcomeCardState()
                     );
                   },
                 ),
-                VSpace.l,
+                VSpace.xl,
                 Text(
                   widget.title,
                   style: EText.headline.medium,
                   textAlign: TextAlign.center,
                 ),
-                VSpace.m,
+                VSpace.lg,
                 Text(
                   widget.message,
                   style: EText.body.medium.secondary,
                   textAlign: TextAlign.center,
                 ),
-                if (widget.action != null) ...[VSpace.l, widget.action!],
+                if (widget.action != null) ...[VSpace.xl, widget.action!],
               ],
             ),
           ),
@@ -165,14 +163,14 @@ class _AnimatedProgressCardState()
   void initState() {
     super.initState();
     _progressController = AnimationController(
-      duration: AppAnimation.slow,
+      duration: EMotion.emphasized,
       vsync: this,
     );
     _progressAnimation = Tween<double>(begin: 0.0, end: widget.progress)
         .animate(
           CurvedAnimation(
             parent: _progressController,
-            curve: AppAnimation.curve,
+            curve: EMotion.curve,
           ),
         );
     _progressController.forward();
@@ -189,7 +187,7 @@ class _AnimatedProgressCardState()
           ).animate(
             CurvedAnimation(
               parent: _progressController,
-              curve: AppAnimation.curve,
+              curve: EMotion.curve,
             ),
           );
       _progressController.forward(from: 0.0);
@@ -216,14 +214,14 @@ class _AnimatedProgressCardState()
                   color: widget.progressColor ?? EColors.accent,
                   size: 24,
                 ),
-                HSpace.s,
+                HSpace.sm,
               ],
               Expanded(child: Text(widget.title, style: EText.cardTitle)),
             ],
           ),
-          VSpace.s,
+          VSpace.sm,
           Text(widget.message, style: EText.body.small.tertiary),
-          VSpace.m,
+          VSpace.lg,
           AnimatedBuilder(
             animation: _progressAnimation,
             builder: (context, child) {
@@ -242,12 +240,12 @@ class _AnimatedProgressCardState()
                       Text('${widget.progress * 100}%', style: EText.caption),
                     ],
                   ),
-                  VSpace.s,
+                  VSpace.sm,
                   Container(
                     height: 8,
                     decoration: BoxDecoration(
                       color: EColors.surfaceRaised,
-                      borderRadius: BorderRadius.circular(AppRadius.small),
+                      borderRadius: ELayout.borderRadiusSm,
                     ),
                     child: FractionallySizedBox(
                       alignment: Alignment.centerLeft,
@@ -263,7 +261,7 @@ class _AnimatedProgressCardState()
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
                           ),
-                          borderRadius: BorderRadius.circular(AppRadius.small),
+                          borderRadius: ELayout.borderRadiusSm,
                         ),
                       ),
                     ),

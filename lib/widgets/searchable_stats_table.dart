@@ -1,7 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const SearchableStatsTable({
   required final String searchPlaceholder,
@@ -46,9 +44,9 @@ class _SearchableStatsTableState() extends State<SearchableStatsTable> {
               prefixIcon: const Icon(Icons.search),
             ),
           ),
-          VSpace.s,
+          VSpace.sm,
           Text('${widget.stats.length} total', style: EText.body.small.muted),
-          VSpace.s,
+          VSpace.sm,
           _buildList(filtered),
         ],
       ),
@@ -111,8 +109,8 @@ class const _StatsRow({
           Expanded(child: Text(label, style: EText.body.medium.white.semibold)),
           Container(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.s,
+              horizontal: ELayout.spaceMd,
+              vertical: ELayout.spaceSm,
             ),
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -121,7 +119,7 @@ class const _StatsRow({
                   EColors.accent.withValues(alpha: 0.1),
                 ],
               ),
-              borderRadius: BorderRadius.circular(AppRadius.large),
+              borderRadius: ELayout.borderRadiusLg,
               border: Border.all(color: EColors.accent.withValues(alpha: 0.3)),
             ),
             child: Text(

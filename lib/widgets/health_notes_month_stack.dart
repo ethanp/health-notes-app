@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
 import 'package:health_notes/widgets/activity_chart_mode.dart';
 
@@ -140,12 +138,12 @@ class const HealthNotesMonthStack({
         children: [
           Text(title, style: EText.cardTitle),
           if (!showCharts) ...[
-            VSpace.s,
+            VSpace.sm,
             Text(subtitle, style: EText.body.small.muted),
-            VSpace.m,
+            VSpace.lg,
             legend,
           ],
-          VSpace.m,
+          VSpace.lg,
           if (showCharts)
             ECalendarCharts(
               dailyMeasures: _dailyMeasures(now),
@@ -216,7 +214,7 @@ class const _HealthNotesCalendarEmpty() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.l),
+      padding: const EdgeInsets.all(ELayout.spaceXl),
       child: Center(
         child: Column(
           children: [
@@ -225,12 +223,12 @@ class const _HealthNotesCalendarEmpty() extends StatelessWidget {
               size: 48,
               color: EColors.textMuted.withValues(alpha: 0.5),
             ),
-            VSpace.m,
+            VSpace.lg,
             Text(
               'No activity data available',
               style: EText.body.medium.muted.semibold,
             ),
-            VSpace.s,
+            VSpace.sm,
             Text(
               'Start recording data to see trends',
               style: EText.body.small.copyWith(

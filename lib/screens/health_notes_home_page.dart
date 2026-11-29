@@ -10,7 +10,6 @@ import 'package:health_notes/providers/health_notes_provider.dart';
 import 'package:health_notes/screens/filter_modal.dart';
 import 'package:health_notes/screens/health_note_form.dart';
 import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/app_dialogs.dart';
 import 'package:health_notes/widgets/app_filter_chip.dart';
 import 'package:health_notes/widgets/health_notes_search_field.dart';
@@ -18,7 +17,6 @@ import 'package:health_notes/widgets/health_note_card.dart';
 import 'package:health_notes/widgets/animated_welcome_card.dart';
 import 'package:health_notes/widgets/refreshable_list_view.dart';
 import 'package:health_notes/widgets/sync_status_widget.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:intl/intl.dart';
 
 class const HealthNotesHomePage() extends ConsumerStatefulWidget {
@@ -42,13 +40,13 @@ class _HealthNotesHomePageState()
   void initState() {
     super.initState();
     _animationController = AnimationController(
-      duration: AppAnimation.medium,
+      duration: EMotion.emphasized,
       vsync: this,
     );
     _slideAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _animationController,
-        curve: AppAnimation.slideCurve,
+        curve: EMotion.curve,
       ),
     );
     _animationController.forward();
@@ -168,7 +166,7 @@ class _HealthNotesHomePageState()
 
   Widget searchBar() {
     return Container(
-      margin: const EdgeInsets.all(AppSpacing.m),
+      margin: const EdgeInsets.all(ELayout.spaceLg),
       child: Row(
         children: [
           Expanded(
@@ -184,7 +182,7 @@ class _HealthNotesHomePageState()
                   : null,
             ),
           ),
-          HSpace.s,
+          HSpace.sm,
           IconButton(
             tooltip: 'Filters',
             onPressed: () => showFilterModal(),
@@ -214,7 +212,7 @@ class _HealthNotesHomePageState()
   Widget filterChips(List<HealthNote> notes) {
     return Container(
       height: 50,
-      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+      margin: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
@@ -243,7 +241,7 @@ class _HealthNotesHomePageState()
     bool isClearAll = false,
   }) {
     return Container(
-      margin: const EdgeInsets.only(right: AppSpacing.s),
+      margin: const EdgeInsets.only(right: ELayout.spaceSm),
       child: AppFilterChip(label: label, isActive: isClearAll, onTap: onTap),
     );
   }
@@ -369,15 +367,15 @@ class _HealthNotesHomePageState()
   Widget noteDismissBackground() {
     return Container(
       margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.m,
-        vertical: AppSpacing.xs,
+        horizontal: ELayout.spaceLg,
+        vertical: ELayout.spaceXs,
       ),
       decoration: BoxDecoration(
         color: EColors.danger,
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
       ),
       alignment: Alignment.centerRight,
-      padding: const EdgeInsets.only(right: AppSpacing.l),
+      padding: const EdgeInsets.only(right: ELayout.spaceXl),
       child: const Icon(Icons.delete, color: Colors.white, size: 30),
     );
   }

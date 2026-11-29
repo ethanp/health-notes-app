@@ -3,10 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_notes/models/health_tool_category.dart';
 import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/color_picker_grid.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const HealthToolCategoryForm({
   final HealthToolCategory? category,
@@ -86,11 +84,11 @@ class _HealthToolCategoryFormState()
           padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
-            VSpace.m,
+            VSpace.lg,
             descriptionSection(),
-            VSpace.m,
+            VSpace.lg,
             iconSection(),
-            VSpace.m,
+            VSpace.lg,
             colorSection(),
           ],
         ),
@@ -104,7 +102,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Category name', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -114,7 +112,7 @@ class _HealthToolCategoryFormState()
               filled: true,
               fillColor: EColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.small),
+                borderRadius: ELayout.borderRadiusSm,
                 borderSide: const BorderSide(color: EColors.surfaceRaised),
               ),
             ),
@@ -130,12 +128,12 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Description', style: EText.sectionTitle),
-          VSpace.s,
+          VSpace.sm,
           Text(
             'Describe what this category is for',
             style: EText.body.medium.tertiary,
           ),
-          VSpace.m,
+          VSpace.lg,
           TextField(
             controller: _descriptionController,
             style: EText.body.medium,
@@ -147,7 +145,7 @@ class _HealthToolCategoryFormState()
               filled: true,
               fillColor: EColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.small),
+                borderRadius: ELayout.borderRadiusSm,
                 borderSide: const BorderSide(color: EColors.surfaceRaised),
               ),
             ),
@@ -163,7 +161,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Icon', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           iconChoices(),
         ],
       ),
@@ -180,12 +178,12 @@ class _HealthToolCategoryFormState()
           onTap: () => setState(() => _selectedIcon = icon['value']!),
           child: Container(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.s,
+              horizontal: ELayout.spaceMd,
+              vertical: ELayout.spaceSm,
             ),
             decoration: BoxDecoration(
               color: isSelected ? EColors.accent : EColors.surface,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: ELayout.borderRadiusXl,
               border: Border.all(
                 color: isSelected ? EColors.accent : EColors.surface,
               ),
@@ -208,7 +206,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Color', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           colorChoices(),
         ],
       ),

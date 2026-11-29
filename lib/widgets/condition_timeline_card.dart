@@ -8,7 +8,6 @@ import 'package:health_notes/services/condition_activity_aggregator.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
 import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const ConditionTimelineCard({required final Condition condition})
     extends ConsumerWidget {
@@ -24,9 +23,9 @@ class const ConditionTimelineCard({required final Condition condition})
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           header(),
-          VSpace.m,
+          VSpace.lg,
           activityPreview(entriesAsync, linkedSymptomsAsync),
-          VSpace.s,
+          VSpace.sm,
           footer(),
         ],
       ),
@@ -81,7 +80,7 @@ class const ConditionTimelineCard({required final Condition condition})
           ),
           child: Icon(condition.icon, size: 18, color: condition.color),
         ),
-        HSpace.m,
+        HSpace.lg,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +105,7 @@ class const ConditionTimelineCard({required final Condition condition})
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: AppComponents.tintedSolidDecoration(
         color,
-        radius: AppRadius.medium,
+        radius: ELayout.radiusMd,
       ),
       child: Text(
         condition.status.displayName,
@@ -136,7 +135,7 @@ class const ConditionTimelineCard({required final Condition condition})
       height: 40,
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
     );
   }
@@ -146,7 +145,7 @@ class const ConditionTimelineCard({required final Condition condition})
       height: 40,
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

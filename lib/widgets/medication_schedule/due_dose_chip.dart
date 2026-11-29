@@ -24,11 +24,11 @@ class const DueDoseChip({
       color: Colors.transparent,
       child: InkWell(
         onTap: onActivated,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         child: Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.m,
-            vertical: AppSpacing.s,
+            horizontal: ELayout.spaceLg,
+            vertical: ELayout.spaceSm,
           ),
           decoration: AppComponents.tintedSolidDecoration(EColors.accentGlow)
               .copyWith(

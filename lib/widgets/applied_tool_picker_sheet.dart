@@ -5,7 +5,6 @@ import 'package:health_notes/models/health_tool.dart';
 import 'package:health_notes/providers/health_tools_provider.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/health_notes_search_field.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const AppliedToolPickerSheet({
   required final List<dynamic> appliedTools,
@@ -50,8 +49,8 @@ class _AppliedToolPickerSheetState()
             heightFactor: 0.7,
             child: ClipRRect(
               borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(AppRadius.extraLarge),
-                topRight: Radius.circular(AppRadius.extraLarge),
+                topLeft: Radius.circular(ELayout.radiusXl),
+                topRight: Radius.circular(ELayout.radiusXl),
               ),
               child: Container(
                 color: EColors.backgroundLift,
@@ -67,12 +66,12 @@ class _AppliedToolPickerSheetState()
   Widget sheetContent() {
     return Column(
       children: [
-        VSpace.s,
-        grabber(),
         VSpace.sm,
+        grabber(),
+        VSpace.md,
         headerRow(),
         paddingHorizontal(searchField()),
-        VSpace.s,
+        VSpace.sm,
         Expanded(child: toolsList()),
       ],
     );
@@ -84,7 +83,7 @@ class _AppliedToolPickerSheetState()
       height: 4,
       decoration: BoxDecoration(
         color: EColors.borderStrong,
-        borderRadius: BorderRadius.circular(AppRadius.xs),
+        borderRadius: BorderRadius.circular(2),
       ),
     );
   }
@@ -136,9 +135,9 @@ class _AppliedToolPickerSheetState()
         }
 
         return ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.m),
+          padding: const EdgeInsets.all(ELayout.spaceLg),
           itemCount: filtered.length,
-          separatorBuilder: (_, _) => VSpace.s,
+          separatorBuilder: (_, _) => VSpace.sm,
           itemBuilder: (context, i) {
             final t = filtered[i];
             final isSelected = widget.appliedTools.any(
@@ -176,7 +175,7 @@ class _AppliedToolPickerSheetState()
                 ],
               ),
             ),
-            HSpace.m,
+            HSpace.lg,
             if (isSelected)
               Text('Selected', style: EText.body.small.muted.semibold),
           ],
@@ -191,7 +190,7 @@ class _AppliedToolPickerSheetState()
 
   Widget paddingHorizontal(Widget child) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+      padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
       child: child,
     );
   }

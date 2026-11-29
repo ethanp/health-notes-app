@@ -2,7 +2,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/check_in_metric.dart';
 import 'package:health_notes/ui/check_in_metric_appearance.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const CheckInMetricsSection({
   required final Map<String, int> selectedMetrics,
@@ -17,7 +16,7 @@ class const CheckInMetricsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Your ratings', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           ...selectedMetrics.entries.map(_metricRatingSelector),
         ],
       ),
@@ -37,7 +36,7 @@ class const CheckInMetricsSection({
       children: [
         _sliderMetadata(metric, rating, metricName),
         _ratingSliderRow(metricName, rating),
-        VSpace.sm,
+        VSpace.md,
       ],
     );
   }
@@ -46,9 +45,9 @@ class const CheckInMetricsSection({
     return Row(
       children: [
         CheckInMetricRatingPill(metric: metric, rating: rating),
-        HSpace.m,
+        HSpace.lg,
         Icon(metric.icon, size: 20, color: EColors.textPrimary),
-        HSpace.sm,
+        HSpace.md,
         Expanded(child: Text(metric.name, style: EText.label.large)),
         IconButton(
           tooltip: 'Remove metric',
@@ -96,7 +95,7 @@ class const CheckInMetricRatingPill({
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: ratingColor.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: ELayout.borderRadiusMd,
           ),
           child: Text(
             '$rating',
@@ -118,9 +117,9 @@ class const CheckInMetricsEmptyState() extends StatelessWidget {
       child: Column(
         children: [
           const Icon(Icons.bar_chart, size: 48, color: EColors.textMuted),
-          VSpace.m,
+          VSpace.lg,
           Text('No metrics available', style: EText.headline.small),
-          VSpace.s,
+          VSpace.sm,
           Text(
             'Add some metrics to start tracking your health',
             style: EText.body.medium,
@@ -143,15 +142,15 @@ class const CheckInMetricsErrorState({
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.warning_amber, size: 48, color: EColors.danger),
-          VSpace.m,
+          VSpace.lg,
           Text('Failed to load metrics', style: EText.headline.small),
-          VSpace.s,
+          VSpace.sm,
           Text(
             error.toString(),
             style: EText.body.medium,
             textAlign: TextAlign.center,
           ),
-          VSpace.m,
+          VSpace.lg,
           FilledButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),

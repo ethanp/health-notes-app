@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health_notes/models/health_note.dart';
 import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 import 'package:health_notes/utils/note_filter_utils.dart';
 import 'package:health_notes/widgets/health_note_card.dart';
@@ -42,7 +40,7 @@ class const HealthNoteDateDetailScreen({
 
   Widget dateHeader(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: BoxDecoration(
         color: EColors.backgroundLift,
         border: Border(
@@ -86,15 +84,15 @@ class const HealthNoteDateDetailScreen({
 
   Widget emptyState() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.l),
+      padding: const EdgeInsets.all(ELayout.spaceXl),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.calendar_today, size: 48, color: EColors.textSecondary),
-            VSpace.m,
+            VSpace.lg,
             Text('No notes for this date', style: EText.body.medium.primary),
-            VSpace.s,
+            VSpace.sm,
             Text(
               'Notes will appear here when you add them',
               style: EText.body.small.secondary,

@@ -160,10 +160,10 @@ Future<void> importLegacySqliteIfNeeded(PowerSyncDatabase database) async {
 
 Future<bool> _powerSyncHasAnyRows(PowerSyncDatabase database) async {
   for (final table in _productTables) {
-    final existing = await database.getOptional(
+    final anyTableRow = await database.getOptional(
       'SELECT id FROM $table LIMIT 1',
     );
-    if (existing != null) return true;
+    if (anyTableRow != null) return true;
   }
   return false;
 }
@@ -195,9 +195,9 @@ Future<void> _copyTable(
   ];
   if (selected.isEmpty) return;
 
-  final rows = sqlite.select('SELECT ${selected.join(', ')} FROM $table');
-  _logger.log('Importing ${rows.length} $table rows');
-  for (final row in rows) {
+  final legacyRows = sqlite.select('SELECT ${selected.join(', ')} FROM $table');
+  _logger.log('Importing ${legacyRows.length} $table rows');
+  for (final row in legacyRows) {
     final values = <String, Object?>{
       for (final column in selected) column: row[column],
     };

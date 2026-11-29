@@ -13,7 +13,6 @@ import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
 import 'package:health_notes/widgets/activity_calendar.dart';
 import 'package:health_notes/widgets/drug/bulk_dose_sheet.dart';
 import 'package:health_notes/widgets/health_note_card.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/services/trends_activity_aggregator.dart';
 
 class const DrugTrendsScreen({required final DrugName drugName})
@@ -96,7 +95,7 @@ class _DrugTrendsScreenState()
             style: EText.body.small.muted,
           ),
         ),
-        VSpace.sm,
+        VSpace.md,
       ],
     );
   }

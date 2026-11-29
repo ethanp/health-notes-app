@@ -7,8 +7,6 @@ import 'package:health_notes/providers/medication_schedules_provider.dart';
 import 'package:health_notes/providers/sync_provider.dart';
 import 'package:health_notes/screens/medication_schedule_detail_screen.dart';
 import 'package:health_notes/screens/medication_schedule_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/medication_schedule/schedule_card.dart';
 import 'package:health_notes/widgets/medication_schedule/schedule_scaffold.dart';
 import 'package:health_notes/widgets/sync_status_widget.dart';
@@ -57,7 +55,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
               ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.l),
+                  padding: const EdgeInsets.all(ELayout.spaceXl),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -66,15 +64,15 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
                         size: 48,
                         color: EColors.accentGlow,
                       ),
-                      VSpace.m,
+                      VSpace.lg,
                       Text('No schedules yet', style: EText.headline.small),
-                      VSpace.s,
+                      VSpace.sm,
                       Text(
                         'A taper like prednisone, or times each day like gabapentin.',
                         style: EText.body.medium.tertiary,
                         textAlign: TextAlign.center,
                       ),
-                      VSpace.l,
+                      VSpace.xl,
                       FilledButton(
                         onPressed: () => _showScheduleForm(context),
                         child: const Text('Set up a schedule'),
@@ -106,7 +104,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
         padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           ..._section(context, title: 'Active', schedules: active),
-          if (active.isNotEmpty && ended.isNotEmpty) VSpace.l,
+          if (active.isNotEmpty && ended.isNotEmpty) VSpace.xl,
           ..._section(context, title: 'Ended', schedules: ended),
         ],
       ),
@@ -121,7 +119,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
     if (schedules.isEmpty) return [];
     return [
       Text(title, style: EText.sectionTitle),
-      VSpace.s,
+      VSpace.sm,
       ...schedules.map(
         (schedule) => ScheduleCard(
           schedule: schedule,

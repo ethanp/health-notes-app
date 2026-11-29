@@ -27,21 +27,7 @@ extension MetricTypeAppearance on MetricType {
 }
 
 abstract final class MetricColorPalette() {
-  static const List<Color> colors = [
-    EColors.accent,
-    EColors.accentGlow,
-    EColors.success,
-    EColors.warning,
-    EColors.success,
-    EColors.warning,
-    EColors.danger,
-    Color(0xFFAF52DE),
-    Color(0xFF5AC8FA),
-    Color(0xFF5856D6),
-    Color(0xFFFF2D55),
-    Color(0xFFA2845E),
-    EColors.textMuted,
-  ];
+  static const List<Color> colors = EChartSeriesColors.all;
 }
 
 abstract final class MetricIconPalette() {

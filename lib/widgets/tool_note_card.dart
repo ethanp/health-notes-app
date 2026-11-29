@@ -2,8 +2,6 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/health_note.dart';
 import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 
 class const ToolNoteCard({
@@ -18,7 +16,7 @@ class const ToolNoteCard({
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: InkWell(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -68,7 +66,7 @@ class const ToolNoteCard({
                   ],
                 ),
               ),
-              HSpace.s,
+              HSpace.sm,
               Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),

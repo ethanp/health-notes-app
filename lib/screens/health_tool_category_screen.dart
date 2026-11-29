@@ -5,11 +5,9 @@ import 'package:health_notes/models/health_tool.dart';
 import 'package:health_notes/models/health_tool_category.dart';
 import 'package:health_notes/providers/health_tools_provider.dart';
 import 'package:health_notes/screens/health_tool_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/widgets/app_dialogs.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
 import 'package:health_notes/widgets/refreshable_list_view.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const HealthToolCategoryScreen({
   required final HealthToolCategory category,
@@ -49,7 +47,7 @@ class _HealthToolCategoryScreenState()
 
   Widget categoryHeader() {
     return ECard(
-      margin: const EdgeInsets.all(AppSpacing.m),
+      margin: const EdgeInsets.all(ELayout.spaceLg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [Text(widget.category.description, style: EText.body.medium)],
@@ -86,21 +84,21 @@ class _HealthToolCategoryScreenState()
       },
       items: tools,
       itemBuilder: (tool) => toolCard(tool),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
     );
   }
 
   Widget toolCard(HealthTool tool) {
     return ECard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       padding: EdgeInsets.zero,
       child: InkWell(
         onTap: () => _showToolDetails(tool),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.m),
+          padding: const EdgeInsets.all(ELayout.spaceLg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [toolHeader(tool), VSpace.s, toolDescription(tool)],
+            children: [toolHeader(tool), VSpace.sm, toolDescription(tool)],
           ),
         ),
       ),
@@ -133,11 +131,11 @@ class _HealthToolCategoryScreenState()
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.m),
+              padding: const EdgeInsets.all(ELayout.spaceLg),
               child: Column(
                 children: [
                   Text(tool.name, style: EText.sectionTitle),
-                  VSpace.s,
+                  VSpace.sm,
                   Text(tool.description, style: EText.body.medium.muted),
                 ],
               ),

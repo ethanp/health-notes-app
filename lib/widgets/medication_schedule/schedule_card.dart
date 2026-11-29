@@ -1,8 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 import 'schedule_kind_chip.dart';
 
@@ -13,12 +11,12 @@ class const ScheduleCard({
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onActivated,
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: ELayout.borderRadiusMd,
           child: ECard(child: _cardBody()),
         ),
       ),
@@ -37,11 +35,11 @@ class const ScheduleCard({
                 style: EText.cardTitle,
               ),
             ),
-            HSpace.s,
+            HSpace.sm,
             ScheduleKindChip(kind: schedule.kind),
           ],
         ),
-        VSpace.s,
+        VSpace.sm,
         Text(schedule.sentence, style: EText.body.medium),
         VSpace.xs,
         Text(schedule.listCaption, style: EText.caption.tertiary),

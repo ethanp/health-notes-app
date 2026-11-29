@@ -54,7 +54,7 @@ class const ColorPickerGrid({
           shape: useCircles ? BoxShape.circle : BoxShape.rectangle,
           borderRadius: useCircles
               ? null
-              : BorderRadius.circular(AppRadius.small),
+              : ELayout.borderRadiusSm,
           border: Border.all(
             color: isSelected ? Colors.white : EColors.surfaceRaised,
             width: isSelected ? 3 : 1,

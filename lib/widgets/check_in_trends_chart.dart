@@ -4,7 +4,6 @@ import 'package:health_notes/constants/chart_constants.dart';
 import 'package:health_notes/models/check_in.dart';
 import 'package:health_notes/models/check_in_metric.dart';
 import 'package:health_notes/models/date_range_filter.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/check_in_trends/check_in_trends_chrome.dart';
 import 'package:health_notes/widgets/check_in_trends/check_in_trends_legend.dart';
 import 'package:health_notes/widgets/check_in_trends/check_in_trends_line_chart.dart';
@@ -89,14 +88,14 @@ class _CheckInTrendsChartState() extends State<CheckInTrendsChart> {
           type.valuePreferenceTitle,
           style: EText.body.small.semibold.primary.size(13),
         ),
-        VSpace.of(6),
+        const SizedBox(height: 6),
         CheckInTrendsLegend(
           metrics: typeMetrics,
           userMetrics: widget.userMetrics,
           hiddenMetrics: _hiddenMetrics,
           onMetricToggled: _toggleMetric,
         ),
-        VSpace.of(6),
+        const SizedBox(height: 6),
         SizedBox(
           height: kChartTotalHeight,
           child: CheckInTrendsLineChart(
@@ -108,7 +107,7 @@ class _CheckInTrendsChartState() extends State<CheckInTrendsChart> {
             metricType: type,
           ),
         ),
-        VSpace.sm,
+        VSpace.md,
       ],
     );
   }

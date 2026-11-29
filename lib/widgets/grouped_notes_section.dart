@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health_notes/models/health_note.dart';
 import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const GroupedNotesSection({
   required final List<HealthNote> notes,
@@ -18,7 +17,7 @@ class const GroupedNotesSection({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Health notes (${notes.length})', style: EText.sectionTitle),
-        VSpace.sm,
+        VSpace.md,
         ?header,
         ..._dateGroupedCards(),
       ],

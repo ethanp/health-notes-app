@@ -44,11 +44,11 @@ class const HealthNotesActivityCalendar({
   }
 
   static Map<DateTime, int> noteCountByDay(List<HealthNote> notes) {
-    final data = <DateTime, int>{};
+    final countByDay = <DateTime, int>{};
     for (final note in notes) {
       final dateKey = note.dateTime.startOfDay;
-      data.update(dateKey, (count) => count + 1, ifAbsent: () => 1);
+      countByDay.update(dateKey, (count) => count + 1, ifAbsent: () => 1);
     }
-    return data;
+    return countByDay;
   }
 }

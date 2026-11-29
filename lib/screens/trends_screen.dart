@@ -20,7 +20,6 @@ import 'package:health_notes/widgets/monthly_notes_chart.dart';
 import 'package:health_notes/widgets/recent_symptoms_chart.dart';
 import 'package:health_notes/widgets/searchable_stats_table.dart';
 import 'package:health_notes/widgets/stats_card.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/activity_calendar.dart';
 import 'package:health_notes/widgets/activity_chart_mode.dart';
 import 'package:health_notes/widgets/health_notes_activity_calendar.dart';
@@ -173,7 +172,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 categorySelector(),
-                VSpace.of(20),
+                VSpace.xl,
                 ...selectedCategorySections(notes, checkIns),
               ]),
             ),
@@ -224,24 +223,24 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     return [
       sectionHeader('Recent Symptom Trends (Last 30 Days)'),
       recentSymptomTrendsCard(recentSymptomTrends),
-      VSpace.of(20),
+      VSpace.xl,
       sectionHeader('All Symptoms'),
       SearchableStatsTable(
         searchPlaceholder: 'Search symptoms...',
         stats: symptomStats,
         onItemTap: _openSymptomTrends,
       ),
-      VSpace.of(20),
+      VSpace.xl,
       sectionHeader('All Drugs'),
       SearchableStatsTable(
         searchPlaceholder: 'Search drugs...',
         stats: drugStats,
         onItemTap: _openDrugTrends,
       ),
-      VSpace.of(20),
+      VSpace.xl,
       sectionHeader('Notes per Month'),
       monthlyTrendsCard(monthlyStats),
-      VSpace.of(20),
+      VSpace.xl,
       sectionHeader('Note Activity'),
       notesCalendar(notes),
     ];
@@ -251,7 +250,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     return [
       sectionHeader('Check-in Metrics'),
       checkInTrendsSection(checkIns),
-      VSpace.of(20),
+      VSpace.xl,
       sectionHeader('Check-in Activity'),
       checkInsCalendar(checkIns),
     ];
@@ -305,15 +304,12 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
   }
 
   String formatMonth(String monthKey) {
-    try {
-      final parts = monthKey.split('-');
-      if (parts.length == 2) {
-        final year = int.parse(parts[0]);
-        final month = int.parse(parts[1]);
-        return DateFormat('MMMM yyyy').format(DateTime(year, month));
-      }
-    } catch (_) {}
-    return monthKey;
+    final parts = monthKey.split('-');
+    if (parts.length != 2) return monthKey;
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    if (year == null || month == null) return monthKey;
+    return DateFormat('MMMM yyyy').format(DateTime(year, month));
   }
 
   Map<String, int> _countByMajorSymptom(List<HealthNote> notes) {

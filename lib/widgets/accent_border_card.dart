@@ -1,6 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
 
 class const AccentBorderCard({
   required final Color accentColor,
@@ -16,7 +15,7 @@ class const AccentBorderCard({
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         border: Border(left: BorderSide(color: accentColor, width: 3)),
       ),
       child: child,

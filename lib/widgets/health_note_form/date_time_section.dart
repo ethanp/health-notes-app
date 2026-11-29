@@ -1,6 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:intl/intl.dart';
 
 class const DateTimeSection({
@@ -20,7 +19,7 @@ class const DateTimeSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Date & time', style: EText.sectionTitle),
-          VSpace.m,
+          VSpace.lg,
           Row(
             children: [
               Expanded(
@@ -118,7 +117,7 @@ class const DateTimeSection({
               style: EText.body.large.primary,
             ),
           ),
-          HSpace.m,
+          HSpace.lg,
           Text(
             DateFormat('h:mm a').format(selectedDateTime),
             style: EText.body.medium.tertiary,

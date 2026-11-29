@@ -1,7 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const StatsCard({required final List<Widget> statRows})
     extends StatelessWidget {
@@ -25,7 +23,7 @@ class const StatRow({
   @override
   Widget build(BuildContext context) {
     final row = Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -37,7 +35,7 @@ class const StatRow({
                 '$value $unit',
                 style: EText.body.medium.semibold.withColor(EColors.accent),
               ),
-              if (onTap != null) HSpace.s,
+              if (onTap != null) HSpace.sm,
               if (onTap != null)
                 const Icon(
                   Icons.chevron_right,

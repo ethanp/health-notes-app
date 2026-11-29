@@ -6,11 +6,9 @@ import 'package:health_notes/models/check_in_metric.dart';
 import 'package:health_notes/providers/check_in_metrics_provider.dart';
 import 'package:health_notes/providers/sync_provider.dart';
 import 'package:health_notes/screens/metric_edit_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/check_in_metric_appearance.dart';
 import 'package:health_notes/widgets/app_dialogs.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const MetricsManagementScreen() extends ConsumerStatefulWidget {
   @override
@@ -63,15 +61,15 @@ class _MetricsManagementScreenState()
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.warning_amber, size: 48, color: EColors.danger),
-          VSpace.m,
+          VSpace.lg,
           Text('Failed to load metrics', style: EText.headline.small),
-          VSpace.s,
+          VSpace.sm,
           Text(
             error.toString(),
             style: EText.body.medium,
             textAlign: TextAlign.center,
           ),
-          VSpace.m,
+          VSpace.lg,
           FilledButton(
             onPressed: () => ref.invalidate(checkInMetricsProvider),
             child: const Text('Retry'),
@@ -88,15 +86,15 @@ class _MetricsManagementScreenState()
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(Icons.bar_chart, size: 64, color: EColors.textMuted),
-            VSpace.m,
+            VSpace.lg,
             Text('No metrics yet', style: EText.headline.small),
-            VSpace.s,
+            VSpace.sm,
             Text(
               'Add your first metric to start tracking your health',
               style: EText.body.medium,
               textAlign: TextAlign.center,
             ),
-            VSpace.l,
+            VSpace.xl,
             FilledButton(
               onPressed: () => _showAddMetricDialog(context),
               child: const Text('Add Metric'),
@@ -107,7 +105,7 @@ class _MetricsManagementScreenState()
     }
 
     return ListView.builder(
-      padding: EdgeInsets.fromLTRB(16, 8, 16, 16).plusBottomInset(context),
+      padding: EdgeInsets.fromLTRB(ELayout.spaceLg, 8, ELayout.spaceLg, ELayout.spaceLg).plusBottomInset(context),
       itemCount: metrics.length,
       itemBuilder: (context, index) => metricTile(metrics[index]),
     );
@@ -119,11 +117,11 @@ class _MetricsManagementScreenState()
       key: ValueKey(metric.id),
       margin: const EdgeInsets.only(bottom: 6),
       child: ECard(
-        margin: const EdgeInsets.all(AppSpacing.m),
+        margin: const EdgeInsets.all(ELayout.spaceLg),
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.s,
+            horizontal: ELayout.spaceMd,
+            vertical: ELayout.spaceSm,
           ),
           leading: metricIcon(metric),
           title: metricTitle(metric),
@@ -140,7 +138,7 @@ class _MetricsManagementScreenState()
       height: 36,
       decoration: BoxDecoration(
         color: metric.color.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Icon(metric.icon, color: metric.color, size: 16),
     );

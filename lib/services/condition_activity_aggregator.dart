@@ -40,13 +40,13 @@ class ConditionActivityAggregator() {
 
     for (final linkedSymptom in linkedSymptoms) {
       final dateKey = linkedSymptom.date.startOfDay;
-      final existing = activityByDate[dateKey];
-      final currentMax = existing?.maxSymptomSeverity ?? 0;
+      final dayActivity = activityByDate[dateKey];
+      final currentMax = dayActivity?.maxSymptomSeverity ?? 0;
       final symptomSeverity = linkedSymptom.symptom.severityLevel;
 
       activityByDate[dateKey] = ConditionDayData(
-        severity: existing?.severity ?? 0,
-        symptomCount: (existing?.symptomCount ?? 0) + 1,
+        severity: dayActivity?.severity ?? 0,
+        symptomCount: (dayActivity?.symptomCount ?? 0) + 1,
         maxSymptomSeverity: symptomSeverity > currentMax
             ? symptomSeverity
             : currentMax,

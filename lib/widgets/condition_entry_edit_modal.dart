@@ -1,9 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
 import 'package:intl/intl.dart';
 
@@ -42,7 +40,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: EColors.backgroundLift,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(ELayout.radiusXl)),
       ),
       child: SafeArea(
         top: false,
@@ -51,13 +49,13 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             modalHeader(),
-            VSpace.l,
+            VSpace.xl,
             severitySlider(),
-            VSpace.l,
+            VSpace.xl,
             phasePicker(),
-            VSpace.l,
+            VSpace.xl,
             notesField(),
-            VSpace.l,
+            VSpace.xl,
             saveButton(),
           ],
         ),
@@ -101,13 +99,13 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
                 color: SymptomSeverity.fourBucketGreenYellowOrangeRed(severity),
-                borderRadius: BorderRadius.circular(AppRadius.medium),
+                borderRadius: ELayout.borderRadiusMd,
               ),
               child: Text('$severity/10', style: EText.label.medium.white),
             ),
           ],
         ),
-        VSpace.m,
+        VSpace.lg,
         Slider(
           value: severity.toDouble(),
           min: 1,
@@ -133,7 +131,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Phase', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -148,10 +146,10 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
     return GestureDetector(
       onTap: () => setState(() => phase = p),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? p.color.withValues(alpha: 0.2) : EColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: ELayout.borderRadiusXl,
           border: Border.all(
             color: isSelected ? p.color : EColors.surfaceRaised,
             width: isSelected ? 2 : 1,
@@ -172,7 +170,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Notes', style: EText.label.medium),
-        VSpace.s,
+        VSpace.sm,
         TextField(
           controller: notesController,
           maxLines: 3,
@@ -183,7 +181,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
             filled: true,
             fillColor: EColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: const BorderSide(color: EColors.surfaceRaised),
             ),
           ),

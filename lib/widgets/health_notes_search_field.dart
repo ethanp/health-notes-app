@@ -11,8 +11,8 @@ class const HealthNotesSearchField({
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: AppAnimation.medium,
-      curve: AppAnimation.curve,
+      duration: EMotion.emphasized,
+      curve: EMotion.curve,
       decoration: AppComponents.searchField,
       child: TextField(
         controller: controller,
@@ -23,8 +23,8 @@ class const HealthNotesSearchField({
           hintStyle: EText.body.medium.muted,
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.m,
-            vertical: AppSpacing.sm,
+            horizontal: ELayout.spaceLg,
+            vertical: ELayout.spaceMd,
           ),
           prefixIcon: const Icon(Icons.search, size: 20),
           suffixIcon: onClear == null

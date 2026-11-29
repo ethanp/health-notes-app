@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health_notes/models/check_in.dart';
 import 'package:health_notes/screens/check_in_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
 import 'package:health_notes/utils/health_date_format.dart';
 
@@ -40,7 +38,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
       if (scrollController.hasClients && checkInsForDate.isNotEmpty) {
         scrollController.animateTo(
           0.0,
-          duration: AppAnimation.medium,
+          duration: EMotion.emphasized,
           curve: Curves.easeOut,
         );
       }
@@ -68,7 +66,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
 
   Widget header() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: BoxDecoration(
         color: EColors.backgroundLift,
         border: Border(
@@ -94,10 +92,10 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
 
   Widget checkInItem(CheckIn checkIn) {
     return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       decoration: BoxDecoration(
         color: EColors.backgroundLift,
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
         border: Border.all(
           color: EColors.textSecondary.withValues(alpha: 0.1),
           width: 1,
@@ -106,7 +104,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
       child: InkWell(
         onTap: () => showEditCheckInForm(checkIn),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.m),
+          padding: const EdgeInsets.all(ELayout.spaceLg),
           child: Row(
             children: [
               Expanded(
@@ -124,12 +122,12 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: AppSpacing.s,
+                  horizontal: ELayout.spaceMd,
+                  vertical: ELayout.spaceSm,
                 ),
                 decoration: BoxDecoration(
                   color: EColors.accent,
-                  borderRadius: BorderRadius.circular(AppRadius.large),
+                  borderRadius: ELayout.borderRadiusLg,
                 ),
                 child: Text(
                   '${checkIn.rating}',
@@ -160,18 +158,18 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
 
   Widget emptyState() {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.l),
+      padding: const EdgeInsets.all(ELayout.spaceXl),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.calendar_today, size: 48, color: EColors.textSecondary),
-            VSpace.m,
+            VSpace.lg,
             Text(
               'No check-ins for this date',
               style: EText.body.medium.primary,
             ),
-            VSpace.s,
+            VSpace.sm,
             Text(
               'Check-ins will appear here when you add them',
               style: EText.body.small.secondary,

@@ -12,15 +12,15 @@ class TrendsActivityAggregator() {
 
     for (final note in notes) {
       final dateKey = note.dateTime.startOfDay;
-      final value = valueFromNote(note);
+      final noteActivity = valueFromNote(note);
 
       if (activityData.containsKey(dateKey)) {
         activityData[dateKey] = pickWhenSameDay(
           activityData[dateKey]! as T,
-          value,
+          noteActivity,
         );
       } else {
-        activityData[dateKey] = value;
+        activityData[dateKey] = noteActivity;
       }
     }
 

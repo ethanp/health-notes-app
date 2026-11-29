@@ -8,7 +8,6 @@ import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
 import 'package:health_notes/widgets/status_tint_chip.dart';
-import 'package:health_notes/theme/spacing.dart';
 import 'package:intl/intl.dart';
 
 class const ConditionActivityList({
@@ -22,16 +21,16 @@ class const ConditionActivityList({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ESectionHeader(title: 'Daily entries'),
-        VSpace.s,
+        VSpace.sm,
         ConditionEntriesList(
           entries: entries,
           linkedSymptoms: linkedSymptoms,
           onEntrySelected: onEntrySelected,
         ),
         if (linkedSymptoms.isNotEmpty) ...[
-          VSpace.l,
+          VSpace.xl,
           ESectionHeader(title: 'Linked symptoms'),
-          VSpace.s,
+          VSpace.sm,
           ConditionLinkedSymptoms(linkedSymptoms: linkedSymptoms),
         ],
       ],
@@ -100,7 +99,7 @@ class const ConditionEntryCard({
                     children: [
                       ConditionPhaseBadge(phase: entry.phase),
                       if (entry.notes.isNotEmpty) ...[
-                        HSpace.s,
+                        HSpace.sm,
                         Icon(
                           Icons.chat_bubble_outline,
                           size: 14,
@@ -113,7 +112,7 @@ class const ConditionEntryCard({
               ),
               const Spacer(),
               ConditionSeverityIndicator(severity: entry.severity),
-              HSpace.s,
+              HSpace.sm,
               Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),
@@ -131,7 +130,7 @@ class const ConditionPhaseBadge({required final ConditionPhase phase})
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: AppComponents.tintedSolidDecoration(
         phase.color,
-        radius: AppRadius.small,
+        radius: ELayout.radiusSm,
       ),
       child: Text(
         phase.displayName,
@@ -149,7 +148,7 @@ class const ConditionSeverityIndicator({required final int severity})
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: SymptomSeverity.fourBucketGreenYellowOrangeRed(severity),
-        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderRadius: ELayout.borderRadiusMd,
       ),
       child: Text('$severity', style: EText.label.medium.white),
     );
@@ -187,23 +186,23 @@ class const ConditionLinkedSymptoms({
           child: Container(
             margin: const EdgeInsets.only(bottom: 6),
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.s,
+              horizontal: ELayout.spaceMd,
+              vertical: ELayout.spaceSm,
             ),
             decoration: BoxDecoration(
               color: EColors.surface,
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               border: Border(left: BorderSide(color: avgColor, width: 3)),
             ),
             child: Row(
               children: [
                 Expanded(child: Text(description, style: EText.body.medium)),
-                HSpace.s,
+                HSpace.sm,
                 Text(
                   '${occurrences.length}×',
                   style: EText.body.small.secondary,
                 ),
-                HSpace.s,
+                HSpace.sm,
                 StatusTintChip(
                   text: 'avg ${avgSeverity.toStringAsFixed(1)}',
                   color: avgColor,

@@ -6,7 +6,6 @@ import 'package:health_notes/constants/chart_constants.dart';
 import 'package:health_notes/models/check_in.dart';
 import 'package:health_notes/models/check_in_metric.dart';
 import 'package:health_notes/models/date_range_filter.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/check_in_metric_appearance.dart';
 import 'package:health_notes/utils/rating_color.dart';
 import 'package:intl/intl.dart';
@@ -38,7 +37,7 @@ class const CheckInTrendsLineChart({
           colors: RatingColor.semanticBandsThroughPlotAndLabels(metricType),
           stops: RatingColor.plotThenLabelGutterStops(metricType),
         ),
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: LineChart(
         LineChartData(
@@ -319,10 +318,9 @@ class const CheckInTrendsLineChart({
 
             return LineTooltipItem(
               '$metric: $rating',
-              EText.body.small.copyWith(
+              EText.body.tiny.copyWith(
                 color: metricObj.color,
                 fontWeight: FontWeight.w600,
-                fontSize: 10,
               ),
             );
           }).toList();

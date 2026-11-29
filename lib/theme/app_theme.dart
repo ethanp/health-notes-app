@@ -1,33 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AppSpacing() {
-  static const double xs = 4.0;
-  static const double s = 8.0;
-  static const double sm = 12.0;
-  static const double m = 16.0;
-  static const double l = 24.0;
-  static const double xl = 32.0;
-  static const double xxl = 48.0;
-}
-
-class AppRadius() {
-  static const double xs = 2.0;
-  static const double small = 8.0;
-  static const double medium = 12.0;
-  static const double large = 16.0;
-  static const double extraLarge = 24.0;
-}
-
-class AppAnimation() {
-  static const Duration fast = Duration(milliseconds: 200);
-  static const Duration medium = Duration(milliseconds: 300);
-  static const Duration slow = Duration(milliseconds: 500);
-
-  static const Curve curve = Curves.easeInOutCubic;
-  static const Curve slideCurve = Curves.easeOutQuart;
-}
-
 class AppComponents() {
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [EColors.accent, EColors.accentGlow],
@@ -71,7 +44,7 @@ class AppComponents() {
   static BoxDecoration _surface({
     Gradient? gradient,
     Color? color,
-    double radius = AppRadius.medium,
+    double radius = ELayout.radiusMd,
     BoxBorder? border,
     List<BoxShadow>? boxShadow,
   }) => BoxDecoration(
@@ -91,7 +64,7 @@ class AppComponents() {
 
   static BoxDecoration tintedDecoration(
     Color color, {
-    double radius = AppRadius.medium,
+    double radius = ELayout.radiusMd,
   }) => _surface(
     gradient: _tintGradient(color),
     radius: radius,
@@ -100,7 +73,7 @@ class AppComponents() {
 
   static BoxDecoration tintedSolidDecoration(
     Color color, {
-    double radius = AppRadius.medium,
+    double radius = ELayout.radiusMd,
     double borderWidth = 1,
   }) => _surface(
     color: color.withValues(alpha: 0.15),
@@ -136,17 +109,17 @@ class AppComponents() {
 
   static BoxDecoration get searchField => _surface(
     color: EColors.surface,
-    radius: AppRadius.large,
+    radius: ELayout.radiusLg,
     border: Border.all(color: EColors.surfaceRaised, width: 1),
     boxShadow: subtleShadow,
   );
 
   static BoxDecoration get filterChip =>
-      tintedDecoration(EColors.accent, radius: AppRadius.large);
+      tintedDecoration(EColors.accent, radius: ELayout.radiusLg);
 
   static BoxDecoration get activeFilterChip => _surface(
     gradient: primaryGradient,
-    radius: AppRadius.large,
+    radius: ELayout.radiusLg,
     boxShadow: subtleShadow,
   );
 

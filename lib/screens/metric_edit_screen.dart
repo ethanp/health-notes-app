@@ -4,12 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health_notes/models/check_in_metric.dart';
 import 'package:health_notes/providers/check_in_metrics_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/check_in_metric_appearance.dart';
 import 'package:health_notes/widgets/color_picker_grid.dart';
 import 'package:health_notes/widgets/app_dialogs.dart';
 import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const MetricEditScreen({final CheckInMetric? metric})
     extends ConsumerStatefulWidget {
@@ -75,11 +73,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           nameSection(),
-          VSpace.l,
+          VSpace.xl,
           typeSection(),
-          VSpace.l,
+          VSpace.xl,
           colorSection(),
-          VSpace.l,
+          VSpace.xl,
           iconSection(),
         ],
       ),
@@ -92,7 +90,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Metric Name', style: EText.body.medium.semibold),
-          VSpace.s,
+          VSpace.sm,
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
@@ -100,7 +98,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
               filled: true,
               fillColor: EColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.small),
+                borderRadius: ELayout.borderRadiusSm,
                 borderSide: const BorderSide(color: EColors.surfaceRaised),
               ),
             ),
@@ -116,7 +114,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Value Preference', style: EText.body.medium.semibold),
-          VSpace.sm,
+          VSpace.md,
           ...MetricType.values.map(typeOption),
         ],
       ),
@@ -131,12 +129,12 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
       child: InkWell(
         onTap: () => setState(() => _selectedType = type),
         child: Container(
-          padding: const EdgeInsets.all(AppSpacing.sm),
+          padding: const EdgeInsets.all(ELayout.spaceMd),
           decoration: BoxDecoration(
             color: isSelected
                 ? EColors.accent.withValues(alpha: 0.1)
                 : EColors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.small),
+            borderRadius: ELayout.borderRadiusSm,
             border: Border.all(
               color: isSelected ? EColors.accent : EColors.borderStrong,
             ),
@@ -148,7 +146,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
                 color: isSelected ? EColors.accent : EColors.textMuted,
                 size: 20,
               ),
-              HSpace.sm,
+              HSpace.md,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,7 +157,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
                           ? EText.body.medium.semibold.accent
                           : EText.body.medium.white,
                     ),
-                    VSpace.of(2),
+                    const SizedBox(height: 2),
                     Text(
                       type.description,
                       style: isSelected
@@ -182,7 +180,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Color', style: EText.body.medium.semibold),
-          VSpace.sm,
+          VSpace.md,
           ColorPickerGrid(
             colors: MetricColorPalette.colors,
             selectedColor: _selectedColor,
@@ -200,7 +198,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Icon', style: EText.body.medium.semibold),
-          VSpace.sm,
+          VSpace.md,
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -223,7 +221,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
           color: isSelected
               ? _selectedColor.withValues(alpha: 0.2)
               : EColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderRadius: ELayout.borderRadiusSm,
           border: Border.all(
             color: isSelected ? _selectedColor : EColors.borderStrong,
             width: isSelected ? 2 : 1,

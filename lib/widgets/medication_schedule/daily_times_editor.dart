@@ -1,7 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 import 'schedule_form_fields.dart';
 import 'schedule_step_draft.dart';
@@ -21,7 +19,7 @@ class const DailyTimesEditor({
       children: [
         for (final doseIndex in step.doses.asMap().keys)
           Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.s),
+            padding: const EdgeInsets.only(bottom: ELayout.spaceSm),
             child: DailyTimeDoseCard(
               dose: step.doses[doseIndex],
               unit: unit,
@@ -61,9 +59,9 @@ class const DailyTimeDoseCard({
               onChanged: (_) => onChanged(),
             ),
           ),
-          HSpace.s,
+          HSpace.sm,
           Text(unit),
-          HSpace.m,
+          HSpace.lg,
           TextButton(
             onPressed: onPickClockTime,
             child: Text(dose.when.caption),

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/condition.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const ConditionDetailHeader({required final Condition condition})
     extends StatelessWidget {
@@ -22,7 +21,7 @@ class const ConditionDetailHeader({required final Condition condition})
             ),
             child: Icon(condition.icon, size: 28, color: condition.color),
           ),
-          HSpace.m,
+          HSpace.lg,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,12 +49,12 @@ class const ConditionStatusBadge({required final Condition condition})
     final color = condition.isActive ? EColors.warning : EColors.success;
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.s,
+        horizontal: ELayout.spaceMd,
+        vertical: ELayout.spaceSm,
       ),
       decoration: AppComponents.tintedSolidDecoration(
         color,
-        radius: AppRadius.large,
+        radius: ELayout.radiusLg,
       ),
       child: Text(
         condition.status.displayName,

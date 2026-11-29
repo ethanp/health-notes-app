@@ -3,7 +3,6 @@ import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health_notes/models/date_range_filter.dart';
 import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const CheckInTrendsChrome({
   required final Widget header,
@@ -14,7 +13,7 @@ class const CheckInTrendsChrome({
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.primaryCard.copyWith(
         boxShadow: [
           BoxShadow(
@@ -28,11 +27,11 @@ class const CheckInTrendsChrome({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           header,
-          VSpace.m,
+          VSpace.lg,
           dateRangeSelector,
-          VSpace.sm,
+          VSpace.md,
           indicator,
-          VSpace.sm,
+          VSpace.md,
           charts,
         ],
       ),
@@ -64,7 +63,7 @@ class const CheckInTrendsImprovementZones() extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: EColors.success.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         border: Border.all(
           color: EColors.success.withValues(alpha: 0.2),
           width: 1,
@@ -73,7 +72,7 @@ class const CheckInTrendsImprovementZones() extends StatelessWidget {
       child: Row(
         children: [
           Icon(Icons.info_outline, size: 14, color: EColors.success),
-          HSpace.of(6),
+          const SizedBox(width: 6),
           Expanded(
             child: Text(
               'Green zones: 1-3 (Lower is Better), 4-7 (Middle is Best), 8-10 (Higher is Better)',
@@ -96,7 +95,7 @@ class const CheckInTrendsDateRangeSelector({
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: SegmentedButton<DateRangeFilter>(
         segments: DateRangeFilter.values.mapL(

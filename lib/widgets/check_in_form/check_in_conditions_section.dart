@@ -5,7 +5,6 @@ import 'package:health_notes/screens/condition_form.dart';
 import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
 import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const CheckInConditionsSection({
   required final bool conditionsLoaded,
@@ -21,12 +20,12 @@ class const CheckInConditionsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _header(),
-          VSpace.s,
+          VSpace.sm,
           Text(
             'Log entries for active conditions',
             style: EText.body.small.tertiary,
           ),
-          VSpace.m,
+          VSpace.lg,
           if (!conditionsLoaded)
             const Center(child: CircularProgressIndicator())
           else if (conditionDrafts.isEmpty)
@@ -95,10 +94,10 @@ class const CheckInNoConditionsMessage() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.m),
+      padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
       ),
       child: Center(
         child: Text(
@@ -118,24 +117,24 @@ class const CheckInConditionEntryCard({
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
+      padding: const EdgeInsets.all(ELayout.spaceMd),
       decoration: BoxDecoration(
         color: EColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.small),
+        borderRadius: ELayout.borderRadiusSm,
         border: Border.all(color: draft.color.withValues(alpha: 0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _header(),
-          VSpace.m,
+          VSpace.lg,
           _severitySlider(),
-          VSpace.m,
+          VSpace.lg,
           _phasePicker(),
-          VSpace.m,
+          VSpace.lg,
           _notesField(),
-          VSpace.m,
+          VSpace.lg,
           _resolveToggle(),
         ],
       ),
@@ -155,7 +154,7 @@ class const CheckInConditionEntryCard({
           ),
           child: Icon(Icons.healing, size: 14, color: draft.color),
         ),
-        HSpace.s,
+        HSpace.sm,
         Expanded(child: Text(draft.conditionName, style: EText.cardTitle)),
         IconButton(
           tooltip: 'Remove condition',
@@ -184,7 +183,7 @@ class const CheckInConditionEntryCard({
                 color: SymptomSeverity.fourBucketGreenYellowOrangeRed(
                   draft.severity,
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: ELayout.borderRadiusSm,
               ),
               child: Text(
                 '${draft.severity}/10',
@@ -229,14 +228,14 @@ class const CheckInConditionEntryCard({
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: AppSpacing.s,
+                  horizontal: ELayout.spaceMd,
+                  vertical: ELayout.spaceSm,
                 ),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? phase.color.withValues(alpha: 0.2)
                       : EColors.surfaceRaised,
-                  borderRadius: BorderRadius.circular(AppRadius.large),
+                  borderRadius: ELayout.borderRadiusLg,
                   border: Border.all(
                     color: isSelected ? phase.color : EColors.borderStrong,
                     width: isSelected ? 1.5 : 1,
@@ -272,7 +271,7 @@ class const CheckInConditionEntryCard({
             filled: true,
             fillColor: EColors.surfaceRaised,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppRadius.small),
+              borderRadius: ELayout.borderRadiusSm,
               borderSide: BorderSide.none,
             ),
           ),
@@ -292,7 +291,7 @@ class const CheckInConditionEntryCard({
           },
           activeThumbColor: EColors.success,
         ),
-        HSpace.s,
+        HSpace.sm,
         Expanded(
           child: Text(
             'Mark as resolved after this entry',

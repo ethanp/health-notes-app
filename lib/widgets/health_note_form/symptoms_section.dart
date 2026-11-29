@@ -9,14 +9,12 @@ import 'package:health_notes/providers/conditions_provider.dart';
 import 'package:health_notes/providers/pinned_symptom_components_provider.dart';
 import 'package:health_notes/providers/symptom_component_provider.dart';
 import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
 import 'package:health_notes/ui/condition_appearance.dart';
 import 'package:health_notes/widgets/component_picker_sheet.dart';
 import 'package:health_notes/widgets/condition_badge.dart';
 import 'package:health_notes/widgets/form_section_container.dart';
 import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
 import 'package:health_notes/widgets/note_summary_rows.dart';
-import 'package:health_notes/theme/spacing.dart';
 
 class const SymptomsSection({
   required final bool isEditable,
@@ -46,7 +44,7 @@ class const SymptomsSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(), VSpace.s, _content(context, ref)],
+        children: [_header(), VSpace.sm, _content(context, ref)],
       ),
     );
   }
@@ -96,16 +94,16 @@ class const SymptomsSection({
     SymptomControllers controllers,
   ) {
     return ECard(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _componentSelectors(context, ref, index, symptom),
-          VSpace.s,
+          VSpace.sm,
           _severityRow(index, symptom, controllers),
-          VSpace.s,
+          VSpace.sm,
           _editableNotes(index, controllers),
-          VSpace.s,
+          VSpace.sm,
           _conditionLinkRow(context, ref, index, symptom),
         ],
       ),
@@ -131,7 +129,7 @@ class const SymptomsSection({
             onTap: () => _showMajorPicker(context, ref, index, symptom),
           ),
         ),
-        HSpace.s,
+        HSpace.sm,
         Expanded(
           child: _componentSelector(
             context: context,
@@ -145,7 +143,7 @@ class const SymptomsSection({
                 : () => _showMinorPicker(context, ref, index, symptom),
           ),
         ),
-        HSpace.s,
+        HSpace.sm,
         IconButton(
           tooltip: 'Remove symptom',
           onPressed: () => onRemove(index),
@@ -166,12 +164,12 @@ class const SymptomsSection({
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.s,
+          horizontal: ELayout.spaceMd,
+          vertical: ELayout.spaceSm,
         ),
         decoration: BoxDecoration(
           color: EColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderRadius: ELayout.borderRadiusSm,
           border: Border.all(
             color: onTap == null
                 ? EColors.textMuted.withValues(alpha: 0.3)
@@ -349,7 +347,7 @@ class const SymptomsSection({
     return Row(
       children: [
         Text('Severity:', style: EText.label.medium),
-        HSpace.m,
+        HSpace.lg,
         Expanded(
           child: Slider(
             value: symptom.severityLevel.toDouble(),
@@ -362,7 +360,7 @@ class const SymptomsSection({
             },
           ),
         ),
-        HSpace.s,
+        HSpace.sm,
         SizedBox(
           width: 40,
           child: Text(
@@ -385,7 +383,7 @@ class const SymptomsSection({
       return Row(
         children: [
           ConditionBadge(conditionId: symptom.conditionId!),
-          HSpace.s,
+          HSpace.sm,
           TextButton(
             onPressed: () => onUpdate(index, conditionId: ''),
             child: Text(
@@ -421,7 +419,7 @@ class const SymptomsSection({
               mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(AppSpacing.m),
+                  padding: const EdgeInsets.all(ELayout.spaceLg),
                   child: Text('Link to condition', style: EText.sectionTitle),
                 ),
                 ...activeConditions.map(
