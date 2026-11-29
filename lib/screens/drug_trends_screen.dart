@@ -95,7 +95,7 @@ class _DrugTrendsScreenState()
             style: EText.body.small.muted,
           ),
         ),
-        VSpace.md,
+        ELayout.vSpace.md,
       ],
     );
   }

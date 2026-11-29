@@ -99,18 +99,18 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             padding: ELayout.pagePadding.plusBottomInset(context),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                if (tool != null) ...[toolHeaderCard(tool), VSpace.xl],
+                if (tool != null) ...[toolHeaderCard(tool), ELayout.vSpace.xl],
                 statisticsCard(sortedNotes),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 ToolActivityCalendar(
                   toolName: toolName,
                   activityData: activityData,
                   onDateTap: (context, date, count) =>
                       handleDateTap(context, date, count, sortedNotes),
                 ),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 searchSection(),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 notesSection(filteredNotes),
               ]),
             ),
@@ -139,13 +139,13 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
                 ),
                 child: Icon(Icons.build, color: EColors.accent, size: 20),
               ),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(tool.name, style: EText.sectionTitle),
-                    VSpace.xs,
+                    ELayout.vSpace.xs,
                     categoryAsync.when(
                       data: (category) => category != null
                           ? categoryBadge(category)
@@ -159,7 +159,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             ],
           ),
           if (tool.description.isNotEmpty) ...[
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(tool.description, style: EText.body.medium.secondary),
           ],
         ],
@@ -199,11 +199,11 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Statistics', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(child: statItem('Total Uses', '$totalUses')),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(
                 child: statItem(
                   'First Applied',
@@ -212,7 +212,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
               ),
             ],
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(
@@ -221,7 +221,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
                   lastUse != null ? lastUse.monthDayYear : '-',
                 ),
               ),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(child: statItem('Uses / Month', avgPerMonth)),
             ],
           ),
@@ -241,7 +241,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: EText.caption),
-          VSpace.xs,
+          ELayout.vSpace.xs,
           Text(value, style: EText.headline.medium),
         ],
       ),
@@ -253,7 +253,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Search Notes', style: EText.label.large),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         HealthNotesSearchField(
           controller: searchController,
           placeholder: 'Search notes...',
@@ -276,7 +276,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Health notes (${notes.length})', style: EText.sectionTitle),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         ...notes.map((note) => ToolNoteCard(note: note, toolId: widget.toolId)),
       ],
     );
@@ -349,7 +349,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             children: [
               usageBadge(count),
               if (appliedTool.note.isNotEmpty) ...[
-                VSpace.lg,
+                ELayout.vSpace.lg,
                 Text(appliedTool.note, style: EText.body.medium),
               ],
             ],
@@ -382,7 +382,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               usageBadge(count),
-              VSpace.lg,
+              ELayout.vSpace.lg,
               Text(
                 'Applied in ${notesForDate.length} note${notesForDate.length == 1 ? '' : 's'}',
                 style: EText.body.medium.white,

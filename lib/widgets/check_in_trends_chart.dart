@@ -107,7 +107,7 @@ class _CheckInTrendsChartState() extends State<CheckInTrendsChart> {
             metricType: type,
           ),
         ),
-        VSpace.md,
+        ELayout.vSpace.md,
       ],
     );
   }

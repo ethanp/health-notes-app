@@ -14,7 +14,7 @@ class const GeneralNotesSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(), VSpace.sm, _content()],
+        children: [_header(), ELayout.vSpace.sm, _content()],
       ),
     );
   }

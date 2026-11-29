@@ -33,7 +33,7 @@ class const MedicationsSection({
         isEditable: isEditable,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [_header(), VSpace.sm, _content(context)],
+          children: [_header(), ELayout.vSpace.sm, _content(context)],
         ),
       ),
     );
@@ -76,7 +76,7 @@ class const MedicationsSection({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (dueOccurrences.isNotEmpty) ...[_dueToday(), VSpace.lg],
+        if (dueOccurrences.isNotEmpty) ...[_dueToday(), ELayout.vSpace.lg],
         if (drugDoses.isEmpty && dueOccurrences.isEmpty) _emptyEditable(),
         ...drugDoses.asMap().entries.map((entry) {
           final index = entry.key;
@@ -101,7 +101,7 @@ class const MedicationsSection({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Due today', style: EText.label.large.size(12)),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         Wrap(
           spacing: 8,
           runSpacing: 16,
@@ -139,7 +139,7 @@ class const MedicationsSection({
                   onChanged: (value) => onUpdate(index, name: DrugName(value)),
                 ),
               ),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               IconButton(
                 tooltip: 'Remove medication',
                 onPressed: () => onRemove(index),
@@ -147,7 +147,7 @@ class const MedicationsSection({
               ),
             ],
           ),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Row(
             children: [
               Expanded(
@@ -162,7 +162,7 @@ class const MedicationsSection({
                   },
                 ),
               ),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               SizedBox(
                 width: 80,
                 child: TextField(

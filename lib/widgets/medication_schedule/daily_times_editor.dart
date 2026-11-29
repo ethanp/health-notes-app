@@ -59,9 +59,9 @@ class const DailyTimeDoseCard({
               onChanged: (_) => onChanged(),
             ),
           ),
-          HSpace.sm,
+          ELayout.hSpace.sm,
           Text(unit),
-          HSpace.lg,
+          ELayout.hSpace.lg,
           TextButton(
             onPressed: onPickClockTime,
             child: Text(dose.when.caption),

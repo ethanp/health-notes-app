@@ -172,7 +172,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 categorySelector(),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 ...selectedCategorySections(notes, checkIns),
               ]),
             ),
@@ -223,24 +223,24 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     return [
       sectionHeader('Recent Symptom Trends (Last 30 Days)'),
       recentSymptomTrendsCard(recentSymptomTrends),
-      VSpace.xl,
+      ELayout.vSpace.xl,
       sectionHeader('All Symptoms'),
       SearchableStatsTable(
         searchPlaceholder: 'Search symptoms...',
         stats: symptomStats,
         onItemTap: _openSymptomTrends,
       ),
-      VSpace.xl,
+      ELayout.vSpace.xl,
       sectionHeader('All Drugs'),
       SearchableStatsTable(
         searchPlaceholder: 'Search drugs...',
         stats: drugStats,
         onItemTap: _openDrugTrends,
       ),
-      VSpace.xl,
+      ELayout.vSpace.xl,
       sectionHeader('Notes per Month'),
       monthlyTrendsCard(monthlyStats),
-      VSpace.xl,
+      ELayout.vSpace.xl,
       sectionHeader('Note Activity'),
       notesCalendar(notes),
     ];
@@ -250,7 +250,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     return [
       sectionHeader('Check-in Metrics'),
       checkInTrendsSection(checkIns),
-      VSpace.xl,
+      ELayout.vSpace.xl,
       sectionHeader('Check-in Activity'),
       checkInsCalendar(checkIns),
     ];

@@ -11,7 +11,7 @@ class const ScheduleKindStarter({
       padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
         Text('What kind of course?', style: EText.sectionTitle),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         ScheduleKindStarterCard(
           title: 'Taper',
           caption: '40mg for 7 mornings, then 30mg for 3 mornings',
@@ -46,7 +46,7 @@ class const ScheduleKindStarterCard({
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: EText.cardTitle),
-                VSpace.sm,
+                ELayout.vSpace.sm,
                 Text(caption, style: EText.body.medium.tertiary),
               ],
             ),

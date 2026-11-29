@@ -114,15 +114,15 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _grabber(),
-            VSpace.md,
+            ELayout.vSpace.md,
             _header(),
-            VSpace.sm,
+            ELayout.vSpace.sm,
             _datesSummary(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             _dosageField(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             _unitField(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             _addButton(),
           ],
         ),
@@ -176,7 +176,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Dosage amount', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: _dosageController,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -204,7 +204,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Unit', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: _unitController,
           style: EText.body.medium,

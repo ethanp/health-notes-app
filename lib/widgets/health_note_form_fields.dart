@@ -165,7 +165,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
     return ListView(
       padding: ELayout.pagePadding.plusBottomInset(context),
       children: [
-        VSpace.sm,
+        ELayout.vSpace.sm,
         DateTimeSection(
           isEditable: widget.isEditable,
           selectedDateTime: _selectedDateTime,
@@ -174,7 +174,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
             widget.onDateTimeChanged?.call(newDateTime);
           },
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         SymptomsSection(
           isEditable: widget.isEditable,
           symptoms: _symptoms,
@@ -183,7 +183,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
           onRemove: removeSymptom,
           onUpdate: updateSymptom,
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         MedicationsSection(
           isEditable: widget.isEditable,
           drugDoses: _drugDoses,
@@ -205,7 +205,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
             error: (_, _) => false,
           ),
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         AppliedToolsSection(
           isEditable: widget.isEditable,
           appliedTools: _appliedTools,
@@ -214,7 +214,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
           onRemove: removeAppliedTool,
           onUpdateNote: updateAppliedToolNote,
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         GeneralNotesSection(
           isEditable: widget.isEditable,
           notesController: _notesController,

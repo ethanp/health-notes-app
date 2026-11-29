@@ -44,7 +44,7 @@ class const SymptomsSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(), VSpace.sm, _content(context, ref)],
+        children: [_header(), ELayout.vSpace.sm, _content(context, ref)],
       ),
     );
   }
@@ -99,11 +99,11 @@ class const SymptomsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _componentSelectors(context, ref, index, symptom),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           _severityRow(index, symptom, controllers),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           _editableNotes(index, controllers),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           _conditionLinkRow(context, ref, index, symptom),
         ],
       ),
@@ -129,7 +129,7 @@ class const SymptomsSection({
             onTap: () => _showMajorPicker(context, ref, index, symptom),
           ),
         ),
-        HSpace.sm,
+        ELayout.hSpace.sm,
         Expanded(
           child: _componentSelector(
             context: context,
@@ -143,7 +143,7 @@ class const SymptomsSection({
                 : () => _showMinorPicker(context, ref, index, symptom),
           ),
         ),
-        HSpace.sm,
+        ELayout.hSpace.sm,
         IconButton(
           tooltip: 'Remove symptom',
           onPressed: () => onRemove(index),
@@ -347,7 +347,7 @@ class const SymptomsSection({
     return Row(
       children: [
         Text('Severity:', style: EText.label.medium),
-        HSpace.lg,
+        ELayout.hSpace.lg,
         Expanded(
           child: Slider(
             value: symptom.severityLevel.toDouble(),
@@ -360,7 +360,7 @@ class const SymptomsSection({
             },
           ),
         ),
-        HSpace.sm,
+        ELayout.hSpace.sm,
         SizedBox(
           width: 40,
           child: Text(
@@ -383,7 +383,7 @@ class const SymptomsSection({
       return Row(
         children: [
           ConditionBadge(conditionId: symptom.conditionId!),
-          HSpace.sm,
+          ELayout.hSpace.sm,
           TextButton(
             onPressed: () => onUpdate(index, conditionId: ''),
             child: Text(

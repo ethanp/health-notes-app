@@ -112,7 +112,7 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(checkIn.metricName, style: EText.cardTitle),
-                    VSpace.xs,
+                    ELayout.vSpace.xs,
                     Text(
                       checkIn.dateTime.hourMinuteAmPm,
                       style: EText.body.small.secondary,
@@ -164,12 +164,12 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.calendar_today, size: 48, color: EColors.textSecondary),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(
               'No check-ins for this date',
               style: EText.body.medium.primary,
             ),
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(
               'Check-ins will appear here when you add them',
               style: EText.body.small.secondary,

@@ -84,11 +84,11 @@ class _HealthToolCategoryFormState()
           padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             descriptionSection(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             iconSection(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             colorSection(),
           ],
         ),
@@ -102,7 +102,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Category name', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -128,12 +128,12 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Description', style: EText.sectionTitle),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             'Describe what this category is for',
             style: EText.body.medium.tertiary,
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           TextField(
             controller: _descriptionController,
             style: EText.body.medium,
@@ -161,7 +161,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Icon', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           iconChoices(),
         ],
       ),
@@ -206,7 +206,7 @@ class _HealthToolCategoryFormState()
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Color', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           colorChoices(),
         ],
       ),

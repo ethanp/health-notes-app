@@ -19,7 +19,7 @@ class const DateTimeSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Date & time', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(
@@ -117,7 +117,7 @@ class const DateTimeSection({
               style: EText.body.large.primary,
             ),
           ),
-          HSpace.lg,
+          ELayout.hSpace.lg,
           Text(
             DateFormat('h:mm a').format(selectedDateTime),
             style: EText.body.medium.tertiary,

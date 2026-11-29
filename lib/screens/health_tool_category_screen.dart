@@ -98,7 +98,7 @@ class _HealthToolCategoryScreenState()
           padding: const EdgeInsets.all(ELayout.spaceLg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [toolHeader(tool), VSpace.sm, toolDescription(tool)],
+            children: [toolHeader(tool), ELayout.vSpace.sm, toolDescription(tool)],
           ),
         ),
       ),
@@ -135,7 +135,7 @@ class _HealthToolCategoryScreenState()
               child: Column(
                 children: [
                   Text(tool.name, style: EText.sectionTitle),
-                  VSpace.sm,
+                  ELayout.vSpace.sm,
                   Text(tool.description, style: EText.body.medium.muted),
                 ],
               ),

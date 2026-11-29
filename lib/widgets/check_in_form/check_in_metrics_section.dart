@@ -16,7 +16,7 @@ class const CheckInMetricsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Your ratings', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           ...selectedMetrics.entries.map(_metricRatingSelector),
         ],
       ),
@@ -36,7 +36,7 @@ class const CheckInMetricsSection({
       children: [
         _sliderMetadata(metric, rating, metricName),
         _ratingSliderRow(metricName, rating),
-        VSpace.md,
+        ELayout.vSpace.md,
       ],
     );
   }
@@ -45,9 +45,9 @@ class const CheckInMetricsSection({
     return Row(
       children: [
         CheckInMetricRatingPill(metric: metric, rating: rating),
-        HSpace.lg,
+        ELayout.hSpace.lg,
         Icon(metric.icon, size: 20, color: EColors.textPrimary),
-        HSpace.md,
+        ELayout.hSpace.md,
         Expanded(child: Text(metric.name, style: EText.label.large)),
         IconButton(
           tooltip: 'Remove metric',
@@ -117,9 +117,9 @@ class const CheckInMetricsEmptyState() extends StatelessWidget {
       child: Column(
         children: [
           const Icon(Icons.bar_chart, size: 48, color: EColors.textMuted),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Text('No metrics available', style: EText.headline.small),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             'Add some metrics to start tracking your health',
             style: EText.body.medium,
@@ -142,15 +142,15 @@ class const CheckInMetricsErrorState({
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.warning_amber, size: 48, color: EColors.danger),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Text('Failed to load metrics', style: EText.headline.small),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             error.toString(),
             style: EText.body.medium,
             textAlign: TextAlign.center,
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           FilledButton(onPressed: onRetry, child: const Text('Retry')),
         ],
       ),

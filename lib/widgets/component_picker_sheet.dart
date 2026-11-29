@@ -70,15 +70,15 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
     final _GroupedComponents sections = _groupBySection(filteredComponents);
     return Column(
       children: [
-        VSpace.lg,
+        ELayout.vSpace.lg,
         _grabber(),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         Text(widget.title, style: EText.sectionTitle),
         if (widget.subtitle != null) ...[
-          VSpace.xs,
+          ELayout.vSpace.xs,
           Text(widget.subtitle!, style: EText.body.small),
         ],
-        VSpace.lg,
+        ELayout.vSpace.lg,
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg),
           child: HealthNotesSearchField(
@@ -93,7 +93,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
                   },
           ),
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         Expanded(child: _componentList(sections)),
       ],
     );
@@ -118,25 +118,25 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
         if (sections.pinned.isNotEmpty) ...[
           _sectionHeader('PINNED'),
           ...sections.pinned.map(_componentRow),
-          VSpace.lg,
+          ELayout.vSpace.lg,
         ],
         if (sections.recent.isNotEmpty) ...[
           _sectionHeader('RECENT'),
           ...sections.recent.map(_componentRow),
-          VSpace.lg,
+          ELayout.vSpace.lg,
         ],
         if (sections.historical.isNotEmpty) ...[
           _sectionHeader('HISTORICAL'),
           ...sections.historical.map(_componentRow),
-          VSpace.lg,
+          ELayout.vSpace.lg,
         ],
         if (filteredComponents.isEmpty) ...[
-          VSpace.xl,
+          ELayout.vSpace.xl,
           Center(child: Text('No matches', style: EText.body.medium.secondary)),
-          VSpace.lg,
+          ELayout.vSpace.lg,
         ],
         _createNewRow(),
-        VSpace.xl,
+        ELayout.vSpace.xl,
       ],
     );
   }
@@ -177,7 +177,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
                         : EColors.textMuted,
                   ),
                 ),
-                HSpace.lg,
+                ELayout.hSpace.lg,
                 Expanded(
                   child: Text(
                     component.name.isEmpty ? '(none)' : component.name,
@@ -213,7 +213,7 @@ class _ComponentPickerSheetState() extends State<ComponentPickerSheet> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.add, size: 18, color: EColors.accent),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               Text(
                 'Create New',
                 style: EText.body.medium.copyWith(color: EColors.accent),

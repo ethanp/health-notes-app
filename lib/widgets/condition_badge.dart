@@ -35,7 +35,7 @@ class const ConditionBadge({required final String conditionId})
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(condition.icon, size: 12, color: condition.color),
-                HSpace.xs,
+                ELayout.hSpace.xs,
                 Text(
                   condition.name,
                   style: EText.caption.copyWith(color: condition.color),

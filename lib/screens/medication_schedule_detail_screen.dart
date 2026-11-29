@@ -66,7 +66,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
           Row(
             children: [
               ScheduleKindChip(kind: schedule.kind),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               Expanded(
                 child: Text(
                   schedule.listCaption,
@@ -76,13 +76,13 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
             ],
           ),
           if (schedule.notes.isNotEmpty) ...[
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(schedule.notes, style: EText.body.medium),
           ],
-          VSpace.xl,
+          ELayout.vSpace.xl,
           ..._stepCards(schedule),
           if (schedule.isListedAsActive) ...[
-            VSpace.xl,
+            ELayout.vSpace.xl,
             OutlinedButton(
               onPressed: () => _stopSchedule(context, ref, schedule),
               child: const Text('Stop schedule'),
@@ -143,7 +143,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
                   color: isCurrent ? EColors.accentGlow : EColors.textPrimary,
                 ),
               ),
-              VSpace.xs,
+              ELayout.vSpace.xs,
               Text(_rangeCaption(range), style: EText.caption.tertiary),
             ],
           ),

@@ -25,7 +25,7 @@ class const MedicationSuggestionChips({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Suggested', style: EText.label.large.size(12)),
-          VSpace.xs,
+          ELayout.vSpace.xs,
           Wrap(spacing: 8, runSpacing: 8, children: suggestions.mapL(_chip)),
         ],
       ),

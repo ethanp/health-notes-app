@@ -90,9 +90,9 @@ class const HealthNoteDateDetailScreen({
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.calendar_today, size: 48, color: EColors.textSecondary),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text('No notes for this date', style: EText.body.medium.primary),
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(
               'Notes will appear here when you add them',
               style: EText.body.small.secondary,

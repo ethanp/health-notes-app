@@ -102,7 +102,7 @@ class _MedicationScheduleFormState()
       children: [
         if (_previewSentence.isNotEmpty) ...[
           Text(_previewSentence, style: EText.headline.small),
-          VSpace.xl,
+          ELayout.vSpace.xl,
         ],
         ScheduleFormFields.labeled(
           label: 'Medication',
@@ -113,22 +113,22 @@ class _MedicationScheduleFormState()
           typedName: _nameController.text,
           onNameSelected: _selectSuggestedMedicationName,
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         ScheduleFormFields.labeled(
           label: 'Unit',
           controller: _unitController,
           onChanged: (_) => setState(() {}),
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         _startDateRow(),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         ScheduleFormFields.labeled(
           label: 'Note',
           controller: _notesController,
           hint: 'from ENT',
           onChanged: (_) => setState(() {}),
         ),
-        VSpace.xl,
+        ELayout.vSpace.xl,
         if (_scheduleKind == ScheduleKind.taper)
           TaperScheduleEditor(
             steps: _steps,
@@ -164,7 +164,7 @@ class _MedicationScheduleFormState()
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Start date', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         OutlinedButton(
           onPressed: _pickStartDate,
           child: Text(_startDate.monthDayYear),

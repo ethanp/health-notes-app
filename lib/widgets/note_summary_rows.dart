@@ -37,7 +37,7 @@ class const SymptomSummaryRow({required final Symptom symptom})
             children: [
               Expanded(child: _nameText()),
               if (symptom.severityLevel > 0) ...[
-                HSpace.sm,
+                ELayout.hSpace.sm,
                 StatusTintChip(
                   text: '${symptom.severityLevel}',
                   color: severityColor,
@@ -47,7 +47,7 @@ class const SymptomSummaryRow({required final Symptom symptom})
           ),
           if (symptom.hasLinkedCondition ||
               symptom.additionalNotes.isNotEmpty) ...[
-            VSpace.xs,
+            ELayout.vSpace.xs,
             Wrap(
               spacing: 6,
               runSpacing: 4,
@@ -114,7 +114,7 @@ class const MedicationSummaryRow({required final DrugDose dose})
             ),
           ),
           if (dose.dosage > 0) ...[
-            HSpace.sm,
+            ELayout.hSpace.sm,
             StatusTintChip(text: dose.displayDosage, color: EColors.accentGlow),
           ],
         ],
@@ -146,7 +146,7 @@ class const AppliedToolSummaryRow({required final AppliedTool appliedTool})
             style: EText.body.medium.copyWith(fontWeight: FontWeight.w600),
           ),
           if (appliedTool.note.isNotEmpty) ...[
-            VSpace.xs,
+            ELayout.vSpace.xs,
             Text(appliedTool.note, style: EText.body.small.secondary),
           ],
         ],

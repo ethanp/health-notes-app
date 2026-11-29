@@ -17,7 +17,7 @@ class const GroupedNotesSection({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Health notes (${notes.length})', style: EText.sectionTitle),
-        VSpace.md,
+        ELayout.vSpace.md,
         ?header,
         ..._dateGroupedCards(),
       ],

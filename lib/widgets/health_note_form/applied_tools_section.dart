@@ -21,7 +21,7 @@ class const AppliedToolsSection({
       isEditable: isEditable,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(context), VSpace.sm, _content(context)],
+        children: [_header(context), ELayout.vSpace.sm, _content(context)],
       ),
     );
   }
@@ -84,7 +84,7 @@ class const AppliedToolsSection({
               ),
             ],
           ),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           TextField(
             controller: noteController,
             style: EText.body.medium,

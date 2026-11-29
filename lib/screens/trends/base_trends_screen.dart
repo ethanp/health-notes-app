@@ -142,7 +142,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 buildViewSelector(segments, activeIndex),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 ...segments[activeIndex].content,
               ]),
             ),
@@ -166,7 +166,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
         title: 'Notes',
         content: [
           buildSearchSection(),
-          VSpace.xl,
+          ELayout.vSpace.xl,
           buildNotesSection(filteredNotes),
         ],
       ),
@@ -243,7 +243,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Search Notes', style: EText.label.large),
-        VSpace.md,
+        ELayout.vSpace.md,
         HealthNotesSearchField(
           controller: searchController,
           placeholder: searchPlaceholder,

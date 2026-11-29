@@ -61,15 +61,15 @@ class _MetricsManagementScreenState()
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.warning_amber, size: 48, color: EColors.danger),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Text('Failed to load metrics', style: EText.headline.small),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             error.toString(),
             style: EText.body.medium,
             textAlign: TextAlign.center,
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           FilledButton(
             onPressed: () => ref.invalidate(checkInMetricsProvider),
             child: const Text('Retry'),
@@ -86,15 +86,15 @@ class _MetricsManagementScreenState()
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(Icons.bar_chart, size: 64, color: EColors.textMuted),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text('No metrics yet', style: EText.headline.small),
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(
               'Add your first metric to start tracking your health',
               style: EText.body.medium,
               textAlign: TextAlign.center,
             ),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             FilledButton(
               onPressed: () => _showAddMetricDialog(context),
               child: const Text('Add Metric'),

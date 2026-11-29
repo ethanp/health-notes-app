@@ -35,7 +35,7 @@ class const StatRow({
                 '$value $unit',
                 style: EText.body.medium.semibold.withColor(EColors.accent),
               ),
-              if (onTap != null) HSpace.sm,
+              if (onTap != null) ELayout.hSpace.sm,
               if (onTap != null)
                 const Icon(
                   Icons.chevron_right,

@@ -29,7 +29,7 @@ abstract final class ScheduleFormFields() {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: controller,
           style: EText.body.medium,

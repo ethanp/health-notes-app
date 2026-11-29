@@ -120,19 +120,19 @@ class _AnimatedWelcomeCardState()
                     );
                   },
                 ),
-                VSpace.xl,
+                ELayout.vSpace.xl,
                 Text(
                   widget.title,
                   style: EText.headline.medium,
                   textAlign: TextAlign.center,
                 ),
-                VSpace.lg,
+                ELayout.vSpace.lg,
                 Text(
                   widget.message,
                   style: EText.body.medium.secondary,
                   textAlign: TextAlign.center,
                 ),
-                if (widget.action != null) ...[VSpace.xl, widget.action!],
+                if (widget.action != null) ...[ELayout.vSpace.xl, widget.action!],
               ],
             ),
           ),
@@ -214,14 +214,14 @@ class _AnimatedProgressCardState()
                   color: widget.progressColor ?? EColors.accent,
                   size: 24,
                 ),
-                HSpace.sm,
+                ELayout.hSpace.sm,
               ],
               Expanded(child: Text(widget.title, style: EText.cardTitle)),
             ],
           ),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(widget.message, style: EText.body.small.tertiary),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           AnimatedBuilder(
             animation: _progressAnimation,
             builder: (context, child) {
@@ -240,7 +240,7 @@ class _AnimatedProgressCardState()
                       Text('${widget.progress * 100}%', style: EText.caption),
                     ],
                   ),
-                  VSpace.sm,
+                  ELayout.vSpace.sm,
                   Container(
                     height: 8,
                     decoration: BoxDecoration(

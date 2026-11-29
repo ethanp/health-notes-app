@@ -18,7 +18,7 @@ class const StatusTintChip({
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, color: color, size: 16), HSpace.sm],
+          if (icon != null) ...[Icon(icon, color: color, size: 16), ELayout.hSpace.sm],
           Text(text, style: EText.label.small.copyWith(color: color)),
         ],
       ),

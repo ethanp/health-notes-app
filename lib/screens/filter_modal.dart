@@ -47,11 +47,11 @@ class _FilterModalState() extends State<FilterModal> {
       body: ListView(
         padding: const EdgeInsets.all(ELayout.spaceLg),
         children: [
-          VSpace.xl,
+          ELayout.vSpace.xl,
           dateFilterSection(),
-          VSpace.xl,
+          ELayout.vSpace.xl,
           drugFilterSection(),
-          if (_isDatePickerVisible) ...[VSpace.xl, inlineDatePicker()],
+          if (_isDatePickerVisible) ...[ELayout.vSpace.xl, inlineDatePicker()],
           const SizedBox(height: 40),
         ],
       ),
@@ -66,11 +66,11 @@ class _FilterModalState() extends State<FilterModal> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Filter by date', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(child: dateSelectorButton()),
-              if (_tempSelectedDate != null) ...[HSpace.sm, clearDateButton()],
+              if (_tempSelectedDate != null) ...[ELayout.hSpace.sm, clearDateButton()],
             ],
           ),
         ],
@@ -122,7 +122,7 @@ class _FilterModalState() extends State<FilterModal> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Filter by drug', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           if (widget.availableDrugs.isEmpty)
             Text('No drugs recorded yet', style: EText.body.medium.tertiary)
           else
@@ -166,7 +166,7 @@ class _FilterModalState() extends State<FilterModal> {
               ),
             ],
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           CalendarDatePicker(
             initialDate: _tempSelectedDate ?? DateTime.now(),
             firstDate: DateTime(DateTime.now().year - 5),

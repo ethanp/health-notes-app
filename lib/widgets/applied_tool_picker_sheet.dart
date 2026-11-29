@@ -66,12 +66,12 @@ class _AppliedToolPickerSheetState()
   Widget sheetContent() {
     return Column(
       children: [
-        VSpace.sm,
+        ELayout.vSpace.sm,
         grabber(),
-        VSpace.md,
+        ELayout.vSpace.md,
         headerRow(),
         paddingHorizontal(searchField()),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         Expanded(child: toolsList()),
       ],
     );
@@ -137,7 +137,7 @@ class _AppliedToolPickerSheetState()
         return ListView.separated(
           padding: const EdgeInsets.all(ELayout.spaceLg),
           itemCount: filtered.length,
-          separatorBuilder: (_, _) => VSpace.sm,
+          separatorBuilder: (_, _) => ELayout.vSpace.sm,
           itemBuilder: (context, i) {
             final t = filtered[i];
             final isSelected = widget.appliedTools.any(
@@ -165,7 +165,7 @@ class _AppliedToolPickerSheetState()
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(tool.name, style: EText.label.large),
-                  VSpace.xs,
+                  ELayout.vSpace.xs,
                   Text(
                     tool.description,
                     style: EText.body.small.secondary,
@@ -175,7 +175,7 @@ class _AppliedToolPickerSheetState()
                 ],
               ),
             ),
-            HSpace.lg,
+            ELayout.hSpace.lg,
             if (isSelected)
               Text('Selected', style: EText.body.small.muted.semibold),
           ],

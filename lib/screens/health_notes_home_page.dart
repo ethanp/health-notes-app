@@ -182,7 +182,7 @@ class _HealthNotesHomePageState()
                   : null,
             ),
           ),
-          HSpace.sm,
+          ELayout.hSpace.sm,
           IconButton(
             tooltip: 'Filters',
             onPressed: () => showFilterModal(),

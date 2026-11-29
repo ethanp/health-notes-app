@@ -34,11 +34,11 @@ class const ToolNoteCard({
                       note.dateTime.weekdayMonthDayYear,
                       style: EText.label.medium,
                     ),
-                    VSpace.xs,
+                    ELayout.vSpace.xs,
                     Row(
                       children: [
                         Icon(Icons.build, size: 14, color: EColors.accent),
-                        HSpace.xs,
+                        ELayout.hSpace.xs,
                         Text(
                           appliedTool.toolName,
                           style: EText.body.medium.primary,
@@ -46,7 +46,7 @@ class const ToolNoteCard({
                       ],
                     ),
                     if (appliedTool.note.isNotEmpty) ...[
-                      VSpace.xs,
+                      ELayout.vSpace.xs,
                       Text(
                         appliedTool.note,
                         style: EText.body.small.secondary,
@@ -55,7 +55,7 @@ class const ToolNoteCard({
                       ),
                     ],
                     if (note.notes.isNotEmpty && appliedTool.note.isEmpty) ...[
-                      VSpace.xs,
+                      ELayout.vSpace.xs,
                       Text(
                         note.notes,
                         style: EText.body.small.tertiary,
@@ -66,7 +66,7 @@ class const ToolNoteCard({
                   ],
                 ),
               ),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),

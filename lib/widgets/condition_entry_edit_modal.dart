@@ -49,13 +49,13 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             modalHeader(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             severitySlider(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             phasePicker(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             notesField(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             saveButton(),
           ],
         ),
@@ -71,7 +71,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Edit entry', style: EText.sectionTitle),
-            VSpace.xs,
+            ELayout.vSpace.xs,
             Text(
               DateFormat('EEEE, MMMM d, y').format(widget.entry.entryDate),
               style: EText.body.small.tertiary,
@@ -105,7 +105,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
             ),
           ],
         ),
-        VSpace.lg,
+        ELayout.vSpace.lg,
         Slider(
           value: severity.toDouble(),
           min: 1,
@@ -114,7 +114,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
           activeColor: SymptomSeverity.fourBucketGreenYellowOrangeRed(severity),
           onChanged: (value) => setState(() => severity = value.round()),
         ),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -131,7 +131,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Phase', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -170,7 +170,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Notes', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: notesController,
           maxLines: 3,

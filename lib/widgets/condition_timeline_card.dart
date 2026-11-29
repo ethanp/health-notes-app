@@ -23,9 +23,9 @@ class const ConditionTimelineCard({required final Condition condition})
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           header(),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           activityPreview(entriesAsync, linkedSymptomsAsync),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           footer(),
         ],
       ),
@@ -58,7 +58,7 @@ class const ConditionTimelineCard({required final Condition condition})
       children: [
         severityChart(sparklinePoints),
         if (sparklinePoints.isNotEmpty) ...[
-          VSpace.xs,
+          ELayout.vSpace.xs,
           Text(
             activityCaption(entries, linkedSymptoms),
             style: EText.caption.tertiary,
@@ -80,13 +80,13 @@ class const ConditionTimelineCard({required final Condition condition})
           ),
           child: Icon(condition.icon, size: 18, color: condition.color),
         ),
-        HSpace.lg,
+        ELayout.hSpace.lg,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(condition.name, style: EText.cardTitle),
-              VSpace.xs,
+              ELayout.vSpace.xs,
               Text(
                 condition.dateRangeCaption,
                 style: EText.body.small.tertiary,
@@ -151,7 +151,7 @@ class const ConditionTimelineCard({required final Condition condition})
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.bar_chart, size: 14, color: EColors.textMuted),
-          HSpace.xs,
+          ELayout.hSpace.xs,
           Text('No activity yet', style: EText.caption.quaternary),
         ],
       ),

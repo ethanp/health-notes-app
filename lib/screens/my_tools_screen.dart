@@ -84,7 +84,7 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
           child: Row(
             children: [
               categoryIcon(category),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(child: categoryDetails(category)),
               const Icon(
                 Icons.chevron_right,
@@ -157,7 +157,7 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(category.name, style: EText.cardTitle),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         Text(
           category.description,
           style: EText.body.medium.tertiary,

@@ -68,9 +68,9 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
           padding: ELayout.pagePadding.plusBottomInset(context),
           children: [
             nameSection(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             descriptionSection(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             categorySection(categoriesAsync),
           ],
         ),
@@ -84,7 +84,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Tool name', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -110,12 +110,12 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Description', style: EText.sectionTitle),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             'Describe what this tool is and how to use it',
             style: EText.body.medium.tertiary,
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           TextField(
             controller: _descriptionController,
             style: EText.body.medium,
@@ -143,7 +143,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Category', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           categoriesAsync.when(
             data: (categories) => categoryContent(categories),
             loading: () => ELoadingState(message: 'Loading categories...'),
@@ -179,7 +179,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       child: Row(
         children: [
           Icon(Icons.check_circle, color: EColors.accent, size: 20),
-          HSpace.sm,
+          ELayout.hSpace.sm,
           Text(category.name, style: EText.body.medium),
         ],
       ),

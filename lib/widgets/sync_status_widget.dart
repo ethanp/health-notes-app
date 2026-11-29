@@ -72,7 +72,7 @@ class SyncStatusWidget extends ConsumerWidget {
             ),
           ),
           if (message != null) ...[
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(
               message!,
               style: EText.body.medium,
@@ -101,21 +101,21 @@ class SyncStatusWidget extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const ESyncPhaseIcon(),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(
               ref.watch(syncStatusCaptionProvider),
               style: EText.headline.small,
               textAlign: TextAlign.center,
             ),
             if (message != null) ...[
-              VSpace.sm,
+              ELayout.vSpace.sm,
               Text(
                 message!,
                 style: EText.body.medium.muted,
                 textAlign: TextAlign.center,
               ),
             ],
-            if (child != null) ...[VSpace.lg, child!],
+            if (child != null) ...[ELayout.vSpace.lg, child!],
           ],
         ),
       ),
@@ -140,7 +140,7 @@ class SyncStatusWidget extends ConsumerWidget {
             height: 20,
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
-          HSpace.lg,
+          ELayout.hSpace.lg,
           Expanded(
             child: Text(
               message ?? 'Loading...',
@@ -176,14 +176,14 @@ class SyncStatusWidget extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.warning, size: 48, color: EColors.danger),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(
               'Error',
               style: EText.headline.small,
               textAlign: TextAlign.center,
             ),
             if (errorMessage != null) ...[
-              VSpace.sm,
+              ELayout.vSpace.sm,
               Text(
                 errorMessage!,
                 style: EText.body.medium.muted,
@@ -191,10 +191,10 @@ class SyncStatusWidget extends ConsumerWidget {
               ),
             ],
             if (onRetry != null) ...[
-              VSpace.lg,
+              ELayout.vSpace.lg,
               FilledButton(onPressed: onRetry, child: const Text('Retry')),
             ],
-            if (child != null) ...[VSpace.lg, child!],
+            if (child != null) ...[ELayout.vSpace.lg, child!],
           ],
         ),
       ),

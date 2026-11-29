@@ -21,13 +21,13 @@ class const ConditionDetailHeader({required final Condition condition})
             ),
             child: Icon(condition.icon, size: 28, color: condition.color),
           ),
-          HSpace.lg,
+          ELayout.hSpace.lg,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(condition.name, style: EText.sectionTitle),
-                VSpace.xs,
+                ELayout.vSpace.xs,
                 Text(
                   condition.dateRangeCaption,
                   style: EText.body.small.tertiary,

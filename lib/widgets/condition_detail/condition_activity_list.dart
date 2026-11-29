@@ -21,16 +21,16 @@ class const ConditionActivityList({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ESectionHeader(title: 'Daily entries'),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         ConditionEntriesList(
           entries: entries,
           linkedSymptoms: linkedSymptoms,
           onEntrySelected: onEntrySelected,
         ),
         if (linkedSymptoms.isNotEmpty) ...[
-          VSpace.xl,
+          ELayout.vSpace.xl,
           ESectionHeader(title: 'Linked symptoms'),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           ConditionLinkedSymptoms(linkedSymptoms: linkedSymptoms),
         ],
       ],
@@ -94,12 +94,12 @@ class const ConditionEntryCard({
                     DateFormat('EEE, MMM d').format(entry.entryDate),
                     style: EText.label.medium,
                   ),
-                  VSpace.xs,
+                  ELayout.vSpace.xs,
                   Row(
                     children: [
                       ConditionPhaseBadge(phase: entry.phase),
                       if (entry.notes.isNotEmpty) ...[
-                        HSpace.sm,
+                        ELayout.hSpace.sm,
                         Icon(
                           Icons.chat_bubble_outline,
                           size: 14,
@@ -112,7 +112,7 @@ class const ConditionEntryCard({
               ),
               const Spacer(),
               ConditionSeverityIndicator(severity: entry.severity),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
             ],
           ),
@@ -197,12 +197,12 @@ class const ConditionLinkedSymptoms({
             child: Row(
               children: [
                 Expanded(child: Text(description, style: EText.body.medium)),
-                HSpace.sm,
+                ELayout.hSpace.sm,
                 Text(
                   '${occurrences.length}×',
                   style: EText.body.small.secondary,
                 ),
-                HSpace.sm,
+                ELayout.hSpace.sm,
                 StatusTintChip(
                   text: 'avg ${avgSeverity.toStringAsFixed(1)}',
                   color: avgColor,

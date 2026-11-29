@@ -114,15 +114,15 @@ class _ConditionDetailScreenState()
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ConditionDetailHeader(condition: condition),
-              VSpace.xl,
+              ELayout.vSpace.xl,
               ConditionStatisticsSection(
                 condition: condition,
                 entries: entries,
                 linkedSymptoms: linkedSymptoms,
               ),
-              VSpace.xl,
+              ELayout.vSpace.xl,
               viewSelector(),
-              VSpace.xl,
+              ELayout.vSpace.xl,
               ...selectedViewContent(condition, entries, linkedSymptoms),
             ],
           ),

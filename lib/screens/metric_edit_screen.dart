@@ -73,11 +73,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           nameSection(),
-          VSpace.xl,
+          ELayout.vSpace.xl,
           typeSection(),
-          VSpace.xl,
+          ELayout.vSpace.xl,
           colorSection(),
-          VSpace.xl,
+          ELayout.vSpace.xl,
           iconSection(),
         ],
       ),
@@ -90,7 +90,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Metric Name', style: EText.body.medium.semibold),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
@@ -114,7 +114,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Value Preference', style: EText.body.medium.semibold),
-          VSpace.md,
+          ELayout.vSpace.md,
           ...MetricType.values.map(typeOption),
         ],
       ),
@@ -146,7 +146,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
                 color: isSelected ? EColors.accent : EColors.textMuted,
                 size: 20,
               ),
-              HSpace.md,
+              ELayout.hSpace.md,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +180,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Color', style: EText.body.medium.semibold),
-          VSpace.md,
+          ELayout.vSpace.md,
           ColorPickerGrid(
             colors: MetricColorPalette.colors,
             selectedColor: _selectedColor,
@@ -198,7 +198,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Icon', style: EText.body.medium.semibold),
-          VSpace.md,
+          ELayout.vSpace.md,
           Wrap(
             spacing: 12,
             runSpacing: 12,

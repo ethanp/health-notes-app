@@ -46,7 +46,7 @@ class const LibraryScreen() extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: ELayout.pagePadding.plusBottomInset(context),
           itemCount: LibrarySlot.values.length,
-          separatorBuilder: (_, _) => VSpace.sm,
+          separatorBuilder: (_, _) => ELayout.vSpace.sm,
           itemBuilder: (context, slotIndex) {
             final slot = LibrarySlot.values[slotIndex];
             return _LibrarySlotRow(
@@ -74,7 +74,7 @@ class const _LibrarySlotRow({
         child: Row(
           children: [
             _slotIcon(),
-            HSpace.lg,
+            ELayout.hSpace.lg,
             Expanded(child: _slotLabels()),
             const Icon(Icons.chevron_right, color: EColors.textTertiary),
           ],
@@ -100,7 +100,7 @@ class const _LibrarySlotRow({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(slot.label, style: EText.cardTitle),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         Text(slot.subtitle, style: EText.body.small.tertiary),
       ],
     );

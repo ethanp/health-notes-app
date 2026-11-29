@@ -91,13 +91,13 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             nameField(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             startDateField(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             colorPicker(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             iconPicker(),
-            VSpace.xl,
+            ELayout.vSpace.xl,
             notesField(),
           ],
         ),
@@ -110,7 +110,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Condition Name', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: nameController,
           style: EText.body.medium,
@@ -134,7 +134,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Start Date', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         InkWell(
           onTap: pickStartDate,
           child: Container(
@@ -147,7 +147,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
                   color: EColors.textSecondary,
                   size: 20,
                 ),
-                HSpace.lg,
+                ELayout.hSpace.lg,
                 Text(
                   DateFormat('EEEE, MMMM d, y').format(startDate),
                   style: EText.body.medium,
@@ -165,7 +165,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Color', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         ColorPickerGrid(
           colors: ColorPickerGrid.defaultColors,
           selectedColor: Color(selectedColorValue),
@@ -181,7 +181,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Icon', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -225,7 +225,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Notes', style: EText.label.medium),
-        VSpace.sm,
+        ELayout.vSpace.sm,
         TextField(
           controller: notesController,
           maxLines: 4,

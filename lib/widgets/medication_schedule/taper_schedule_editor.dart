@@ -31,7 +31,7 @@ class const TaperScheduleEditor({
             onRemove: () => onRemoveStep(stepIndex),
           ),
         ],
-        VSpace.lg,
+        ELayout.vSpace.lg,
         OutlinedButton(onPressed: onAddStep, child: const Text('Then')),
       ],
     );
@@ -65,11 +65,11 @@ class const TaperStepCard({
                   onChanged: (_) => onChanged(),
                 ),
               ),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               Text(unit),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               const Text('for'),
-              HSpace.sm,
+              ELayout.hSpace.sm,
               SizedBox(
                 width: 64,
                 child: TextField(
@@ -82,7 +82,7 @@ class const TaperStepCard({
               ),
             ],
           ),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           PartOfDayChoices(dose: dose, onChanged: onChanged),
           if (canRemove)
             Align(

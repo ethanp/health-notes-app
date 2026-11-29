@@ -21,7 +21,7 @@ class const ConditionStatisticsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Statistics', style: EText.sectionTitle),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(
@@ -31,7 +31,7 @@ class const ConditionStatisticsSection({
                   unit: 'days',
                 ),
               ),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(
                 child: ConditionStatCard(
                   label: 'Entries',
@@ -41,7 +41,7 @@ class const ConditionStatisticsSection({
               ),
             ],
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(
@@ -51,7 +51,7 @@ class const ConditionStatisticsSection({
                   unit: '/10',
                 ),
               ),
-              HSpace.lg,
+              ELayout.hSpace.lg,
               Expanded(
                 child: ConditionStatCard(
                   label: 'Symptoms',
@@ -84,13 +84,13 @@ class const ConditionStatCard({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: EText.caption),
-          VSpace.xs,
+          ELayout.vSpace.xs,
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(value, style: EText.headline.medium),
-              HSpace.xs,
+              ELayout.hSpace.xs,
               Text(unit, style: EText.caption),
             ],
           ),

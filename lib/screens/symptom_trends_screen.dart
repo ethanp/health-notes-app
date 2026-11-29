@@ -140,7 +140,7 @@ class _SymptomTrendsScreenState()
             ),
           ),
           Text('${stat.count}×', style: EText.body.small.secondary),
-          HSpace.sm,
+          ELayout.hSpace.sm,
           const Icon(Icons.chevron_right, size: 16, color: EColors.textMuted),
         ],
       ),

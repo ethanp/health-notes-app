@@ -20,12 +20,12 @@ class const CheckInConditionsSection({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _header(),
-          VSpace.sm,
+          ELayout.vSpace.sm,
           Text(
             'Log entries for active conditions',
             style: EText.body.small.tertiary,
           ),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           if (!conditionsLoaded)
             const Center(child: CircularProgressIndicator())
           else if (conditionDrafts.isEmpty)
@@ -128,13 +128,13 @@ class const CheckInConditionEntryCard({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _header(),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           _severitySlider(),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           _phasePicker(),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           _notesField(),
-          VSpace.lg,
+          ELayout.vSpace.lg,
           _resolveToggle(),
         ],
       ),
@@ -154,7 +154,7 @@ class const CheckInConditionEntryCard({
           ),
           child: Icon(Icons.healing, size: 14, color: draft.color),
         ),
-        HSpace.sm,
+        ELayout.hSpace.sm,
         Expanded(child: Text(draft.conditionName, style: EText.cardTitle)),
         IconButton(
           tooltip: 'Remove condition',
@@ -192,7 +192,7 @@ class const CheckInConditionEntryCard({
             ),
           ],
         ),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         Slider(
           value: draft.severity.toDouble(),
           min: 1,
@@ -215,7 +215,7 @@ class const CheckInConditionEntryCard({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Phase', style: EText.label.medium),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         Wrap(
           spacing: 6,
           runSpacing: 6,
@@ -260,7 +260,7 @@ class const CheckInConditionEntryCard({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Notes', style: EText.label.medium),
-        VSpace.xs,
+        ELayout.vSpace.xs,
         TextField(
           maxLines: 2,
           style: EText.body.small,
@@ -291,7 +291,7 @@ class const CheckInConditionEntryCard({
           },
           activeThumbColor: EColors.success,
         ),
-        HSpace.sm,
+        ELayout.hSpace.sm,
         Expanded(
           child: Text(
             'Mark as resolved after this entry',

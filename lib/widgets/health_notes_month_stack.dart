@@ -138,12 +138,12 @@ class const HealthNotesMonthStack({
         children: [
           Text(title, style: EText.cardTitle),
           if (!showCharts) ...[
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(subtitle, style: EText.body.small.muted),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             legend,
           ],
-          VSpace.lg,
+          ELayout.vSpace.lg,
           if (showCharts)
             ECalendarCharts(
               dailyMeasures: _dailyMeasures(now),
@@ -223,12 +223,12 @@ class const _HealthNotesCalendarEmpty() extends StatelessWidget {
               size: 48,
               color: EColors.textMuted.withValues(alpha: 0.5),
             ),
-            VSpace.lg,
+            ELayout.vSpace.lg,
             Text(
               'No activity data available',
               style: EText.body.medium.muted.semibold,
             ),
-            VSpace.sm,
+            ELayout.vSpace.sm,
             Text(
               'Start recording data to see trends',
               style: EText.body.small.copyWith(
