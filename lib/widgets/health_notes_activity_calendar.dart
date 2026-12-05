@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/widgets/health_notes_month_stack.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/widgets/health_notes_month_stack.dart';
 
 class const HealthNotesActivityCalendar({
   required final List<HealthNote> notes,

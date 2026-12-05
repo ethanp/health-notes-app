@@ -1,8 +1,8 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/sync/import_legacy_sqlite.dart';
-import 'package:health_notes/sync/powersync_schema.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/sync/import_legacy_sqlite.dart';
+import 'package:health/sync/powersync_schema.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _log = ELogger('HealthNotesSync');
@@ -23,6 +23,7 @@ SyncConfig buildHealthNotesSyncConfig(SharedPreferences preferences) {
   return DotEnvSyncBootstrap.build(
     preferences: preferences,
     appName: AppIdentity.syncAppName,
+    localDatabaseStem: AppIdentity.localDatabaseStem,
     powersyncPort: 8086,
     postgrestPort: 3009,
     schema: healthNotesSchema,

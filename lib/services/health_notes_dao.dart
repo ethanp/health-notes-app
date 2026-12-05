@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class HealthNotesDao(final SqliteConnection _localDatabase) {

@@ -1,22 +1,22 @@
-# PowerSync Open Edition Configuration for health_notes
+# PowerSync Open Edition Configuration for health
 
 replication:
   connections:
     - type: postgresql
       hostname: postgres
       port: 5432
-      database: health_notes
-      username: health_notes
+      database: health
+      username: health
       password: !env PS_PG_PASSWORD
       sslmode: disable
-      id: health_notes
+      id: health
 
 storage:
   type: postgresql
   hostname: postgres
   port: 5432
-  database: health_notes
-  username: health_notes
+  database: health
+  username: health
   password: !env PS_PG_PASSWORD
   sslmode: disable
 
@@ -24,7 +24,7 @@ client_auth:
   jwks:
     keys:
       - kty: oct
-        kid: health-notes-dev-key
+        kid: health-dev-key
         k: !env PS_JWT_KEY
         alg: HS256
   audience:

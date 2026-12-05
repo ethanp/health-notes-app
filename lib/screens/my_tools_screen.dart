@@ -2,13 +2,13 @@ import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_tool_category.dart';
-import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/screens/health_tool_category_form.dart';
-import 'package:health_notes/screens/health_tool_category_screen.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/widgets/refreshable_list_view.dart';
-import 'package:health_notes/widgets/sync_status_widget.dart';
+import 'package:health/models/health_tool_category.dart';
+import 'package:health/providers/health_tools_provider.dart';
+import 'package:health/screens/health_tool_category_form.dart';
+import 'package:health/screens/health_tool_category_screen.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/widgets/refreshable_list_view.dart';
+import 'package:health/widgets/sync_status_widget.dart';
 
 class const MyToolsScreen() extends ConsumerStatefulWidget {
   @override

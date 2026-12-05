@@ -1,8 +1,8 @@
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/services/health_notes_dao.dart';
-import 'package:health_notes/services/medication_schedules_dao.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/services/health_notes_dao.dart';
+import 'package:health/services/medication_schedules_dao.dart';
 
 class const PreferredDrugNameRewrite({
   required final List<HealthNote> notes,

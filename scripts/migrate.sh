@@ -1,7 +1,7 @@
 #!/bin/bash
-# Apply a health_notes migration via the shared infra migrate script.
+# Apply a health migration via the shared infra migrate script.
 #
-# Usage (from Flutter/health_notes):
+# Usage (from Flutter/health):
 #   ./scripts/migrate.sh migrations/001_initial.sql
 #   ./scripts/migrate.sh --full migrations/001_initial.sql
 
@@ -38,4 +38,4 @@ if [ ! -f "$MIGRATION_FILE" ]; then
   exit 1
 fi
 
-exec "$INFRA_ROOT/migrate.sh" "${MODE_ARGS[@]}" --app health_notes "$MIGRATION_FILE"
+exec "$INFRA_ROOT/migrate.sh" "${MODE_ARGS[@]}" --app health "$MIGRATION_FILE"

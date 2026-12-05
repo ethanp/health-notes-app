@@ -1,6 +1,6 @@
 # App Icon Assets
 
-This directory contains the source files and generation scripts for the Health Notes app icons.
+This directory contains the source files and generation scripts for the Health app icons.
 
 ## Files
 

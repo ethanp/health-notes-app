@@ -1,7 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/utils/rating_color.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/utils/rating_color.dart';
 
 void main() {
   group('RatingColor', () {

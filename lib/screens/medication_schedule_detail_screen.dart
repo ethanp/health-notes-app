@@ -2,13 +2,13 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/screens/medication_schedule_form.dart';
-import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_kind_chip.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_scaffold.dart';
-import 'package:health_notes/widgets/sync_status_widget.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/providers/medication_schedules_provider.dart';
+import 'package:health/screens/medication_schedule_form.dart';
+import 'package:health/utils/health_date_format.dart';
+import 'package:health/widgets/medication_schedule/schedule_kind_chip.dart';
+import 'package:health/widgets/medication_schedule/schedule_scaffold.dart';
+import 'package:health/widgets/sync_status_widget.dart';
 
 class const MedicationScheduleDetailScreen({required final String scheduleId})
     extends ConsumerWidget {

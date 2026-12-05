@@ -1,6 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/theme/app_theme.dart';
 
 class const AppFilterChip({
   required final String label,
@@ -11,9 +11,7 @@ class const AppFilterChip({
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: EMotion.standard,
-        curve: EMotion.curve,
+      child: EDitheredDecoratedBox(
         decoration: isActive
             ? AppComponents.activeFilterChip
             : AppComponents.filterChip,

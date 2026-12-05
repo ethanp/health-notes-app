@@ -1,6 +1,6 @@
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/services/text_normalizer.dart';
 
 class const SymptomSuggestion({
   required final String majorComponent,

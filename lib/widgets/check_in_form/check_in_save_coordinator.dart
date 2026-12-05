@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/check_ins_provider.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/utils/data_utils.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/check_ins_provider.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/utils/data_utils.dart';
 
 class const CheckInSaveCoordinator({required final WidgetRef ref}) {
   Future<void> save({

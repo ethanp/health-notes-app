@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/widgets/grouped_notes_section.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/widgets/grouped_notes_section.dart';
 
 HealthNote noteAt(String id, DateTime dateTime) =>
     HealthNote(id: id, dateTime: dateTime, createdAt: dateTime);

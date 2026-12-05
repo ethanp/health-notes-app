@@ -1,9 +1,9 @@
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/pinned_symptom_components.dart';
-import 'package:health_notes/models/symptom_component.dart';
-import 'package:health_notes/models/symptom_component_index.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/pinned_symptom_components.dart';
+import 'package:health/models/symptom_component.dart';
+import 'package:health/models/symptom_component_index.dart';
+import 'package:health/services/text_normalizer.dart';
 
 class SymptomComponentService() {
   static const _recentDays = 14;

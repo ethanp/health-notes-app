@@ -1,22 +1,22 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/screens/medication_schedules_screen.dart';
-import 'package:health_notes/widgets/health_note_form/applied_tools_section.dart';
-import 'package:health_notes/widgets/health_note_form/date_time_section.dart';
-import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
-import 'package:health_notes/widgets/health_note_form/general_notes_section.dart';
-import 'package:health_notes/widgets/health_note_form/medications_section.dart';
-import 'package:health_notes/widgets/health_note_form/symptoms_section.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/health_tool.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/providers/medication_schedules_provider.dart';
+import 'package:health/screens/medication_schedules_screen.dart';
+import 'package:health/widgets/health_note_form/applied_tools_section.dart';
+import 'package:health/widgets/health_note_form/date_time_section.dart';
+import 'package:health/widgets/health_note_form/form_controllers.dart';
+import 'package:health/widgets/health_note_form/general_notes_section.dart';
+import 'package:health/widgets/health_note_form/medications_section.dart';
+import 'package:health/widgets/health_note_form/symptoms_section.dart';
 
 class const HealthNoteFormFields({
   super.key,

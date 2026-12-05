@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_notes/models/check_in_metric.dart';
+import 'package:health/models/check_in_metric.dart';
 
 part 'check_in.freezed.dart';
 part 'check_in.g.dart';

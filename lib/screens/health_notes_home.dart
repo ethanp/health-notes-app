@@ -2,11 +2,11 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quick_actions/quick_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/providers/sync_provider.dart';
-import 'package:health_notes/screens/health_note_form.dart';
-import 'package:health_notes/screens/health_notes_home_page.dart';
-import 'package:health_notes/screens/library_screen.dart';
-import 'package:health_notes/screens/trends_screen.dart';
+import 'package:health/providers/sync_provider.dart';
+import 'package:health/screens/health_note_form.dart';
+import 'package:health/screens/health_notes_home_page.dart';
+import 'package:health/screens/library_screen.dart';
+import 'package:health/screens/trends_screen.dart';
 
 const _mainTabs = <EMainTab>[
   EMainTab(

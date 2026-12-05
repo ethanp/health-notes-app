@@ -1,4 +1,4 @@
-name: health_notes
+name: health
 description: "A chronological health note filing system."
 publish_to: "none"
 

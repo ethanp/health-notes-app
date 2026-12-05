@@ -1,5 +1,5 @@
 import 'package:ethan_ui/ethan_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const FormSectionContainer({
@@ -8,7 +8,7 @@ class const FormSectionContainer({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return EDitheredDecoratedBox(
       width: double.infinity,
       padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: isEditable

@@ -1,7 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/symptom_component.dart';
-import 'package:health_notes/widgets/health_notes_search_field.dart';
+import 'package:health/models/symptom_component.dart';
+import 'package:health/widgets/health_notes_search_field.dart';
 
 class const ComponentPickerSheet({
   required final String title,

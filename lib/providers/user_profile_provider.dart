@@ -1,7 +1,7 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/user_profile.dart';
-import 'package:health_notes/providers/dao_providers.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/user_profile.dart';
+import 'package:health/providers/dao_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'user_profile_provider.g.dart';

@@ -1,7 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/constants/chart_constants.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/constants/chart_constants.dart';
 
 class RatingColor() {
   static Color redToGreen(int rating) {

@@ -1,7 +1,7 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/widgets/health_notes_activity_calendar.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/widgets/health_notes_activity_calendar.dart';
 
 void main() {
   group('HealthNotesActivityCalendar.noteCountByDay', () {

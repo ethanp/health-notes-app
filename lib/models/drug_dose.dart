@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
 
 part 'drug_dose.freezed.dart';
 part 'drug_dose.g.dart';

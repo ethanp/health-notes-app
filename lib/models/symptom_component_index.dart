@@ -1,5 +1,5 @@
-import 'package:health_notes/models/symptom_component.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/models/symptom_component.dart';
+import 'package:health/services/text_normalizer.dart';
 
 class SymptomComponentIndex({
   required final Map<String, SymptomComponent> _majorComponents,

@@ -1,8 +1,8 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/services/trends_activity_aggregator.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/services/trends_activity_aggregator.dart';
 
 void main() {
   group('TrendsActivityAggregator.maxSeverityPerDay', () {

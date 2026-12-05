@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/screens/condition_form.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/ui/condition_appearance.dart';
+import 'package:health/utils/symptom_severity.dart';
 
 class const CheckInConditionsSection({
   required final bool conditionsLoaded,

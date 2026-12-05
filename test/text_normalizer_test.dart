@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/services/text_normalizer.dart';
 
 void main() {
   group('SymptomNormalizer', () {

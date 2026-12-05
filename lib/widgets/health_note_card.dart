@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/widgets/app_filter_chip.dart';
-import 'package:health_notes/widgets/note_summary_rows.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/utils/health_date_format.dart';
+import 'package:health/widgets/app_filter_chip.dart';
+import 'package:health/widgets/note_summary_rows.dart';
 
 /// Health note card for displaying in lists
 class const HealthNoteCard({

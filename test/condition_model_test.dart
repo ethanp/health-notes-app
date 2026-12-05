@@ -1,6 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/condition.dart';
+import 'package:health/models/condition.dart';
 
 void main() {
   group('Condition', () {

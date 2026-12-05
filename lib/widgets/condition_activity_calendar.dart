@@ -1,12 +1,12 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/services/condition_activity_aggregator.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/widgets/health_notes_month_stack.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/services/condition_activity_aggregator.dart';
+import 'package:health/utils/symptom_severity.dart';
+import 'package:health/widgets/health_notes_month_stack.dart';
 
 class const ConditionActivityCalendar({
   required final Condition condition,

@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/date_range_filter.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/models/date_range_filter.dart';
+import 'package:health/theme/app_theme.dart';
 
 class const CheckInTrendsChrome({
   required final Widget header,
@@ -12,7 +12,7 @@ class const CheckInTrendsChrome({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return EDitheredDecoratedBox(
       padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.primaryCard.copyWith(
         boxShadow: [

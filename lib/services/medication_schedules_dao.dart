@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/medication_schedule.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/medication_schedule.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class MedicationSchedulesDao(final SqliteConnection _localDatabase) {

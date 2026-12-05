@@ -1,13 +1,13 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/screens/sub_symptom_trends_screen.dart';
-import 'package:health_notes/screens/symptom_trends_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/widgets/status_tint_chip.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/screens/sub_symptom_trends_screen.dart';
+import 'package:health/screens/symptom_trends_screen.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/ui/condition_appearance.dart';
+import 'package:health/utils/symptom_severity.dart';
+import 'package:health/widgets/status_tint_chip.dart';
 import 'package:intl/intl.dart';
 
 class const ConditionActivityList({

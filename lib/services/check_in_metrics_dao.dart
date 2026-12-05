@@ -1,7 +1,7 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/services/text_normalizer.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class CheckInMetricsDao(final SqliteConnection _localDatabase) {

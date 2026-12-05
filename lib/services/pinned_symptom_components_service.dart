@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:health_notes/models/pinned_symptom_components.dart';
+import 'package:health/models/pinned_symptom_components.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinnedSymptomComponentsService() {

@@ -1,10 +1,10 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/providers/check_in_metrics_provider.dart';
-import 'package:health_notes/providers/check_ins_provider.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/providers/user_profile_provider.dart';
+import 'package:health/providers/check_in_metrics_provider.dart';
+import 'package:health/providers/check_ins_provider.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/providers/health_tools_provider.dart';
+import 'package:health/providers/medication_schedules_provider.dart';
+import 'package:health/providers/user_profile_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sync_provider.g.dart';

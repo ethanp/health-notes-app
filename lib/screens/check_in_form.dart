@@ -1,17 +1,17 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/check_in_metrics_provider.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/widgets/check_in_form/check_in_conditions_section.dart';
-import 'package:health_notes/widgets/check_in_form/check_in_metrics_section.dart';
-import 'package:health_notes/widgets/check_in_form/check_in_save_coordinator.dart';
-import 'package:health_notes/widgets/health_note_form/date_time_section.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/check_in_metrics_provider.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/widgets/app_dialogs.dart';
+import 'package:health/widgets/check_in_form/check_in_conditions_section.dart';
+import 'package:health/widgets/check_in_form/check_in_metrics_section.dart';
+import 'package:health/widgets/check_in_form/check_in_save_coordinator.dart';
+import 'package:health/widgets/health_note_form/date_time_section.dart';
+import 'package:health/widgets/health_notes_page.dart';
 
 class const CheckInForm({
   final CheckIn? checkIn,

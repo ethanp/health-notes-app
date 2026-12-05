@@ -2,12 +2,12 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/providers/check_in_metrics_provider.dart';
-import 'package:health_notes/ui/check_in_metric_appearance.dart';
-import 'package:health_notes/widgets/color_picker_grid.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/providers/check_in_metrics_provider.dart';
+import 'package:health/ui/check_in_metric_appearance.dart';
+import 'package:health/widgets/color_picker_grid.dart';
+import 'package:health/widgets/app_dialogs.dart';
+import 'package:health/widgets/health_notes_page.dart';
 
 class const MetricEditScreen({final CheckInMetric? metric})
     extends ConsumerStatefulWidget {

@@ -1,8 +1,8 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/models/health_tool_category.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/utils/data_utils.dart';
+import 'package:health/models/health_tool.dart';
+import 'package:health/models/health_tool_category.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/utils/data_utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'health_tools_provider.g.dart';

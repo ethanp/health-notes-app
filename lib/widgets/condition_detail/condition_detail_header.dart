@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/ui/condition_appearance.dart';
 
 class const ConditionDetailHeader({required final Condition condition})
     extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/screens/condition_detail_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/screens/condition_detail_screen.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/ui/condition_appearance.dart';
 
 class const ConditionBadge({required final String conditionId})
     extends ConsumerWidget {

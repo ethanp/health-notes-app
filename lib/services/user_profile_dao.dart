@@ -1,6 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/models/user_profile.dart';
+import 'package:health/models/user_profile.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class UserProfileDao(final SqliteConnection _localDatabase) {

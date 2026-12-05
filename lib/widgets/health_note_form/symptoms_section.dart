@@ -2,19 +2,19 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/models/symptom_component_index.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/providers/pinned_symptom_components_provider.dart';
-import 'package:health_notes/providers/symptom_component_provider.dart';
-import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
-import 'package:health_notes/widgets/component_picker_sheet.dart';
-import 'package:health_notes/widgets/condition_badge.dart';
-import 'package:health_notes/widgets/form_section_container.dart';
-import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
-import 'package:health_notes/widgets/note_summary_rows.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/models/symptom_component_index.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/providers/pinned_symptom_components_provider.dart';
+import 'package:health/providers/symptom_component_provider.dart';
+import 'package:health/screens/condition_form.dart';
+import 'package:health/ui/condition_appearance.dart';
+import 'package:health/widgets/component_picker_sheet.dart';
+import 'package:health/widgets/condition_badge.dart';
+import 'package:health/widgets/form_section_container.dart';
+import 'package:health/widgets/health_note_form/form_controllers.dart';
+import 'package:health/widgets/note_summary_rows.dart';
 
 class const SymptomsSection({
   required final bool isEditable,

@@ -1,8 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:health_notes/models/symptom_component_index.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/providers/pinned_symptom_components_provider.dart';
-import 'package:health_notes/services/symptom_component_service.dart';
+import 'package:health/models/symptom_component_index.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/providers/pinned_symptom_components_provider.dart';
+import 'package:health/services/symptom_component_service.dart';
 
 part 'symptom_component_provider.g.dart';
 

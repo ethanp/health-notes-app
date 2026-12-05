@@ -2,20 +2,20 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/providers/medication_recommendations_provider.dart';
-import 'package:health_notes/providers/medication_schedules_provider.dart';
-import 'package:health_notes/utils/data_utils.dart';
-import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/widgets/medication_suggestion_chips.dart';
-import 'package:health_notes/widgets/medication_schedule/daily_times_editor.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_form_fields.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_kind_starter.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_scaffold.dart';
-import 'package:health_notes/widgets/medication_schedule/schedule_step_draft.dart';
-import 'package:health_notes/widgets/medication_schedule/taper_schedule_editor.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/providers/medication_recommendations_provider.dart';
+import 'package:health/providers/medication_schedules_provider.dart';
+import 'package:health/utils/data_utils.dart';
+import 'package:health/utils/health_date_format.dart';
+import 'package:health/widgets/medication_suggestion_chips.dart';
+import 'package:health/widgets/medication_schedule/daily_times_editor.dart';
+import 'package:health/widgets/medication_schedule/schedule_form_fields.dart';
+import 'package:health/widgets/medication_schedule/schedule_kind_starter.dart';
+import 'package:health/widgets/medication_schedule/schedule_scaffold.dart';
+import 'package:health/widgets/medication_schedule/schedule_step_draft.dart';
+import 'package:health/widgets/medication_schedule/taper_schedule_editor.dart';
 
 class const MedicationScheduleForm({final MedicationSchedule? existing})
     extends ConsumerStatefulWidget {

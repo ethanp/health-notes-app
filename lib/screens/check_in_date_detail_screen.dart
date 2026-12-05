@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/screens/check_in_form.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/utils/health_date_format.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/screens/check_in_form.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/utils/health_date_format.dart';
 
 class const CheckInDateDetailScreen({
   required final DateTime date,

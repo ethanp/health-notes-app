@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/app_identity.dart';
+import 'package:health/app_identity.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:powersync/powersync.dart';

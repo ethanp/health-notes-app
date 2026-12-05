@@ -1,11 +1,11 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/widgets/applied_tool_picker_sheet.dart';
-import 'package:health_notes/widgets/form_section_container.dart';
-import 'package:health_notes/widgets/note_summary_rows.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/health_tool.dart';
+import 'package:health/widgets/applied_tool_picker_sheet.dart';
+import 'package:health/widgets/form_section_container.dart';
+import 'package:health/widgets/note_summary_rows.dart';
 
 class const AppliedToolsSection({
   required final bool isEditable,

@@ -3,10 +3,10 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/providers/sync_provider.dart';
-import 'package:health_notes/screens/conditions_screen.dart';
-import 'package:health_notes/screens/medication_schedules_screen.dart';
-import 'package:health_notes/screens/my_tools_screen.dart';
+import 'package:health/providers/sync_provider.dart';
+import 'package:health/screens/conditions_screen.dart';
+import 'package:health/screens/medication_schedules_screen.dart';
+import 'package:health/screens/my_tools_screen.dart';
 
 enum LibrarySlot({
   required final IconData icon,

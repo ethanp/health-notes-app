@@ -2,7 +2,7 @@ import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/theme/app_theme.dart';
 
 enum SyncStatusType() {
   loading,

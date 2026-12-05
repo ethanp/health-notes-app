@@ -1,6 +1,6 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/condition_entry.dart';
+import 'package:health/models/condition_entry.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class ConditionEntriesDao(final SqliteConnection _localDatabase) {

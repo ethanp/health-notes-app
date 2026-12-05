@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
-import 'package:health_notes/widgets/activity_chart_mode.dart';
+import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
+import 'package:health/widgets/activity_chart_mode.dart';
 
 class const HealthNotesMonthStack({
   required final String title,

@@ -1,9 +1,9 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/widgets/app_filter_chip.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/widgets/app_filter_chip.dart';
+import 'package:health/widgets/health_notes_page.dart';
 import 'package:intl/intl.dart';
 
 class const FilterModal({
@@ -59,7 +59,7 @@ class _FilterModalState() extends State<FilterModal> {
   }
 
   Widget dateFilterSection() {
-    return Container(
+    return EDitheredDecoratedBox(
       padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.filterChip,
       child: Column(
@@ -115,7 +115,7 @@ class _FilterModalState() extends State<FilterModal> {
   }
 
   Widget drugFilterSection() {
-    return Container(
+    return EDitheredDecoratedBox(
       padding: const EdgeInsets.all(ELayout.spaceLg),
       decoration: AppComponents.filterChip,
       child: Column(

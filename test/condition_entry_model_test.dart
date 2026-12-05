@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/ui/condition_appearance.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/ui/condition_appearance.dart';
 
 void main() {
   group('ConditionEntry', () {

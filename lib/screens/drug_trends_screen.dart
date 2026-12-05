@@ -1,19 +1,19 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/screens/trends/base_trends_screen.dart';
-import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/utils/note_filter_utils.dart';
-import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
-import 'package:health_notes/widgets/activity_calendar.dart';
-import 'package:health_notes/widgets/drug/bulk_dose_sheet.dart';
-import 'package:health_notes/widgets/health_note_card.dart';
-import 'package:health_notes/services/trends_activity_aggregator.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/screens/health_note_view_screen.dart';
+import 'package:health/screens/trends/base_trends_screen.dart';
+import 'package:health/utils/health_date_format.dart';
+import 'package:health/utils/note_filter_utils.dart';
+import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
+import 'package:health/widgets/activity_calendar.dart';
+import 'package:health/widgets/drug/bulk_dose_sheet.dart';
+import 'package:health/widgets/health_note_card.dart';
+import 'package:health/services/trends_activity_aggregator.dart';
 
 class const DrugTrendsScreen({required final DrugName drugName})
     extends BaseTrendsScreen {

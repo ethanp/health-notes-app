@@ -1,10 +1,10 @@
--- health_notes role bootstrap
+-- health role bootstrap
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'health_notes') THEN
-    CREATE ROLE health_notes LOGIN;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'health') THEN
+    CREATE ROLE health LOGIN;
   END IF;
 END
 $$;
 
-ALTER ROLE health_notes WITH REPLICATION;
+ALTER ROLE health WITH REPLICATION;

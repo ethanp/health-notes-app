@@ -1,6 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/check_in.dart';
+import 'package:health/models/check_in.dart';
 
 class CheckInGrouping() {
   static const int _groupingThresholdMinutes = 10;

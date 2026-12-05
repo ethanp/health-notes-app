@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_tool_category.dart';
-import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/widgets/color_picker_grid.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
+import 'package:health/models/health_tool_category.dart';
+import 'package:health/providers/health_tools_provider.dart';
+import 'package:health/widgets/color_picker_grid.dart';
+import 'package:health/widgets/health_notes_page.dart';
 
 class const HealthToolCategoryForm({
   final HealthToolCategory? category,

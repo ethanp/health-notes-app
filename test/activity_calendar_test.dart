@@ -1,12 +1,12 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/widgets/activity_calendar.dart';
-import 'package:health_notes/widgets/activity_chart_mode.dart';
-import 'package:health_notes/widgets/health_notes_activity_calendar.dart';
-import 'package:health_notes/widgets/health_notes_month_stack.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/utils/symptom_severity.dart';
+import 'package:health/widgets/activity_calendar.dart';
+import 'package:health/widgets/activity_chart_mode.dart';
+import 'package:health/widgets/health_notes_activity_calendar.dart';
+import 'package:health/widgets/health_notes_month_stack.dart';
 
 class const _ChartToggleHarness({required final Widget child})
     extends StatefulWidget {

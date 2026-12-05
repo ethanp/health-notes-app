@@ -1,21 +1,21 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/widgets/activity_chart_mode.dart';
-import 'package:health_notes/widgets/condition_activity_calendar.dart';
-import 'package:health_notes/widgets/condition_detail/condition_activity_list.dart';
-import 'package:health_notes/widgets/condition_detail/condition_detail_header.dart';
-import 'package:health_notes/widgets/condition_detail/condition_statistics_section.dart';
-import 'package:health_notes/widgets/condition_entry_edit_modal.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/widgets/sync_status_widget.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/screens/condition_form.dart';
+import 'package:health/widgets/app_dialogs.dart';
+import 'package:health/widgets/activity_chart_mode.dart';
+import 'package:health/widgets/condition_activity_calendar.dart';
+import 'package:health/widgets/condition_detail/condition_activity_list.dart';
+import 'package:health/widgets/condition_detail/condition_detail_header.dart';
+import 'package:health/widgets/condition_detail/condition_statistics_section.dart';
+import 'package:health/widgets/condition_entry_edit_modal.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/widgets/sync_status_widget.dart';
 import 'package:intl/intl.dart';
 
 class const ConditionDetailScreen({required final String conditionId})

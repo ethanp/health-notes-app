@@ -1,13 +1,13 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/grouped_health_notes.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/services/canonical_drug_names.dart';
-import 'package:health_notes/utils/data_utils.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/grouped_health_notes.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/services/canonical_drug_names.dart';
+import 'package:health/utils/data_utils.dart';
 import 'package:intl/intl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

@@ -49,7 +49,6 @@ class AppComponents() {
     List<BoxShadow>? boxShadow,
   }) => BoxDecoration(
     gradient: gradient,
-    image: gradient == null ? null : EGrain.image,
     color: color,
     borderRadius: BorderRadius.circular(radius),
     border: border,

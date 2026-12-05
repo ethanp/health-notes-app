@@ -1,13 +1,13 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/services/check_in_metrics_dao.dart';
-import 'package:health_notes/services/check_ins_dao.dart';
-import 'package:health_notes/services/condition_entries_dao.dart';
-import 'package:health_notes/services/conditions_dao.dart';
-import 'package:health_notes/services/health_notes_dao.dart';
-import 'package:health_notes/services/health_tools_dao.dart';
-import 'package:health_notes/services/medication_schedules_dao.dart';
-import 'package:health_notes/services/user_profile_dao.dart';
+import 'package:health/services/check_in_metrics_dao.dart';
+import 'package:health/services/check_ins_dao.dart';
+import 'package:health/services/condition_entries_dao.dart';
+import 'package:health/services/conditions_dao.dart';
+import 'package:health/services/health_notes_dao.dart';
+import 'package:health/services/health_tools_dao.dart';
+import 'package:health/services/medication_schedules_dao.dart';
+import 'package:health/services/user_profile_dao.dart';
 
 final healthNotesDaoProvider = FutureProvider<HealthNotesDao>((ref) async {
   final database = await ref.watch(powerSyncDatabaseProvider.future);

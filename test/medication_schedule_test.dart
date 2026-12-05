@@ -1,8 +1,8 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/medication_schedule.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/medication_schedule.dart';
 
 void main() {
   final createdAt = DateTime(2026, 1, 1);

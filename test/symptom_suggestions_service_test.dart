@@ -1,8 +1,8 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/services/symptom_suggestions_service.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/services/symptom_suggestions_service.dart';
 
 void main() {
   group('SymptomSuggestionsService', () {

@@ -1,6 +1,6 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/check_in.dart';
+import 'package:health/models/check_in.dart';
 import 'package:powersync/sqlite_async.dart';
 
 class CheckInsDao(final SqliteConnection _localDatabase) {

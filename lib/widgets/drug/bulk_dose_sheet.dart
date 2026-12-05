@@ -1,7 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/utils/health_date_format.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/utils/health_date_format.dart';
 
 class const BulkDoseSheet({
   required final String drugName,
@@ -230,7 +230,7 @@ class _BulkDoseSheetState() extends State<BulkDoseSheet> {
     final dayWord = count == 1 ? 'day' : 'days';
     return InkWell(
       onTap: _canSubmit ? _submit : null,
-      child: Container(
+      child: EDitheredDecoratedBox(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: _canSubmit
             ? AppComponents.primaryButton

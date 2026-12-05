@@ -1,11 +1,11 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/services/health_notes_dao.dart';
-import 'package:health_notes/sync/powersync_schema.dart';
-import 'package:health_notes/widgets/health_notes_activity_calendar.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/services/health_notes_dao.dart';
+import 'package:health/sync/powersync_schema.dart';
+import 'package:health/widgets/health_notes_activity_calendar.dart';
 import 'package:intl/intl.dart';
 
 void main() {

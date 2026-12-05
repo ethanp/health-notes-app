@@ -1,7 +1,7 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/theme/app_theme.dart';
 
 class const DueDoseChip({
   required final ScheduledDoseOccurrence occurrence,

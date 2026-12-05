@@ -1,5 +1,5 @@
 #!/bin/bash
-# Health Notes - iOS Simulator Deployment Wrapper
+# Health - iOS Simulator Deployment Wrapper
 # This script runs the Python simulator deployment script
 
 # Get the directory where this script is located

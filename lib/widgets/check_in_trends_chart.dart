@@ -1,12 +1,12 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/constants/chart_constants.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/models/date_range_filter.dart';
-import 'package:health_notes/widgets/check_in_trends/check_in_trends_chrome.dart';
-import 'package:health_notes/widgets/check_in_trends/check_in_trends_legend.dart';
-import 'package:health_notes/widgets/check_in_trends/check_in_trends_line_chart.dart';
+import 'package:health/constants/chart_constants.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/models/date_range_filter.dart';
+import 'package:health/widgets/check_in_trends/check_in_trends_chrome.dart';
+import 'package:health/widgets/check_in_trends/check_in_trends_legend.dart';
+import 'package:health/widgets/check_in_trends/check_in_trends_line_chart.dart';
 
 class const CheckInTrendsChart({
   required final List<CheckIn> checkIns,

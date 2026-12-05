@@ -1,14 +1,14 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/utils/note_filter_utils.dart';
-import 'package:health_notes/widgets/activity_chart_mode.dart';
-import 'package:health_notes/widgets/grouped_notes_section.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/widgets/health_notes_search_field.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/utils/note_filter_utils.dart';
+import 'package:health/widgets/activity_chart_mode.dart';
+import 'package:health/widgets/grouped_notes_section.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/widgets/health_notes_search_field.dart';
+import 'package:health/widgets/app_dialogs.dart';
 
 abstract class const BaseTrendsScreen() extends ConsumerStatefulWidget {
   String get itemName;

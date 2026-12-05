@@ -1,4 +1,4 @@
-## Health Notes Agent Guidelines
+## Health Agent Guidelines
 
 - **Scope**: These rules apply to this repository when using automated coding assistants.
 

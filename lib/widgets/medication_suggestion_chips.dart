@@ -2,11 +2,11 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/providers/medication_recommendations_provider.dart';
-import 'package:health_notes/providers/medication_schedules_provider.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/providers/medication_recommendations_provider.dart';
+import 'package:health/providers/medication_schedules_provider.dart';
 
 class const MedicationSuggestion({
   required final String label,

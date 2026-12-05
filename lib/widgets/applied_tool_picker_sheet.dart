@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/widgets/health_notes_search_field.dart';
+import 'package:health/models/health_tool.dart';
+import 'package:health/providers/health_tools_provider.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/widgets/health_notes_search_field.dart';
 
 class const AppliedToolPickerSheet({
   required final List<dynamic> appliedTools,
@@ -155,7 +155,7 @@ class _AppliedToolPickerSheetState()
   Widget toolListItem(HealthTool tool, bool isSelected) {
     return GestureDetector(
       onTap: () => onSelect(tool),
-      child: Container(
+      child: EDitheredDecoratedBox(
         padding: const EdgeInsets.all(14),
         decoration: AppComponents.primaryCardWithBorder,
         child: Row(

@@ -1,4 +1,4 @@
-import 'package:health_notes/models/health_note.dart';
+import 'package:health/models/health_note.dart';
 
 class const GroupedHealthNotes({
   required final DateTime date,

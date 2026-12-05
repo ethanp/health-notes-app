@@ -1,9 +1,9 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/services/canonical_drug_names.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/services/canonical_drug_names.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'medication_schedules_provider.g.dart';

@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:health_notes/models/pinned_symptom_components.dart';
-import 'package:health_notes/services/pinned_symptom_components_service.dart';
+import 'package:health/models/pinned_symptom_components.dart';
+import 'package:health/services/pinned_symptom_components_service.dart';
 
 part 'pinned_symptom_components_provider.g.dart';
 

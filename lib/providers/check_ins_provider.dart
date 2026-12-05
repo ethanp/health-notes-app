@@ -1,8 +1,8 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/utils/data_utils.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/utils/data_utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'check_ins_provider.g.dart';

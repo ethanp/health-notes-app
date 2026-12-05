@@ -1,16 +1,16 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/screens/drug_trends_screen.dart';
-import 'package:health_notes/screens/symptom_trends_screen.dart';
-import 'package:health_notes/screens/tool_detail_screen.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/widgets/accent_border_card.dart';
-import 'package:health_notes/widgets/condition_badge.dart';
-import 'package:health_notes/widgets/status_tint_chip.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/screens/drug_trends_screen.dart';
+import 'package:health/screens/symptom_trends_screen.dart';
+import 'package:health/screens/tool_detail_screen.dart';
+import 'package:health/utils/symptom_severity.dart';
+import 'package:health/widgets/accent_border_card.dart';
+import 'package:health/widgets/condition_badge.dart';
+import 'package:health/widgets/status_tint_chip.dart';
 
 /// Shared left-accent row for a single symptom, used in note lists and the
 /// health note detail view.

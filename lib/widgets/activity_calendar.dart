@@ -1,10 +1,10 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/utils/symptom_severity.dart';
-import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
-import 'package:health_notes/widgets/health_notes_month_stack.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/utils/symptom_severity.dart';
+import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
+import 'package:health/widgets/health_notes_month_stack.dart';
 
 class const SeverityActivityCalendar({
   required final String itemName,

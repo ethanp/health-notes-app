@@ -1,5 +1,5 @@
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/health_note.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/health_note.dart';
 
 /// Centralized note filtering utilities
 class NoteFilterUtils() {

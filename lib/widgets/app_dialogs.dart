@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/utils/health_date_format.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/screens/health_note_view_screen.dart';
+import 'package:health/utils/health_date_format.dart';
 
 /// Lists that day's notes and opens [HealthNoteViewScreen] for the chosen note.
 ///

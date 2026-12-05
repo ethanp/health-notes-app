@@ -1,4 +1,4 @@
-# Health Notes
+# Health
 
 A simple iOS app for tracking your daily health symptoms, medications, and notes. 
 Built with Flutter using Material widgets.
@@ -8,9 +8,9 @@ Most of the code was written by Cursor.
 
 ![Notes](screenshots/notes.png)
 
-## What is Health Notes?
+## What is Health?
 
-Health Notes helps you keep track of your health over time. You can:
+Health helps you keep track of your health over time. You can:
 - Record symptoms, medications, and notes with timestamps
 - View trends and patterns in your health data
 - Keep your data private and secure
@@ -30,7 +30,7 @@ Health Notes helps you keep track of your health over time. You can:
 2. **Clone and install dependencies**
    ```bash
    git clone <repository-url>
-   cd health_notes
+   cd health
    flutter pub get
    ```
 

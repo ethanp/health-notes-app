@@ -1,15 +1,15 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/medication_schedule.dart';
-import 'package:health_notes/utils/whole_number_or_trimmed_decimal.dart';
-import 'package:health_notes/widgets/form_section_container.dart';
-import 'package:health_notes/widgets/health_note_form/form_controllers.dart';
-import 'package:health_notes/widgets/medication_schedule/due_dose_chip.dart';
-import 'package:health_notes/widgets/medication_suggestion_chips.dart';
-import 'package:health_notes/widgets/note_summary_rows.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/medication_schedule.dart';
+import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
+import 'package:health/widgets/form_section_container.dart';
+import 'package:health/widgets/health_note_form/form_controllers.dart';
+import 'package:health/widgets/medication_schedule/due_dose_chip.dart';
+import 'package:health/widgets/medication_suggestion_chips.dart';
+import 'package:health/widgets/note_summary_rows.dart';
 
 class const MedicationsSection({
   required final bool isEditable,

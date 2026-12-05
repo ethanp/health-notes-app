@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/widgets/health_note_form_fields.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/widgets/app_dialogs.dart';
+import 'package:health/widgets/health_note_form_fields.dart';
+import 'package:health/widgets/health_notes_page.dart';
 
 class const HealthNoteForm({
   final HealthNote? note,

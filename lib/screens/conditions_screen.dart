@@ -2,14 +2,14 @@ import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
-import 'package:health_notes/providers/sync_provider.dart';
-import 'package:health_notes/screens/condition_detail_screen.dart';
-import 'package:health_notes/screens/condition_form.dart';
-import 'package:health_notes/widgets/condition_timeline_card.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/widgets/sync_status_widget.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/providers/conditions_provider.dart';
+import 'package:health/providers/sync_provider.dart';
+import 'package:health/screens/condition_detail_screen.dart';
+import 'package:health/screens/condition_form.dart';
+import 'package:health/widgets/condition_timeline_card.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/widgets/sync_status_widget.dart';
 
 class const ConditionsScreen() extends ConsumerWidget {
   @override

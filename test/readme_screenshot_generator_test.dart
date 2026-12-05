@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/providers/sync_provider.dart';
-import 'package:health_notes/screens/health_notes_home_page.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/providers/sync_provider.dart';
+import 'package:health/screens/health_notes_home_page.dart';
 
 const _phoneSize = Size(390, 844);
 

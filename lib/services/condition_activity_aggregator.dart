@@ -1,6 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/conditions_provider.dart';
 
 class const ConditionDayData({
   final int severity = 0,

@@ -1,9 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:health_notes/models/applied_tool.dart';
-import 'package:health_notes/models/drug_dose.dart';
-import 'package:health_notes/models/drug_name.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/services/text_normalizer.dart';
+import 'package:health/models/applied_tool.dart';
+import 'package:health/models/drug_dose.dart';
+import 'package:health/models/drug_name.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/services/text_normalizer.dart';
 import 'package:stemmer/stemmer.dart';
 
 part 'health_note.freezed.dart';

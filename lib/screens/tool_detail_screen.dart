@@ -2,22 +2,22 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:health_notes/models/health_note.dart';
-import 'package:health_notes/models/health_tool.dart';
-import 'package:health_notes/models/health_tool_category.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/providers/health_tools_provider.dart';
-import 'package:health_notes/screens/health_note_view_screen.dart';
-import 'package:health_notes/theme/app_theme.dart';
-import 'package:health_notes/utils/health_date_format.dart';
-import 'package:health_notes/utils/note_filter_utils.dart';
-import 'package:health_notes/widgets/app_dialogs.dart';
-import 'package:health_notes/widgets/health_notes_page.dart';
-import 'package:health_notes/widgets/health_notes_search_field.dart';
-import 'package:health_notes/widgets/sync_status_widget.dart';
-import 'package:health_notes/widgets/activity_chart_mode.dart';
-import 'package:health_notes/widgets/tool_activity_calendar.dart';
-import 'package:health_notes/widgets/tool_note_card.dart';
+import 'package:health/models/health_note.dart';
+import 'package:health/models/health_tool.dart';
+import 'package:health/models/health_tool_category.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/providers/health_tools_provider.dart';
+import 'package:health/screens/health_note_view_screen.dart';
+import 'package:health/theme/app_theme.dart';
+import 'package:health/utils/health_date_format.dart';
+import 'package:health/utils/note_filter_utils.dart';
+import 'package:health/widgets/app_dialogs.dart';
+import 'package:health/widgets/health_notes_page.dart';
+import 'package:health/widgets/health_notes_search_field.dart';
+import 'package:health/widgets/sync_status_widget.dart';
+import 'package:health/widgets/activity_chart_mode.dart';
+import 'package:health/widgets/tool_activity_calendar.dart';
+import 'package:health/widgets/tool_note_card.dart';
 
 class const ToolDetailScreen({
   required final String toolId,

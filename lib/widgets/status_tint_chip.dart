@@ -1,6 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/theme/app_theme.dart';
 
 class const StatusTintChip({
   required final String text,
@@ -9,7 +9,7 @@ class const StatusTintChip({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return EDitheredDecoratedBox(
       padding: const EdgeInsets.symmetric(
         horizontal: ELayout.spaceLg,
         vertical: ELayout.spaceSm,

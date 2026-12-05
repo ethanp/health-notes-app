@@ -1,11 +1,11 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health_notes/app_identity.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/models/symptom.dart';
-import 'package:health_notes/providers/dao_providers.dart';
-import 'package:health_notes/providers/health_notes_provider.dart';
-import 'package:health_notes/utils/data_utils.dart';
+import 'package:health/app_identity.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/models/symptom.dart';
+import 'package:health/providers/dao_providers.dart';
+import 'package:health/providers/health_notes_provider.dart';
+import 'package:health/utils/data_utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'conditions_provider.g.dart';

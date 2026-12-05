@@ -1,6 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/theme/app_theme.dart';
+import 'package:health/theme/app_theme.dart';
 
 class const ColorPickerGrid({
   required final List<Color> colors,

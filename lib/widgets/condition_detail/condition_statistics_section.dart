@@ -1,8 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/models/condition.dart';
-import 'package:health_notes/models/condition_entry.dart';
-import 'package:health_notes/providers/conditions_provider.dart';
+import 'package:health/models/condition.dart';
+import 'package:health/models/condition_entry.dart';
+import 'package:health/providers/conditions_provider.dart';
 
 class const ConditionStatisticsSection({
   required final Condition condition,

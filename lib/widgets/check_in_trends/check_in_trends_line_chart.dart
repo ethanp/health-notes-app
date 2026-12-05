@@ -2,12 +2,12 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:health_notes/constants/chart_constants.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/models/date_range_filter.dart';
-import 'package:health_notes/ui/check_in_metric_appearance.dart';
-import 'package:health_notes/utils/rating_color.dart';
+import 'package:health/constants/chart_constants.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/models/date_range_filter.dart';
+import 'package:health/ui/check_in_metric_appearance.dart';
+import 'package:health/utils/rating_color.dart';
 import 'package:intl/intl.dart';
 
 class const CheckInTrendsLineChart({

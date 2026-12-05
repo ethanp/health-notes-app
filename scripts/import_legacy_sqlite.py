@@ -23,7 +23,7 @@ def _default_sqlite() -> Path:
         return Path(from_env)
     simulator_root = Path.home() / "Library/Developer/CoreSimulator/Devices"
     matches = sorted(
-        simulator_root.glob("*/data/Containers/Data/Application/*/Documents/health_notes.db"),
+        simulator_root.glob("*/data/Containers/Data/Application/*/Documents/health.db"),
         key=lambda path: path.stat().st_mtime,
         reverse=True,
     )
@@ -189,7 +189,7 @@ def _psql(sql: str, stdin: str | None = None) -> None:
         str(Path.home() / ".ssh" / "id_ed25519"),
         _remote_host(),
         "cd /home/ethan/infra && docker compose exec -T "
-        "postgres psql -U health_notes -d health_notes "
+        "postgres psql -U health -d health "
         f"-c {json.dumps(sql)}",
     ]
     completed = subprocess.run(remote, input=stdin, text=True, check=False)

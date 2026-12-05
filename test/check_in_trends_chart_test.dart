@@ -1,9 +1,9 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:health_notes/models/check_in.dart';
-import 'package:health_notes/models/check_in_metric.dart';
-import 'package:health_notes/widgets/check_in_trends_chart.dart';
+import 'package:health/models/check_in.dart';
+import 'package:health/models/check_in_metric.dart';
+import 'package:health/widgets/check_in_trends_chart.dart';
 
 void main() {
   // Create test user metrics
