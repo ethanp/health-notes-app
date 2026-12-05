@@ -191,7 +191,11 @@ class const CheckInsActivityCalendar({
     final checkInCountByDay = <DateTime, int>{};
     for (final checkIn in checkIns) {
       final dateKey = checkIn.dateTime.startOfDay;
-      checkInCountByDay.update(dateKey, (count) => count + 1, ifAbsent: () => 1);
+      checkInCountByDay.update(
+        dateKey,
+        (count) => count + 1,
+        ifAbsent: () => 1,
+      );
     }
     return checkInCountByDay;
   }

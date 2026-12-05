@@ -52,9 +52,7 @@ class const ColorPickerGrid({
         decoration: BoxDecoration(
           color: color,
           shape: useCircles ? BoxShape.circle : BoxShape.rectangle,
-          borderRadius: useCircles
-              ? null
-              : ELayout.borderRadiusSm,
+          borderRadius: useCircles ? null : ELayout.borderRadiusSm,
           border: Border.all(
             color: isSelected ? Colors.white : EColors.surfaceRaised,
             width: isSelected ? 3 : 1,

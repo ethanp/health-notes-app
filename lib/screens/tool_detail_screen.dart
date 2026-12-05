@@ -54,7 +54,9 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
       body: ActivityChartMode(
         showCharts: showCharts,
         child: toolAsync.when(
+          skipLoadingOnReload: true,
           data: (tool) => notesAsync.when(
+            skipLoadingOnReload: true,
             data: (notes) => buildContent(context, tool, notes),
             loading: () =>
                 const SyncStatusWidget.loading(message: 'Loading notes...'),
@@ -147,6 +149,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
                     Text(tool.name, style: EText.sectionTitle),
                     ELayout.vSpace.xs,
                     categoryAsync.when(
+                      skipLoadingOnReload: true,
                       data: (category) => category != null
                           ? categoryBadge(category)
                           : const SizedBox.shrink(),

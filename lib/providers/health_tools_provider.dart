@@ -11,7 +11,7 @@ part 'health_tools_provider.g.dart';
 class HealthToolCategoriesNotifier() extends _$HealthToolCategoriesNotifier {
   @override
   Future<List<HealthToolCategory>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('health_tool_categories'));
     final toolsDao = await ref.watch(healthToolsDaoProvider.future);
     return toolsDao.getCategories();
   }
@@ -22,20 +22,16 @@ class HealthToolCategoriesNotifier() extends _$HealthToolCategoriesNotifier {
         ? category.copyWith(id: DataUtils.uuid.v4())
         : category;
     await toolsDao.upsertCategory(stored);
-    ref.invalidateSelf();
   }
 
   Future<void> updateCategory(HealthToolCategory category) async {
     final toolsDao = await ref.read(healthToolsDaoProvider.future);
     await toolsDao.upsertCategory(category);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteCategory(String id) async {
     final toolsDao = await ref.read(healthToolsDaoProvider.future);
     await toolsDao.deleteCategory(id);
-    ref.invalidate(healthToolsProvider);
-    ref.invalidateSelf();
   }
 
   Future<void> refresh() async {
@@ -47,7 +43,7 @@ class HealthToolCategoriesNotifier() extends _$HealthToolCategoriesNotifier {
 class HealthToolsNotifier() extends _$HealthToolsNotifier {
   @override
   Future<List<HealthTool>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('health_tools'));
     final toolsDao = await ref.watch(healthToolsDaoProvider.future);
     return toolsDao.getTools();
   }
@@ -58,19 +54,16 @@ class HealthToolsNotifier() extends _$HealthToolsNotifier {
         ? tool.copyWith(id: DataUtils.uuid.v4())
         : tool;
     await toolsDao.upsertTool(stored);
-    ref.invalidateSelf();
   }
 
   Future<void> updateTool(HealthTool tool) async {
     final toolsDao = await ref.read(healthToolsDaoProvider.future);
     await toolsDao.upsertTool(tool);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteTool(String id) async {
     final toolsDao = await ref.read(healthToolsDaoProvider.future);
     await toolsDao.deleteTool(id);
-    ref.invalidateSelf();
   }
 
   Future<void> refresh() async {

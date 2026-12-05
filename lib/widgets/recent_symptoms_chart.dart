@@ -51,9 +51,7 @@ class const RecentSymptomsChart({
                     children: [
                       TextSpan(
                         text: '${symptom.value} times',
-                        style: EText.body.tiny.copyWith(
-                          color: EColors.accent,
-                        ),
+                        style: EText.body.tiny.copyWith(color: EColors.accent),
                       ),
                     ],
                   );

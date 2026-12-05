@@ -14,7 +14,7 @@ class MedicationSchedulesNotifier() extends _$MedicationSchedulesNotifier {
 
   @override
   Future<List<MedicationSchedule>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('medication_schedules'));
     final notesDao = await ref.watch(healthNotesDaoProvider.future);
     final schedulesDao = await ref.watch(medicationSchedulesDaoProvider.future);
     if (!_rewroteStoredSpellings) {
@@ -31,14 +31,12 @@ class MedicationSchedulesNotifier() extends _$MedicationSchedulesNotifier {
   Future<MedicationSchedule> addSchedule(MedicationSchedule schedule) async {
     final schedulesDao = await ref.read(medicationSchedulesDaoProvider.future);
     await schedulesDao.insertSchedule(schedule, AppIdentity.localUserId);
-    ref.invalidateSelf();
     return schedule;
   }
 
   Future<void> updateSchedule(MedicationSchedule schedule) async {
     final schedulesDao = await ref.read(medicationSchedulesDaoProvider.future);
     await schedulesDao.updateSchedule(schedule);
-    ref.invalidateSelf();
   }
 
   Future<void> stopSchedule(String id, {DateTime? endDate}) async {
@@ -47,12 +45,10 @@ class MedicationSchedulesNotifier() extends _$MedicationSchedulesNotifier {
         endDate?.startOfDay ??
         MedicationSchedule.lastCoveredDayWhenStoppedOn(DateTime.now());
     await schedulesDao.stopSchedule(id, lastCoveredDay);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteSchedule(String id) async {
     final schedulesDao = await ref.read(medicationSchedulesDaoProvider.future);
     await schedulesDao.deleteSchedule(id);
-    ref.invalidateSelf();
   }
 }

@@ -25,6 +25,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
         ),
       ],
       body: schedulesAsync.when(
+        skipLoadingOnReload: true,
         data: (schedules) {
           if (schedules.isEmpty) {
             if (!ref.watch(hasCompletedFirstDownloadProvider)) {

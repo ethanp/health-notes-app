@@ -27,6 +27,7 @@ class const ConditionsScreen() extends ConsumerWidget {
         ),
       ],
       body: conditionsAsync.when(
+        skipLoadingOnReload: true,
         data: (conditions) {
           if (conditions.isEmpty) {
             if (!ref.watch(hasCompletedFirstDownloadProvider)) {
@@ -74,7 +75,12 @@ class const ConditionsScreen() extends ConsumerWidget {
         slivers: [
           if (activeConditions.isNotEmpty) ...[
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(ELayout.spaceLg, ELayout.spaceLg, ELayout.spaceLg, 8),
+              padding: const EdgeInsets.fromLTRB(
+                ELayout.spaceLg,
+                ELayout.spaceLg,
+                ELayout.spaceLg,
+                8,
+              ),
               sliver: SliverToBoxAdapter(
                 child: const ESectionHeader(title: 'Active'),
               ),
@@ -92,7 +98,12 @@ class const ConditionsScreen() extends ConsumerWidget {
           ],
           if (resolvedConditions.isNotEmpty) ...[
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(ELayout.spaceLg, ELayout.spaceXl, ELayout.spaceLg, 8),
+              padding: const EdgeInsets.fromLTRB(
+                ELayout.spaceLg,
+                ELayout.spaceXl,
+                ELayout.spaceLg,
+                8,
+              ),
               sliver: SliverToBoxAdapter(
                 child: const ESectionHeader(title: 'Resolved'),
               ),

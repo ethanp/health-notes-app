@@ -57,6 +57,7 @@ class _HealthToolCategoryScreenState()
 
   Widget toolsListSection(AsyncValue<List<HealthTool>> toolsAsync) {
     return toolsAsync.when(
+      skipLoadingOnReload: true,
       data: (tools) => tools.isEmpty ? emptyState() : toolsList(tools),
       loading: () => ELoadingState(message: 'Loading tools...'),
       error: (error, stack) =>
@@ -98,7 +99,11 @@ class _HealthToolCategoryScreenState()
           padding: const EdgeInsets.all(ELayout.spaceLg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [toolHeader(tool), ELayout.vSpace.sm, toolDescription(tool)],
+            children: [
+              toolHeader(tool),
+              ELayout.vSpace.sm,
+              toolDescription(tool),
+            ],
           ),
         ),
       ),

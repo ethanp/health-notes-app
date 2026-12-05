@@ -409,6 +409,7 @@ class const SymptomsSection({
     final conditionsAsync = ref.read(conditionsProvider);
 
     conditionsAsync.when(
+      skipLoadingOnReload: true,
       data: (conditions) {
         final activeConditions = conditions.where((c) => c.isActive).toList();
 

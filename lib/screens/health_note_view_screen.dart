@@ -61,6 +61,7 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
     final notesAsync = ref.watch(healthNotesProvider);
 
     return notesAsync.when(
+      skipLoadingOnReload: true,
       data: (notes) {
         final updatedNote = notes.firstWhere(
           (note) => note.id == widget.note.id,

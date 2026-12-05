@@ -70,7 +70,10 @@ class _FilterModalState() extends State<FilterModal> {
           Row(
             children: [
               Expanded(child: dateSelectorButton()),
-              if (_tempSelectedDate != null) ...[ELayout.hSpace.sm, clearDateButton()],
+              if (_tempSelectedDate != null) ...[
+                ELayout.hSpace.sm,
+                clearDateButton(),
+              ],
             ],
           ),
         ],
@@ -88,9 +91,7 @@ class _FilterModalState() extends State<FilterModal> {
             ? Colors.white
             : EColors.textPrimary,
         padding: const EdgeInsets.symmetric(vertical: ELayout.spaceMd),
-        shape: RoundedRectangleBorder(
-          borderRadius: ELayout.borderRadiusSm,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: ELayout.borderRadiusSm),
       ),
       onPressed: () =>
           setState(() => _isDatePickerVisible = !_isDatePickerVisible),

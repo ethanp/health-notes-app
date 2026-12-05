@@ -21,7 +21,7 @@ class const LinkedSymptom({
 class ConditionsNotifier() extends _$ConditionsNotifier {
   @override
   Future<List<Condition>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('conditions'));
     final conditionsDao = await ref.watch(conditionsDaoProvider.future);
     return conditionsDao.getAllConditions(AppIdentity.localUserId);
   }
@@ -66,20 +66,17 @@ class ConditionsNotifier() extends _$ConditionsNotifier {
       updatedAt: now,
     );
     await conditionsDao.insertCondition(newCondition, AppIdentity.localUserId);
-    ref.invalidateSelf();
     return newCondition;
   }
 
   Future<void> updateCondition(Condition condition) async {
     final conditionsDao = await ref.read(conditionsDaoProvider.future);
     await conditionsDao.updateCondition(condition);
-    ref.invalidateSelf();
   }
 
   Future<void> resolveCondition(String id, {DateTime? endDate}) async {
     final conditionsDao = await ref.read(conditionsDaoProvider.future);
     await conditionsDao.resolveCondition(id, endDate ?? DateTime.now());
-    ref.invalidateSelf();
   }
 
   Future<void> deleteCondition(String id) async {
@@ -87,7 +84,6 @@ class ConditionsNotifier() extends _$ConditionsNotifier {
     final conditionsDao = await ref.read(conditionsDaoProvider.future);
     await entriesDao.deleteEntriesForCondition(id);
     await conditionsDao.deleteCondition(id);
-    ref.invalidateSelf();
   }
 
   Future<void> refresh() async {
@@ -99,7 +95,7 @@ class ConditionsNotifier() extends _$ConditionsNotifier {
 class ConditionEntriesNotifier() extends _$ConditionEntriesNotifier {
   @override
   Future<List<ConditionEntry>> build(String conditionId) async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('condition_entries'));
     final entriesDao = await ref.watch(conditionEntriesDaoProvider.future);
     return entriesDao.getEntriesForCondition(conditionId);
   }
@@ -130,26 +126,23 @@ class ConditionEntriesNotifier() extends _$ConditionEntriesNotifier {
       updatedAt: now,
     );
     await entriesDao.insertEntry(newEntry);
-    ref.invalidateSelf();
     return newEntry;
   }
 
   Future<void> updateEntry(ConditionEntry entry) async {
     final entriesDao = await ref.read(conditionEntriesDaoProvider.future);
     await entriesDao.updateEntry(entry);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteEntry(String id) async {
     final entriesDao = await ref.read(conditionEntriesDaoProvider.future);
     await entriesDao.deleteEntry(id);
-    ref.invalidateSelf();
   }
 }
 
 @riverpod
 Future<List<Condition>> activeConditions(Ref ref) async {
-  ref.watch(localDataRevisionProvider);
+  ref.watch(localTableRevisionProvider('conditions'));
   final conditionsDao = await ref.watch(conditionsDaoProvider.future);
   return conditionsDao.getActiveConditions(AppIdentity.localUserId);
 }
@@ -159,7 +152,7 @@ Future<List<ConditionEntry>> conditionEntriesForCheckIn(
   Ref ref,
   String checkInId,
 ) async {
-  ref.watch(localDataRevisionProvider);
+  ref.watch(localTableRevisionProvider('condition_entries'));
   final entriesDao = await ref.watch(conditionEntriesDaoProvider.future);
   return entriesDao.getEntriesForCheckIn(checkInId);
 }

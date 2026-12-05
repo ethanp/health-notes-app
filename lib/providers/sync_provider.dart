@@ -1,10 +1,4 @@
 import 'package:ethan_sync/ethan_sync.dart';
-import 'package:health/providers/check_in_metrics_provider.dart';
-import 'package:health/providers/check_ins_provider.dart';
-import 'package:health/providers/health_notes_provider.dart';
-import 'package:health/providers/health_tools_provider.dart';
-import 'package:health/providers/medication_schedules_provider.dart';
-import 'package:health/providers/user_profile_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sync_provider.g.dart';
@@ -19,7 +13,6 @@ class SyncNotifier() extends _$SyncNotifier {
     try {
       await ref.read(syncEnsureProvider).ensureConnected();
       if (!ref.mounted) return;
-      _invalidateAllProviders();
     } finally {
       if (ref.mounted) state = false;
     }
@@ -27,18 +20,6 @@ class SyncNotifier() extends _$SyncNotifier {
 
   Future<void> forceSyncAllData() async {
     await syncAllData();
-  }
-
-  void _invalidateAllProviders() {
-    ref.invalidate(healthNotesProvider);
-    ref.invalidate(checkInsProvider);
-    ref.invalidate(checkInMetricsProvider);
-    ref.invalidate(healthToolCategoriesProvider);
-    ref.invalidate(healthToolsProvider);
-    ref.invalidate(userProfileProvider);
-    ref.invalidate(groupedHealthNotesProvider);
-    ref.invalidate(hasCheckInMetricsProvider);
-    ref.invalidate(medicationSchedulesProvider);
   }
 }
 

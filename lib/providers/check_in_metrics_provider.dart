@@ -12,7 +12,7 @@ part 'check_in_metrics_provider.g.dart';
 class CheckInMetricsNotifier() extends _$CheckInMetricsNotifier {
   @override
   Future<List<CheckInMetric>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('check_in_metrics'));
     final metricsDao = await ref.watch(checkInMetricsDaoProvider.future);
     return metricsDao.getCheckInMetrics(AppIdentity.localUserId);
   }
@@ -44,7 +44,6 @@ class CheckInMetricsNotifier() extends _$CheckInMetricsNotifier {
       sortOrder: sortOrder,
     ).copyWith(id: DataUtils.uuid.v4());
     await metricsDao.insertCheckInMetric(metric);
-    ref.invalidateSelf();
   }
 
   Future<void> updateCheckInMetric(CheckInMetric metric) async {
@@ -59,13 +58,11 @@ class CheckInMetricsNotifier() extends _$CheckInMetricsNotifier {
     }
 
     await metricsDao.updateCheckInMetric(metric.withUpdatedTimestamp());
-    ref.invalidateSelf();
   }
 
   Future<void> deleteCheckInMetric(String id) async {
     final metricsDao = await ref.read(checkInMetricsDaoProvider.future);
     await metricsDao.deleteCheckInMetric(id);
-    ref.invalidateSelf();
   }
 
   Future<void> reorderMetrics(List<CheckInMetric> metrics) async {
@@ -75,7 +72,6 @@ class CheckInMetricsNotifier() extends _$CheckInMetricsNotifier {
         metrics[index].copyWith(sortOrder: index),
     ];
     await metricsDao.updateSortOrder(updatedMetrics);
-    ref.invalidateSelf();
   }
 
   Future<bool> metricNameExists(String name, {String? excludeId}) async {

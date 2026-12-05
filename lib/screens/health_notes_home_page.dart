@@ -1,3 +1,4 @@
+import 'package:health/app_identity.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
@@ -44,10 +45,7 @@ class _HealthNotesHomePageState()
       vsync: this,
     );
     _slideAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: EMotion.curve,
-      ),
+      CurvedAnimation(parent: _animationController, curve: EMotion.curve),
     );
     _animationController.forward();
   }
@@ -108,7 +106,7 @@ class _HealthNotesHomePageState()
     return EScaffoldShell(
       contentMaxWidth: double.infinity,
       appBar: EAppHeader(
-        title: 'Health Notes',
+        title: AppIdentity.displayName,
         actions: [
           const ESyncPhaseIcon(),
           IconButton(
@@ -119,6 +117,7 @@ class _HealthNotesHomePageState()
         ],
       ),
       body: groupedNotesAsync.when(
+        skipLoadingOnReload: true,
         data: (groupedNotes) {
           if (groupedNotes.isEmpty) {
             if (!ref.watch(hasCompletedFirstDownloadProvider)) {
@@ -255,7 +254,7 @@ class _HealthNotesHomePageState()
       );
     } else {
       return AnimatedWelcomeCard(
-        title: 'Welcome to Health Notes',
+        title: 'Welcome to ${AppIdentity.displayName}',
         message: 'Start tracking your health journey by adding your first note',
         icon: Icons.favorite,
         iconColor: EColors.accent,
@@ -279,7 +278,7 @@ class _HealthNotesHomePageState()
           SliverFillRemaining(
             hasScrollBody: false,
             child: AnimatedWelcomeCard(
-              title: 'Welcome to Health Notes',
+              title: 'Welcome to ${AppIdentity.displayName}',
               message: 'Start tracking your health journey by adding your first note',
               icon: Icons.favorite,
               iconColor: EColors.accent,

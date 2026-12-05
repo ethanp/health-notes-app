@@ -13,6 +13,7 @@ class const ConditionBadge({required final String conditionId})
     final conditionsAsync = ref.watch(conditionsProvider);
 
     return conditionsAsync.when(
+      skipLoadingOnReload: true,
       data: (conditions) {
         final condition = conditions
             .where((c) => c.id == conditionId)

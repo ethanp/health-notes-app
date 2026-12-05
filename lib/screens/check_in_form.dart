@@ -99,6 +99,7 @@ class _CheckInFormState() extends ConsumerState<CheckInForm> {
     return Form(
       key: _formKey,
       child: userMetricsAsync.when(
+        skipLoadingOnReload: true,
         data: _formContent,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => CheckInMetricsErrorState(

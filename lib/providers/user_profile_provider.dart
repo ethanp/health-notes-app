@@ -10,7 +10,7 @@ part 'user_profile_provider.g.dart';
 class UserProfileNotifier() extends _$UserProfileNotifier {
   @override
   Future<UserProfile?> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('user_profiles'));
     final profileDao = await ref.watch(userProfileDaoProvider.future);
     return profileDao.getProfileById(AppIdentity.localUserId);
   }
@@ -18,6 +18,5 @@ class UserProfileNotifier() extends _$UserProfileNotifier {
   Future<void> upsertProfile(UserProfile profile) async {
     final profileDao = await ref.read(userProfileDaoProvider.future);
     await profileDao.upsertProfile(profile);
-    ref.invalidateSelf();
   }
 }

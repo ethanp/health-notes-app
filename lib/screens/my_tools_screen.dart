@@ -31,6 +31,7 @@ class _MyToolsScreenState() extends ConsumerState<MyToolsScreen> {
         ),
       ],
       body: categoriesAsync.when(
+        skipLoadingOnReload: true,
         data: (categories) {
           if (categories.isEmpty) {
             if (!ref.watch(hasCompletedFirstDownloadProvider)) {

@@ -120,6 +120,7 @@ class _AppliedToolPickerSheetState()
   Widget toolsList() {
     final toolsAsync = ref.watch(healthToolsProvider);
     return toolsAsync.when(
+      skipLoadingOnReload: true,
       data: (tools) {
         final q = _searchController.text.trim().toLowerCase();
         final filtered = q.isEmpty

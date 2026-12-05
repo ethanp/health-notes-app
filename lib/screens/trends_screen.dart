@@ -79,6 +79,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     AsyncValue userMetricsAsync,
   ) {
     return healthNotesAsync.when(
+      skipLoadingOnReload: true,
       data: (notes) => notesLayer(notes, checkInsAsync, userMetricsAsync),
       loading: () => const SyncStatusWidget.loading(
         message: 'Loading your health trends...',
@@ -96,10 +97,12 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     AsyncValue userMetricsAsync,
   ) {
     return checkInsAsync.when(
+      skipLoadingOnReload: true,
       data: (checkIns) => metricsLayer(notes, checkIns, userMetricsAsync),
       loading: () => notes.isEmpty
           ? const SyncStatusWidget.loading(message: 'Loading check-ins...')
           : userMetricsAsync.when(
+              skipLoadingOnReload: true,
               data: (_) => trendsContent(notes, []),
               loading: () => trendsContent(notes, []),
               error: (error, stack) => trendsContent(notes, []),
@@ -110,6 +113,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
               onRetry: () => ref.invalidate(checkInsProvider),
             )
           : userMetricsAsync.when(
+              skipLoadingOnReload: true,
               data: (_) => trendsContent(notes, []),
               loading: () => trendsContent(notes, []),
               error: (error, stack) => trendsContent(notes, []),
@@ -123,6 +127,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     AsyncValue userMetricsAsync,
   ) {
     return userMetricsAsync.when(
+      skipLoadingOnReload: true,
       data: (_) => _shouldShowEmptyState(notes, checkIns)
           ? emptyState()
           : trendsContent(notes, checkIns),
@@ -394,6 +399,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
     final userMetricsAsync = ref.watch(checkInMetricsProvider);
 
     return userMetricsAsync.when(
+      skipLoadingOnReload: true,
       data: (userMetrics) {
         if (checkIns.isEmpty) {
           return StatsCard(

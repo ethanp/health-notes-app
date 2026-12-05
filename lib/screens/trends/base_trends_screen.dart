@@ -103,6 +103,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
       body: ActivityChartMode(
         showCharts: showCharts,
         child: healthNotesAsync.when(
+          skipLoadingOnReload: true,
           data: (notes) => buildContent(notes),
           loading: () => ELoadingState(message: loadingMessage),
           error: (error, stack) =>

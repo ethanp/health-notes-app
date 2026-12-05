@@ -19,7 +19,7 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
 
   @override
   Future<List<HealthNote>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('health_notes'));
     final notesDao = await ref.watch(healthNotesDaoProvider.future);
     final schedulesDao = await ref.watch(medicationSchedulesDaoProvider.future);
     if (!_rewroteStoredSpellings) {
@@ -51,13 +51,11 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
       createdAt: DateTime.now(),
     );
     await notesDao.insertNote(note, AppIdentity.localUserId);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteNote(String id) async {
     final notesDao = await ref.read(healthNotesDaoProvider.future);
     await notesDao.deleteNote(id);
-    ref.invalidateSelf();
   }
 
   Future<void> updateNote({
@@ -82,7 +80,6 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
       notes: notes,
     );
     await notesDao.updateNote(updatedNote);
-    ref.invalidateSelf();
   }
 
   Future<void> refreshNotes() async {

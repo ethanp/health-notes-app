@@ -11,7 +11,7 @@ part 'check_ins_provider.g.dart';
 class CheckInsNotifier() extends _$CheckInsNotifier {
   @override
   Future<List<CheckIn>> build() async {
-    ref.watch(localDataRevisionProvider);
+    ref.watch(localTableRevisionProvider('check_ins'));
     final checkInsDao = await ref.watch(checkInsDaoProvider.future);
     return checkInsDao.getAllCheckIns(AppIdentity.localUserId);
   }
@@ -26,13 +26,11 @@ class CheckInsNotifier() extends _$CheckInsNotifier {
       createdAt: DateTime.now(),
     );
     await checkInsDao.insertCheckIn(newCheckIn, AppIdentity.localUserId);
-    ref.invalidateSelf();
   }
 
   Future<void> updateCheckIn(CheckIn checkIn) async {
     final checkInsDao = await ref.read(checkInsDaoProvider.future);
     await checkInsDao.updateCheckIn(checkIn);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteCheckIn(String id) async {
@@ -43,7 +41,6 @@ class CheckInsNotifier() extends _$CheckInsNotifier {
       await entriesDao.deleteEntry(entry.id);
     }
     await checkInsDao.deleteCheckIn(id);
-    ref.invalidateSelf();
   }
 
   Future<void> deleteCheckInGroup(List<String> checkInIds) async {
@@ -56,7 +53,6 @@ class CheckInsNotifier() extends _$CheckInsNotifier {
       }
     }
     await checkInsDao.deleteCheckInGroup(checkInIds);
-    ref.invalidateSelf();
   }
 
   Future<void> refresh() async {

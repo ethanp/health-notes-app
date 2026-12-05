@@ -122,9 +122,7 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                     children: [
                       TextSpan(
                         text: _monthAbbreviationAndYear(monthKey),
-                        style: EText.body.tiny.copyWith(
-                          color: Colors.white,
-                        ),
+                        style: EText.body.tiny.copyWith(color: Colors.white),
                       ),
                     ],
                   );

@@ -148,12 +148,14 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
     final notes = ref.watch(healthNotesProvider);
     final waiting = DosesWaitingForNote.forDraft(
       schedules: schedules.when(
+        skipLoadingOnReload: true,
         data: (data) => data,
         loading: () => const [],
         error: (_, _) => const [],
       ),
       day: _selectedDateTime,
       notes: notes.when(
+        skipLoadingOnReload: true,
         data: (data) => data,
         loading: () => const [],
         error: (_, _) => const [],
@@ -200,6 +202,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
             ),
           ),
           hasSchedules: schedules.when(
+            skipLoadingOnReload: true,
             data: (data) => data.isNotEmpty,
             loading: () => false,
             error: (_, _) => false,

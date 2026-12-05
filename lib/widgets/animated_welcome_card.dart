@@ -132,7 +132,10 @@ class _AnimatedWelcomeCardState()
                   style: EText.body.medium.secondary,
                   textAlign: TextAlign.center,
                 ),
-                if (widget.action != null) ...[ELayout.vSpace.xl, widget.action!],
+                if (widget.action != null) ...[
+                  ELayout.vSpace.xl,
+                  widget.action!,
+                ],
               ],
             ),
           ),
@@ -168,10 +171,7 @@ class _AnimatedProgressCardState()
     );
     _progressAnimation = Tween<double>(begin: 0.0, end: widget.progress)
         .animate(
-          CurvedAnimation(
-            parent: _progressController,
-            curve: EMotion.curve,
-          ),
+          CurvedAnimation(parent: _progressController, curve: EMotion.curve),
         );
     _progressController.forward();
   }
@@ -185,10 +185,7 @@ class _AnimatedProgressCardState()
             begin: oldWidget.progress,
             end: widget.progress,
           ).animate(
-            CurvedAnimation(
-              parent: _progressController,
-              curve: EMotion.curve,
-            ),
+            CurvedAnimation(parent: _progressController, curve: EMotion.curve),
           );
       _progressController.forward(from: 0.0);
     }

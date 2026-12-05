@@ -41,6 +41,7 @@ class _HealthNoteFormState() extends ConsumerState<HealthNoteForm> {
         ? ref
               .watch(healthNotesProvider)
               .when(
+                skipLoadingOnReload: true,
                 data: (notes) => notes.firstWhere(
                   (note) => note.id == widget.note!.id,
                   orElse: () => widget.note!,

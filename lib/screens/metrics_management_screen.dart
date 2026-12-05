@@ -49,6 +49,7 @@ class _MetricsManagementScreenState()
 
   Widget metricsBody(AsyncValue<List<CheckInMetric>> metricsAsync) {
     return metricsAsync.when(
+      skipLoadingOnReload: true,
       data: (metrics) => metricsList(metrics),
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stack) => metricsError(error),
@@ -105,7 +106,12 @@ class _MetricsManagementScreenState()
     }
 
     return ListView.builder(
-      padding: EdgeInsets.fromLTRB(ELayout.spaceLg, 8, ELayout.spaceLg, ELayout.spaceLg).plusBottomInset(context),
+      padding: EdgeInsets.fromLTRB(
+        ELayout.spaceLg,
+        8,
+        ELayout.spaceLg,
+        ELayout.spaceLg,
+      ).plusBottomInset(context),
       itemCount: metrics.length,
       itemBuilder: (context, index) => metricTile(metrics[index]),
     );

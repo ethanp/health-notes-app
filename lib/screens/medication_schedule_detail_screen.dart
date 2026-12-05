@@ -16,6 +16,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
   Widget build(BuildContext context, WidgetRef ref) {
     final schedulesAsync = ref.watch(medicationSchedulesProvider);
     return schedulesAsync.when(
+      skipLoadingOnReload: true,
       data: (schedules) {
         final schedule = schedules
             .where((item) => item.id == scheduleId)

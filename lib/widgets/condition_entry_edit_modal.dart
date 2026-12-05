@@ -40,7 +40,9 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: EColors.backgroundLift,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(ELayout.radiusXl)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(ELayout.radiusXl),
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -146,7 +148,10 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
     return GestureDetector(
       onTap: () => setState(() => phase = p),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceLg, vertical: 8),
+        padding: const EdgeInsets.symmetric(
+          horizontal: ELayout.spaceLg,
+          vertical: 8,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? p.color.withValues(alpha: 0.2) : EColors.surface,
           borderRadius: ELayout.borderRadiusXl,

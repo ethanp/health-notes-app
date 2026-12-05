@@ -145,6 +145,7 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
           Text('Category', style: EText.sectionTitle),
           ELayout.vSpace.lg,
           categoriesAsync.when(
+            skipLoadingOnReload: true,
             data: (categories) => categoryContent(categories),
             loading: () => ELoadingState(message: 'Loading categories...'),
             error: (error, stack) =>

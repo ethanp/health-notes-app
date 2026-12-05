@@ -46,6 +46,7 @@ class _ConditionDetailScreenState()
     );
 
     return conditionsAsync.when(
+      skipLoadingOnReload: true,
       data: (conditions) {
         final condition = conditions
             .where((c) => c.id == widget.conditionId)
@@ -58,6 +59,7 @@ class _ConditionDetailScreenState()
         }
 
         return entriesAsync.when(
+          skipLoadingOnReload: true,
           data: (entries) {
             final linkedSymptoms = linkedSymptomsAsync.value ?? [];
             return conditionDetailContent(condition, entries, linkedSymptoms);

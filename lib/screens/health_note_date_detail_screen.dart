@@ -1,3 +1,4 @@
+import 'package:health/app_identity.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
@@ -24,7 +25,7 @@ class const HealthNoteDateDetailScreen({
     final filteredNotes = notesForDate;
 
     return HealthNotesPage(
-      title: 'Health Notes',
+      title: AppIdentity.displayName,
       body: Column(
         children: [
           dateHeader(context),
