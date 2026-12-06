@@ -68,7 +68,7 @@ class const ConditionsScreen() extends ConsumerWidget {
     final activeConditions = conditions.where((c) => c.isActive).toList();
     final resolvedConditions = conditions.where((c) => c.isResolved).toList();
 
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

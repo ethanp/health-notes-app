@@ -268,7 +268,7 @@ class _HealthNotesHomePageState()
   }
 
   Widget emptyTable() {
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () async {
         await ref.read(healthNotesProvider.notifier).refreshNotes();
       },

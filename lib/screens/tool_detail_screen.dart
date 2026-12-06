@@ -92,7 +92,7 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
     final filteredNotes = notesMatchingQuery(sortedNotes);
     final toolName = tool?.name ?? widget.toolName ?? 'Tool';
 
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(healthNotesProvider.notifier).refreshNotes(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

@@ -46,7 +46,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
   }
 
   Widget _emptyState(BuildContext context, WidgetRef ref) {
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -98,7 +98,7 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
         .where((schedule) => schedule.isListedAsActive)
         .toList();
     final ended = schedules.where((schedule) => schedule.hasEnded).toList();
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),

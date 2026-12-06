@@ -132,7 +132,7 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
     final activeIndex = selectedSegmentIndex.clamp(0, segments.length - 1);
     if (activeIndex == 0) _scheduleScrollCalendarToBottom();
 
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: reloadNotes,
       child: CustomScrollView(
         controller: _trendsScrollController,

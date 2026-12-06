@@ -148,7 +148,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
   }
 
   Widget emptyState() {
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -167,7 +167,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
   }
 
   Widget trendsContent(List<HealthNote> notes, List<CheckIn> checkIns) {
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

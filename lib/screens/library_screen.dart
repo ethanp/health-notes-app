@@ -40,7 +40,7 @@ class const LibraryScreen() extends ConsumerWidget {
     return EScaffoldShell(
       contentMaxWidth: double.infinity,
       appBar: const EAppHeader(title: 'Library', actions: [ESyncPhaseIcon()]),
-      body: RefreshIndicator(
+      body: EPullToRefresh(
         onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),

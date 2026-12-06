@@ -13,7 +13,7 @@ class const RefreshableListView<T>({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return RefreshIndicator(
+    return EPullToRefresh(
       onRefresh: onReloadRequested,
       child: CustomScrollView(
         controller: controller,
