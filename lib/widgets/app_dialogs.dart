@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:health/models/health_note.dart';
 import 'package:health/screens/health_note_view_screen.dart';
 import 'package:health/utils/health_date_format.dart';
+import 'package:intl/intl.dart';
 
 /// Lists that day's notes and opens [HealthNoteViewScreen] for the chosen note.
 ///
@@ -131,6 +132,23 @@ class AppAlertDialogs() {
         AppAlertDialogAction(text: confirmText, isDestructive: isDestructive),
       ],
     );
+  }
+
+  /// Asks whether to delete [note]; true only when the user confirms.
+  static Future<bool> confirmDeletingNote(
+    BuildContext context,
+    HealthNote note,
+  ) async {
+    return await showDialog<bool>(
+          context: context,
+          builder: (_) => confirmDestructive(
+            title: 'Delete Note',
+            content:
+                'Are you sure you want to delete this note from ${DateFormat('M/d/yyyy').format(note.dateTime)}?',
+            confirmText: 'Delete',
+          ),
+        ) ??
+        false;
   }
 
   static AppAlertDialog error({

@@ -370,8 +370,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
       notes: notes,
       onDateTap: (date) => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) =>
-              HealthNoteDateDetailScreen(date: date, allNotes: notes),
+          builder: (_) => HealthNoteDateDetailScreen(date: date),
         ),
       ),
       gridHeight: 320,
@@ -386,8 +385,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
       checkIns: checkIns,
       onDateTap: (date) => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) =>
-              CheckInDateDetailScreen(date: date, allCheckIns: checkIns),
+          builder: (_) => CheckInDateDetailScreen(date: date),
         ),
       ),
       gridHeight: 320,

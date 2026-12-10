@@ -71,7 +71,10 @@ void main() {
       'Nov',
       'Dec',
     ];
-    expect(find.text('${monthNames[now.month - 1]} ${now.year}'), findsOneWidget);
+    expect(
+      find.text('${monthNames[now.month - 1]} ${now.year}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Grid | Charts replaces the month stack with rolling load', (

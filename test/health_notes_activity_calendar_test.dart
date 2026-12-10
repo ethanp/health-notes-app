@@ -18,9 +18,7 @@ void main() {
         noteAt(id: '3', dateTime: day.add(const Duration(hours: 8))),
       ];
 
-      final activityData = HealthNotesActivityCalendar.noteCountByDay(
-        notes,
-      );
+      final activityData = HealthNotesActivityCalendar.noteCountByDay(notes);
 
       expect(activityData.length, 1);
       expect(activityData[day.startOfDay], 3);
@@ -32,9 +30,7 @@ void main() {
         noteAt(id: '2', dateTime: day.add(const Duration(days: 1))),
       ];
 
-      final activityData = HealthNotesActivityCalendar.noteCountByDay(
-        notes,
-      );
+      final activityData = HealthNotesActivityCalendar.noteCountByDay(notes);
 
       expect(activityData.length, 2);
       expect(activityData[day.startOfDay], 1);

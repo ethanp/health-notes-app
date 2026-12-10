@@ -82,40 +82,38 @@ class const ConditionEntryCard({
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: InkWell(
-        onTap: onSelected,
-        child: ECard(
-          child: Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    DateFormat('EEE, MMM d').format(entry.entryDate),
-                    style: EText.label.medium,
-                  ),
-                  ELayout.vSpace.xs,
-                  Row(
-                    children: [
-                      ConditionPhaseBadge(phase: entry.phase),
-                      if (entry.notes.isNotEmpty) ...[
-                        ELayout.hSpace.sm,
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 14,
-                          color: EColors.textMuted,
-                        ),
-                      ],
+      child: ECard(
+        onActivated: onSelected,
+        child: Row(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  DateFormat('EEE, MMM d').format(entry.entryDate),
+                  style: EText.label.medium,
+                ),
+                ELayout.vSpace.xs,
+                Row(
+                  children: [
+                    ConditionPhaseBadge(phase: entry.phase),
+                    if (entry.notes.isNotEmpty) ...[
+                      ELayout.hSpace.sm,
+                      Icon(
+                        Icons.chat_bubble_outline,
+                        size: 14,
+                        color: EColors.textMuted,
+                      ),
                     ],
-                  ),
-                ],
-              ),
-              const Spacer(),
-              ConditionSeverityIndicator(severity: entry.severity),
-              ELayout.hSpace.sm,
-              Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
-            ],
-          ),
+                  ],
+                ),
+              ],
+            ),
+            const Spacer(),
+            ConditionSeverityIndicator(severity: entry.severity),
+            ELayout.hSpace.sm,
+            Icon(Icons.chevron_right, size: 14, color: EColors.textMuted),
+          ],
         ),
       ),
     );

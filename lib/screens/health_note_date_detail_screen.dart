@@ -2,27 +2,32 @@ import 'package:health/app_identity.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/models/health_note.dart';
+import 'package:health/providers/health_notes_provider.dart';
 import 'package:health/screens/health_note_view_screen.dart';
 import 'package:health/utils/health_date_format.dart';
 import 'package:health/utils/note_filter_utils.dart';
 import 'package:health/widgets/health_note_card.dart';
 import 'package:health/widgets/health_notes_page.dart';
 
-class const HealthNoteDateDetailScreen({
-  required final DateTime date,
-  required final List<HealthNote> allNotes,
-}) extends StatelessWidget {
-  List<HealthNote> get notesForDate {
-    final targetDate = date.startOfDay;
+class const HealthNoteDateDetailScreen({required final DateTime date})
+    extends ConsumerWidget {
+  /// Read from the provider on every build, so an edited or deleted note
+  /// updates (or leaves) this list when its screen closes.
+  List<HealthNote> notesForDate(WidgetRef ref) {
+    final List<HealthNote> savedNotes =
+        ref.watch(healthNotesProvider).value ?? const [];
     return NoteFilterUtils.sortByDateDescending(
-      allNotes.where((note) => note.dateTime.sameDayAs(targetDate)).toList(),
+      savedNotes
+          .where((note) => note.dateTime.sameDayAs(date.startOfDay))
+          .toList(),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
-    final filteredNotes = notesForDate;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final filteredNotes = notesForDate(ref);
 
     return HealthNotesPage(
       title: AppIdentity.displayName,

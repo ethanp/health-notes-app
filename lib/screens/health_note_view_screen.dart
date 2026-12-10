@@ -20,6 +20,17 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
   bool _isLoading = false;
   final _formFieldsKey = GlobalKey<HealthNoteFormFieldsState>();
 
+  /// The note as last saved. [widget.note] is only the note as it was when
+  /// this screen opened, so both viewing and editing read this instead.
+  HealthNote get _latestNote {
+    final List<HealthNote> savedNotes =
+        ref.watch(healthNotesProvider).value ?? const [];
+    return savedNotes.firstWhere(
+      (savedNote) => savedNote.id == widget.note.id,
+      orElse: () => widget.note,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isEditing) {
@@ -35,10 +46,11 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
             )
           else
             TextButton(onPressed: saveChanges, child: const Text('Save')),
+          _deleteButton(),
         ],
         body: HealthNoteFormFields(
           key: _formFieldsKey,
-          note: widget.note,
+          note: _latestNote,
           isEditable: true,
         ),
       );
@@ -52,9 +64,29 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
           onPressed: toggleEditMode,
           icon: const Icon(Icons.edit_outlined),
         ),
+        _deleteButton(),
       ],
       body: viewMode(),
     );
+  }
+
+  Widget _deleteButton() {
+    return IconButton(
+      tooltip: 'Delete',
+      onPressed: _confirmAndDeleteNote,
+      icon: Icon(Icons.delete_outline, color: EColors.danger),
+    );
+  }
+
+  Future<void> _confirmAndDeleteNote() async {
+    final NavigatorState navigator = Navigator.of(context);
+    final bool isConfirmed = await AppAlertDialogs.confirmDeletingNote(
+      context,
+      _latestNote,
+    );
+    if (!isConfirmed) return;
+    await ref.read(healthNotesProvider.notifier).deleteNote(widget.note.id);
+    navigator.pop();
   }
 
   Widget viewMode() {
@@ -62,14 +94,8 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
 
     return notesAsync.when(
       skipLoadingOnReload: true,
-      data: (notes) {
-        final updatedNote = notes.firstWhere(
-          (note) => note.id == widget.note.id,
-          orElse: () => widget.note,
-        );
-
-        return HealthNoteFormFields(note: updatedNote, isEditable: false);
-      },
+      data: (notes) =>
+          HealthNoteFormFields(note: _latestNote, isEditable: false),
       loading: () =>
           const SyncStatusWidget.loading(message: 'Loading note data...'),
       error: (error, stack) =>

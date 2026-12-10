@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quick_actions/quick_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/providers/sync_provider.dart';
-import 'package:health/screens/health_note_form.dart';
+import 'package:health/screens/add_health_note_screen.dart';
 import 'package:health/screens/health_notes_home_page.dart';
 import 'package:health/screens/library_screen.dart';
 import 'package:health/screens/trends_screen.dart';
@@ -54,7 +54,7 @@ class _HealthNotesHomeState() extends ConsumerState<HealthNotesHome> {
     const QuickActions quickActions = QuickActions();
     quickActions.initialize((type) {
       if (type != _addNoteQuickActionType || !mounted) return;
-      HealthNoteForm.showAddNote(context);
+      AddHealthNoteScreen.show(context);
     });
     quickActions.setShortcutItems(const [
       ShortcutItem(

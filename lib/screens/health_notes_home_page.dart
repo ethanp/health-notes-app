@@ -9,12 +9,14 @@ import 'package:health/models/grouped_health_notes.dart';
 import 'package:health/models/health_note.dart';
 import 'package:health/providers/health_notes_provider.dart';
 import 'package:health/screens/filter_modal.dart';
-import 'package:health/screens/health_note_form.dart';
+import 'package:health/screens/add_health_note_screen.dart';
 import 'package:health/screens/health_note_view_screen.dart';
 import 'package:health/widgets/app_dialogs.dart';
 import 'package:health/widgets/app_filter_chip.dart';
 import 'package:health/widgets/health_notes_search_field.dart';
 import 'package:health/widgets/health_note_card.dart';
+import 'package:health/widgets/note_line_item.dart';
+import 'package:health/widgets/repeated_item_notes_card.dart';
 import 'package:health/widgets/animated_welcome_card.dart';
 import 'package:health/widgets/refreshable_list_view.dart';
 import 'package:health/widgets/sync_status_widget.dart';
@@ -111,7 +113,7 @@ class _HealthNotesHomePageState()
           const ESyncPhaseIcon(),
           IconButton(
             tooltip: 'Add note',
-            onPressed: () => HealthNoteForm.showAddNote(context),
+            onPressed: () => AddHealthNoteScreen.show(context),
             icon: const Icon(Icons.add),
           ),
         ],
@@ -259,7 +261,7 @@ class _HealthNotesHomePageState()
         icon: Icons.favorite,
         iconColor: EColors.accent,
         action: FilledButton.icon(
-          onPressed: () => HealthNoteForm.showAddNote(context),
+          onPressed: () => AddHealthNoteScreen.show(context),
           icon: const Icon(Icons.add),
           label: const Text('Add First Note'),
         ),
@@ -283,7 +285,7 @@ class _HealthNotesHomePageState()
               icon: Icons.favorite,
               iconColor: EColors.accent,
               action: FilledButton.icon(
-                onPressed: () => HealthNoteForm.showAddNote(context),
+                onPressed: () => AddHealthNoteScreen.show(context),
                 icon: const Icon(Icons.add),
                 label: const Text('Add First Note'),
               ),
@@ -340,9 +342,46 @@ class _HealthNotesHomePageState()
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         groupHeader(group.date, visibleNotes.length),
-        ...visibleNotes.map((note) => noteCard(note)),
+        ..._noteCardsPackingRepeats(visibleNotes),
       ],
     );
+  }
+
+  Future<void> _confirmAndDeleteNote(HealthNote note) async {
+    if (!await AppAlertDialogs.confirmDeletingNote(context, note)) return;
+    await ref.read(healthNotesProvider.notifier).deleteNote(note.id);
+  }
+
+  /// Consecutive notes of the same single item share one card; every other
+  /// note keeps its own swipe-to-delete card.
+  List<Widget> _noteCardsPackingRepeats(List<HealthNote> notes) {
+    final List<Widget> cards = [];
+    var index = 0;
+    while (index < notes.length) {
+      final String? repeatedIdentity = NoteLineItem.listForOneLine(notes[index])
+          ?.singleOrNull
+          ?.identity;
+      var runEnd = index + 1;
+      while (repeatedIdentity != null &&
+          runEnd < notes.length &&
+          NoteLineItem.listForOneLine(notes[runEnd])?.singleOrNull?.identity ==
+              repeatedIdentity) {
+        runEnd++;
+      }
+      if (runEnd - index == 1) {
+        cards.add(noteCard(notes[index]));
+      } else {
+        cards.add(
+          RepeatedItemNotesCard(
+            notes: notes.sublist(index, runEnd),
+            onNoteActivated: navigateToView,
+            onNoteDeletionRequested: _confirmAndDeleteNote,
+          ),
+        );
+      }
+      index = runEnd;
+    }
+    return cards;
   }
 
   Widget groupHeader(DateTime date, int count) {
@@ -357,8 +396,10 @@ class _HealthNotesHomePageState()
       key: Key(note.id),
       direction: DismissDirection.endToStart,
       background: noteDismissBackground(),
-      confirmDismiss: (direction) async => await showDeleteConfirmation(note),
-      onDismissed: (direction) => deleteNote(note.id),
+      confirmDismiss: (direction) =>
+          AppAlertDialogs.confirmDeletingNote(context, note),
+      onDismissed: (direction) =>
+          ref.read(healthNotesProvider.notifier).deleteNote(note.id),
       child: HealthNoteCard(note: note, onTap: () => navigateToView(note)),
     );
   }
@@ -393,22 +434,5 @@ class _HealthNotesHomePageState()
     } else {
       return date.weekdayDateOmittingCurrentYear;
     }
-  }
-
-  Future<bool> showDeleteConfirmation(HealthNote note) async {
-    return await showDialog<bool>(
-          context: context,
-          builder: (context) => AppAlertDialogs.confirmDestructive(
-            title: 'Delete Note',
-            content:
-                'Are you sure you want to delete this note from ${DateFormat('M/d/yyyy').format(note.dateTime)}?',
-            confirmText: 'Delete',
-          ),
-        ) ??
-        false;
-  }
-
-  void deleteNote(String noteId) {
-    ref.read(healthNotesProvider.notifier).deleteNote(noteId);
   }
 }

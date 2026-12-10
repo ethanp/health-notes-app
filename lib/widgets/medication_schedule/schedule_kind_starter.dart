@@ -36,21 +36,15 @@ class const ScheduleKindStarterCard({
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: ELayout.spaceLg),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onActivated,
-          borderRadius: ELayout.borderRadiusMd,
-          child: ECard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: EText.cardTitle),
-                ELayout.vSpace.sm,
-                Text(caption, style: EText.body.medium.tertiary),
-              ],
-            ),
-          ),
+      child: ECard(
+        onActivated: onActivated,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: EText.cardTitle),
+            ELayout.vSpace.sm,
+            Text(caption, style: EText.body.medium.tertiary),
+          ],
         ),
       ),
     );

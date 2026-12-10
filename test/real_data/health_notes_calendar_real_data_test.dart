@@ -15,15 +15,12 @@ void main() {
   setUpAll(() async {
     if (snapshot.skipReasonUntilExported != null) return;
     final realDatabase = await snapshot.openWith(healthNotesSchema);
-    realNotes = await HealthNotesDao(
-      realDatabase,
-    ).getAllNotes(AppIdentity.localUserId);
+    realNotes = await HealthNotesDao(realDatabase)
+        .getAllNotes(AppIdentity.localUserId);
     await realDatabase.close();
   });
 
-  testWidgets('note calendar shows every month that has notes', (
-    tester,
-  ) async {
+  testWidgets('note calendar shows every month that has notes', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

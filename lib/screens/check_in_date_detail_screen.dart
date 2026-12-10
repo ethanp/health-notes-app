@@ -1,54 +1,29 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/models/check_in.dart';
+import 'package:health/providers/check_ins_provider.dart';
 import 'package:health/screens/check_in_form.dart';
 import 'package:health/widgets/health_notes_page.dart';
 import 'package:health/utils/health_date_format.dart';
 
-class const CheckInDateDetailScreen({
-  required final DateTime date,
-  required final List<CheckIn> allCheckIns,
-}) extends StatefulWidget {
+class const CheckInDateDetailScreen({required final DateTime date})
+    extends ConsumerStatefulWidget {
   @override
-  State<CheckInDateDetailScreen> createState() =>
+  ConsumerState<CheckInDateDetailScreen> createState() =>
       _CheckInDateDetailScreenState();
 }
 
-class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
-  late final ScrollController scrollController;
-  late final List<CheckIn> checkInsForDate;
-
-  @override
-  void initState() {
-    super.initState();
-    scrollController = ScrollController();
-    checkInsForDate = filteredCheckIns;
-    scrollToCheckIns();
-  }
-
-  @override
-  void dispose() {
-    scrollController.dispose();
-    super.dispose();
-  }
-
-  void scrollToCheckIns() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (scrollController.hasClients && checkInsForDate.isNotEmpty) {
-        scrollController.animateTo(
-          0.0,
-          duration: EMotion.emphasized,
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
-  List<CheckIn> get filteredCheckIns {
-    final targetDate = widget.date.startOfDay;
-    return widget.allCheckIns
-        .where((checkIn) => checkIn.dateTime.sameDayAs(targetDate))
+class _CheckInDateDetailScreenState()
+    extends ConsumerState<CheckInDateDetailScreen> {
+  /// Read from the provider on every build, so a check-in edited from this
+  /// screen shows (and re-opens in the form) with its saved values.
+  List<CheckIn> get checkInsForDate {
+    final List<CheckIn> savedCheckIns =
+        ref.watch(checkInsProvider).value ?? const [];
+    return savedCheckIns
+        .where((checkIn) => checkIn.dateTime.sameDayAs(widget.date.startOfDay))
         .toList();
   }
 
@@ -147,7 +122,6 @@ class _CheckInDateDetailScreenState() extends State<CheckInDateDetailScreen> {
     }
 
     return ListView.builder(
-      controller: scrollController,
       padding: ELayout.pagePadding.plusBottomInset(context),
       itemCount: checkInsForDate.length,
       itemBuilder: (context, index) {

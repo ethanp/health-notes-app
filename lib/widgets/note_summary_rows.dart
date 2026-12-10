@@ -1,5 +1,6 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/models/applied_tool.dart';
 import 'package:health/models/drug_dose.dart';
@@ -14,8 +15,15 @@ import 'package:health/widgets/status_tint_chip.dart';
 
 /// Shared left-accent row for a single symptom, used in note lists and the
 /// health note detail view.
-class const SymptomSummaryRow({required final Symptom symptom})
-    extends ConsumerWidget {
+///
+/// In a stack of rows, [badgeAlignedTitleWidth] and [badgeColumnWidth] fix the
+/// title and badge columns so the badges line up, each centered in the
+/// column; see [titleWidthIn].
+class const SymptomSummaryRow({
+  required final Symptom symptom,
+  final double? badgeAlignedTitleWidth,
+  final double? badgeColumnWidth,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final severityColor = SymptomSeverity.hslGreenToRed(symptom.severityLevel);
@@ -35,12 +43,20 @@ class const SymptomSummaryRow({required final Symptom symptom})
         children: [
           Row(
             children: [
-              Expanded(child: _nameText()),
+              Flexible(
+                child: SizedBox(
+                  width: badgeAlignedTitleWidth,
+                  child: _nameText(),
+                ),
+              ),
               if (symptom.severityLevel > 0) ...[
-                ELayout.hSpace.sm,
-                StatusTintChip(
-                  text: '${symptom.severityLevel}',
-                  color: severityColor,
+                ELayout.hSpace.md,
+                _inBadgeColumn(
+                  StatusTintChip(
+                    text: '${symptom.severityLevel}',
+                    color: severityColor,
+                    isCompact: true,
+                  ),
                 ),
               ],
             ],
@@ -68,30 +84,55 @@ class const SymptomSummaryRow({required final Symptom symptom})
     );
   }
 
-  Widget _nameText() {
-    return Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: symptom.hasMajorComponent
-                ? symptom.majorComponent
-                : 'Unnamed symptom',
-            style: EText.body.medium.copyWith(fontWeight: FontWeight.w600),
-          ),
-          if (symptom.minorComponent.isNotEmpty)
-            TextSpan(
-              text: ' — ${symptom.minorComponent}',
-              style: EText.body.small.secondary,
-            ),
-        ],
-      ),
+  Widget _inBadgeColumn(Widget badge) {
+    if (badgeColumnWidth == null) return badge;
+    return SizedBox(
+      width: badgeColumnWidth,
+      child: Center(child: badge),
     );
+  }
+
+  Widget _nameText() => Text.rich(_nameSpan());
+
+  TextSpan _nameSpan() {
+    return TextSpan(
+      children: [
+        TextSpan(
+          text: symptom.hasMajorComponent
+              ? symptom.majorComponent
+              : 'Unnamed symptom',
+          style: EText.body.medium.copyWith(fontWeight: FontWeight.w600),
+        ),
+        if (symptom.minorComponent.isNotEmpty)
+          TextSpan(
+            text: ' — ${symptom.minorComponent}',
+            style: EText.body.small.secondary,
+          ),
+      ],
+    );
+  }
+
+  /// Width of the name on one line at the user's text size.
+  double titleWidthIn(BuildContext context) {
+    final TextPainter namePainter = TextPainter(
+      text: _nameSpan(),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    return namePainter.width;
   }
 }
 
 /// Shared left-accent row for a single medication dose.
-class const MedicationSummaryRow({required final DrugDose dose})
-    extends StatelessWidget {
+///
+/// In a stack of rows, [badgeAlignedTitleWidth] and [badgeColumnWidth] fix the
+/// title and badge columns so the badges line up, each centered in the
+/// column; see [titleWidthIn].
+class const MedicationSummaryRow({
+  required final DrugDose dose,
+  final double? badgeAlignedTitleWidth,
+  final double? badgeColumnWidth,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AccentBorderCard(
@@ -105,22 +146,45 @@ class const MedicationSummaryRow({required final DrugDose dose})
             ),
       child: Row(
         children: [
-          Expanded(
-            child: Text(
-              dose.whenCaption.isEmpty
-                  ? dose.displayName
-                  : '${dose.displayName} · ${dose.whenCaption}',
-              style: EText.body.medium.copyWith(fontWeight: FontWeight.w600),
+          Flexible(
+            child: SizedBox(
+              width: badgeAlignedTitleWidth,
+              child: Text(_title, style: _titleStyle),
             ),
           ),
           if (dose.dosage > 0) ...[
-            ELayout.hSpace.sm,
-            StatusTintChip(text: dose.displayDosage, color: EColors.accentGlow),
+            ELayout.hSpace.md,
+            _inBadgeColumn(
+              StatusTintChip(
+                text: dose.displayDosage,
+                color: EColors.accentGlow,
+                isCompact: true,
+              ),
+            ),
           ],
         ],
       ),
     );
   }
+
+  Widget _inBadgeColumn(Widget badge) {
+    if (badgeColumnWidth == null) return badge;
+    return SizedBox(
+      width: badgeColumnWidth,
+      child: Center(child: badge),
+    );
+  }
+
+  String get _title => dose.whenCaption.isEmpty
+      ? dose.displayName
+      : '${dose.displayName} · ${dose.whenCaption}';
+
+  TextStyle get _titleStyle =>
+      EText.body.medium.copyWith(fontWeight: FontWeight.w600);
+
+  /// Width of the title on one line at the user's text size.
+  double titleWidthIn(BuildContext context) =>
+      _title.laidOutWidthIn(context, _titleStyle);
 }
 
 /// Shared left-accent row for a single applied tool.

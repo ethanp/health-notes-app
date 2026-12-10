@@ -134,9 +134,9 @@ class const ConditionsScreen() extends ConsumerWidget {
   ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
-      child: InkWell(
-        onTap: () => navigateToDetail(context, condition),
-        child: ConditionTimelineCard(condition: condition),
+      child: ConditionTimelineCard(
+        condition: condition,
+        onActivated: () => navigateToDetail(context, condition),
       ),
     );
   }

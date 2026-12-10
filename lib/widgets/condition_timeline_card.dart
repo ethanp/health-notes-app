@@ -9,8 +9,10 @@ import 'package:health/theme/app_theme.dart';
 import 'package:health/ui/condition_appearance.dart';
 import 'package:health/utils/health_date_format.dart';
 
-class const ConditionTimelineCard({required final Condition condition})
-    extends ConsumerWidget {
+class const ConditionTimelineCard({
+  required final Condition condition,
+  required final VoidCallback onActivated,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final entriesAsync = ref.watch(conditionEntriesProvider(condition.id));
@@ -19,6 +21,7 @@ class const ConditionTimelineCard({required final Condition condition})
     );
 
     return ECard(
+      onActivated: onActivated,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

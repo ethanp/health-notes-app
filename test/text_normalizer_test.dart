@@ -4,9 +4,18 @@ import 'package:health/services/text_normalizer.dart';
 void main() {
   group('SymptomNormalizer', () {
     test('should generate consistent keys', () {
-      final key1 = SymptomNormalizer.pipeJoinedNormalizedPair('Headache', 'Severe');
-      final key2 = SymptomNormalizer.pipeJoinedNormalizedPair('HEADACHE', 'severe');
-      final key3 = SymptomNormalizer.pipeJoinedNormalizedPair('  headache  ', '  SEVERE  ');
+      final key1 = SymptomNormalizer.pipeJoinedNormalizedPair(
+        'Headache',
+        'Severe',
+      );
+      final key2 = SymptomNormalizer.pipeJoinedNormalizedPair(
+        'HEADACHE',
+        'severe',
+      );
+      final key3 = SymptomNormalizer.pipeJoinedNormalizedPair(
+        '  headache  ',
+        '  SEVERE  ',
+      );
 
       expect(key1, equals(key2));
       expect(key2, equals(key3));
@@ -43,7 +52,8 @@ void main() {
         'Migraine',
         'migraine',
       ];
-      final countByDisplay = CaseInsensitiveAggregator.countByCaseInsensitiveDisplay(symptomNames);
+      final countByDisplay =
+          CaseInsensitiveAggregator.countByCaseInsensitiveDisplay(symptomNames);
 
       expect(countByDisplay.length, equals(2));
       expect(countByDisplay['Headache'], equals(3));
@@ -52,7 +62,8 @@ void main() {
 
     test('should preserve original casing in display names', () {
       final symptomNames = ['headache', 'Headache', 'HEADACHE'];
-      final countByDisplay = CaseInsensitiveAggregator.countByCaseInsensitiveDisplay(symptomNames);
+      final countByDisplay =
+          CaseInsensitiveAggregator.countByCaseInsensitiveDisplay(symptomNames);
 
       expect(countByDisplay.containsKey('headache'), isTrue);
       expect(countByDisplay['headache'], equals(3));

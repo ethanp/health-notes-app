@@ -35,20 +35,23 @@ void main() {
       expect(highColor.r, greaterThan(middleColor.r));
     });
 
-    test('semanticBandsThroughPlotAndLabels returns correct colors for each type', () {
-      final lowerGradient = RatingColor.semanticBandsThroughPlotAndLabels(
-        MetricType.lowerIsBetter,
-      );
-      final higherGradient = RatingColor.semanticBandsThroughPlotAndLabels(
-        MetricType.higherIsBetter,
-      );
-      final middleGradient = RatingColor.semanticBandsThroughPlotAndLabels(
-        MetricType.middleIsBest,
-      );
+    test(
+      'semanticBandsThroughPlotAndLabels returns correct colors for each type',
+      () {
+        final lowerGradient = RatingColor.semanticBandsThroughPlotAndLabels(
+          MetricType.lowerIsBetter,
+        );
+        final higherGradient = RatingColor.semanticBandsThroughPlotAndLabels(
+          MetricType.higherIsBetter,
+        );
+        final middleGradient = RatingColor.semanticBandsThroughPlotAndLabels(
+          MetricType.middleIsBest,
+        );
 
-      expect(lowerGradient.length, equals(4));
-      expect(higherGradient.length, equals(4));
-      expect(middleGradient.length, equals(6));
-    });
+        expect(lowerGradient.length, equals(4));
+        expect(higherGradient.length, equals(4));
+        expect(middleGradient.length, equals(6));
+      },
+    );
   });
 }

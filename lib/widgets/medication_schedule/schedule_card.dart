@@ -12,14 +12,7 @@ class const ScheduleCard({
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onActivated,
-          borderRadius: ELayout.borderRadiusMd,
-          child: ECard(child: _cardBody()),
-        ),
-      ),
+      child: ECard(onActivated: onActivated, child: _cardBody()),
     );
   }
 

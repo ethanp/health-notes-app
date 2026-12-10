@@ -67,18 +67,15 @@ class const _LibrarySlotRow({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onActivated,
-      borderRadius: ELayout.borderRadiusMd,
-      child: ECard(
-        child: Row(
-          children: [
-            _slotIcon(),
-            ELayout.hSpace.lg,
-            Expanded(child: _slotLabels()),
-            const Icon(Icons.chevron_right, color: EColors.textTertiary),
-          ],
-        ),
+    return ECard(
+      onActivated: onActivated,
+      child: Row(
+        children: [
+          _slotIcon(),
+          ELayout.hSpace.lg,
+          Expanded(child: _slotLabels()),
+          const Icon(Icons.chevron_right, color: EColors.textTertiary),
+        ],
       ),
     );
   }
