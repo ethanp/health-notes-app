@@ -16,7 +16,7 @@ const _phoneSize = Size(390, 844);
 
 void main() {
   setUpAll(() async {
-    await ETheme.loadFontsForWidgetTests();
+    await ETheme.loadAssetsForWidgetTests();
   });
 
   testWidgets('writes notes list for README', (tester) async {
