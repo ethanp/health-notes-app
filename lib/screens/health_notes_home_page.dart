@@ -348,8 +348,11 @@ class _HealthNotesHomePageState()
   }
 
   Future<void> _confirmAndDeleteNote(HealthNote note) async {
+    final HealthNotesNotifier healthNotesNotifier = ref.read(
+      healthNotesProvider.notifier,
+    );
     if (!await AppAlertDialogs.confirmDeletingNote(context, note)) return;
-    await ref.read(healthNotesProvider.notifier).deleteNote(note.id);
+    await healthNotesNotifier.deleteNote(note.id);
   }
 
   /// Consecutive notes of the same single item share one card; every other

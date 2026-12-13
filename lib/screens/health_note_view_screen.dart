@@ -80,12 +80,15 @@ class _HealthNoteViewScreenState() extends ConsumerState<HealthNoteViewScreen> {
 
   Future<void> _confirmAndDeleteNote() async {
     final NavigatorState navigator = Navigator.of(context);
+    final HealthNotesNotifier healthNotesNotifier = ref.read(
+      healthNotesProvider.notifier,
+    );
     final bool isConfirmed = await AppAlertDialogs.confirmDeletingNote(
       context,
       _latestNote,
     );
     if (!isConfirmed) return;
-    await ref.read(healthNotesProvider.notifier).deleteNote(widget.note.id);
+    await healthNotesNotifier.deleteNote(widget.note.id);
     navigator.pop();
   }
 
