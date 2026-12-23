@@ -61,8 +61,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
           icon: const Icon(Icons.edit),
         ),
       ],
-      body: ListView(
-        padding: ELayout.pagePadding.plusBottomInset(context),
+      body: EPageList(
         children: [
           Row(
             children: [

@@ -100,9 +100,8 @@ class const MedicationSchedulesScreen() extends ConsumerWidget {
     final ended = schedules.where((schedule) => schedule.hasEnded).toList();
     return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
-      child: ListView(
+      child: EPageList(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: ELayout.pagePadding.plusBottomInset(context),
         children: [
           ..._section(context, title: 'Active', schedules: active),
           if (active.isNotEmpty && ended.isNotEmpty) ELayout.vSpace.xl,

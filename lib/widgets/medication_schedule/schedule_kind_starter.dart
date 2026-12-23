@@ -7,8 +7,7 @@ class const ScheduleKindStarter({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: ELayout.pagePadding.plusBottomInset(context),
+    return EPageList(
       children: [
         Text('What kind of course?', style: EText.sectionTitle),
         ELayout.vSpace.lg,

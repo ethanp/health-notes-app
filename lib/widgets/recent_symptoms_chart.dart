@@ -44,14 +44,14 @@ class const RecentSymptomsChart({
                   final symptom = topSymptoms[groupIndex];
                   return BarTooltipItem(
                     '${symptom.key}\n',
-                    EText.body.tiny.copyWith(
+                    EText.body.tiny.inChartFont.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
                     children: [
                       TextSpan(
                         text: '${symptom.value} times',
-                        style: EText.body.tiny.copyWith(color: EColors.accent),
+                        style: EText.body.tiny.inChartFont.copyWith(color: EColors.accent),
                       ),
                     ],
                   );
@@ -81,7 +81,7 @@ class const RecentSymptomsChart({
                         angle: -0.5,
                         child: Text(
                           label,
-                          style: EText.body.tiny.copyWith(
+                          style: EText.body.tiny.inChartFont.copyWith(
                             color: Colors.white.withValues(alpha: 0.9),
                           ),
                           overflow: TextOverflow.ellipsis,
@@ -103,7 +103,7 @@ class const RecentSymptomsChart({
                   getTitlesWidget: (value, meta) {
                     return Text(
                       value.toInt().toString(),
-                      style: EText.body.tiny.muted,
+                      style: EText.body.tiny.muted.inChartFont,
                     );
                   },
                 ),

@@ -42,9 +42,8 @@ class const LibraryScreen() extends ConsumerWidget {
       appBar: const EAppHeader(title: 'Library', actions: [ESyncPhaseIcon()]),
       body: EPullToRefresh(
         onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
-        child: ListView.separated(
+        child: EPageList.separated(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: ELayout.pagePadding.plusBottomInset(context),
           itemCount: LibrarySlot.values.length,
           separatorBuilder: (_, _) => ELayout.vSpace.sm,
           itemBuilder: (context, slotIndex) {

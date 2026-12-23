@@ -69,8 +69,7 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
   Widget metricEditForm() {
     return Form(
       key: _formKey,
-      child: ListView(
-        padding: ELayout.pagePadding.plusBottomInset(context),
+      child: EPageList(
         children: [
           nameSection(),
           ELayout.vSpace.xl,

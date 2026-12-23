@@ -85,8 +85,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
             child: Text(widget.saveButtonText),
           ),
       ],
-      body: SingleChildScrollView(
-        padding: ELayout.pagePadding.plusBottomInset(context),
+      body: EPageScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

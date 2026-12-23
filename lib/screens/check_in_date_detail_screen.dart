@@ -121,8 +121,7 @@ class _CheckInDateDetailScreenState()
       return emptyState();
     }
 
-    return ListView.builder(
-      padding: ELayout.pagePadding.plusBottomInset(context),
+    return EPageList.builder(
       itemCount: checkInsForDate.length,
       itemBuilder: (context, index) {
         return checkInItem(checkInsForDate[index]);

@@ -94,11 +94,11 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
 
     return EPullToRefresh(
       onRefresh: () => ref.read(healthNotesProvider.notifier).refreshNotes(),
-      child: CustomScrollView(
+      child: EPageSliverScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: ELayout.pagePadding.plusBottomInset(context),
+            padding: ELayout.pagePadding,
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 if (tool != null) ...[toolHeaderCard(tool), ELayout.vSpace.xl],

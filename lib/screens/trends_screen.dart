@@ -169,11 +169,11 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
   Widget trendsContent(List<HealthNote> notes, List<CheckIn> checkIns) {
     return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
-      child: CustomScrollView(
+      child: EPageSliverScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: ELayout.pagePadding.plusBottomInset(context),
+            padding: ELayout.pagePadding,
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 categorySelector(),

@@ -164,7 +164,7 @@ class const CheckInTrendsLineChart({
               space: 4,
               child: Text(
                 DateFormat('MMM d').format(date),
-                style: EText.body.small.secondary
+                style: EText.body.small.secondary.inChartFont
                     .size(9)
                     .copyWith(color: Colors.white.withValues(alpha: 0.7)),
               ),
@@ -189,7 +189,7 @@ class const CheckInTrendsLineChart({
             space: 4,
             child: Text(
               '$v',
-              style: EText.body.small.secondary
+              style: EText.body.small.secondary.inChartFont
                   .size(9)
                   .copyWith(color: Colors.white.withValues(alpha: 0.7)),
             ),
@@ -318,7 +318,7 @@ class const CheckInTrendsLineChart({
 
             return LineTooltipItem(
               '$metric: $rating',
-              EText.body.tiny.copyWith(
+              EText.body.tiny.inChartFont.copyWith(
                 color: metricObj.color,
                 fontWeight: FontWeight.w600,
               ),

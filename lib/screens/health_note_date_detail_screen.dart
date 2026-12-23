@@ -71,8 +71,7 @@ class const HealthNoteDateDetailScreen({required final DateTime date})
   }
 
   Widget notesList(BuildContext context, List<HealthNote> filteredNotes) {
-    return ListView.builder(
-      padding: ELayout.pagePadding.plusBottomInset(context),
+    return EPageList.builder(
       itemCount: filteredNotes.length,
       itemBuilder: (context, index) {
         final note = filteredNotes[index];

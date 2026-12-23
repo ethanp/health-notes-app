@@ -93,11 +93,11 @@ class const ConditionActivityCalendar({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Severity 0–10', style: EText.body.small.muted),
+        Text('Severity 0–10', style: EText.body.small.muted.inChartFont),
         ELayout.vSpace.sm,
         Row(
           children: [
-            Text('Mild', style: EText.body.small.muted),
+            Text('Mild', style: EText.body.small.muted.inChartFont),
             ELayout.hSpace.sm,
             ...List.generate(5, (index) {
               final severity = (index + 1) * 2;
@@ -112,7 +112,7 @@ class const ConditionActivityCalendar({
               );
             }),
             ELayout.hSpace.sm,
-            Text('Severe', style: EText.body.small.muted),
+            Text('Severe', style: EText.body.small.muted.inChartFont),
           ],
         ),
       ],

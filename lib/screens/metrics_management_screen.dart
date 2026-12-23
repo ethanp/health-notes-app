@@ -105,13 +105,13 @@ class _MetricsManagementScreenState()
       );
     }
 
-    return ListView.builder(
+    return EPageList.builder(
       padding: EdgeInsets.fromLTRB(
         ELayout.spaceLg,
         8,
         ELayout.spaceLg,
         ELayout.spaceLg,
-      ).plusBottomInset(context),
+      ),
       itemCount: metrics.length,
       itemBuilder: (context, index) => metricTile(metrics[index]),
     );

@@ -149,8 +149,7 @@ class _CheckInFormState() extends ConsumerState<CheckInForm> {
         ),
     ];
 
-    return ListView(
-      padding: ELayout.pagePadding.plusBottomInset(context),
+    return EPageList(
       children: sections
           .map(
             (section) => Padding(

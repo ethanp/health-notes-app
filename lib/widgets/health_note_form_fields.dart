@@ -164,8 +164,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
       excludingNoteId: widget.note?.id,
     );
 
-    return ListView(
-      padding: ELayout.pagePadding.plusBottomInset(context),
+    return EPageList(
       children: [
         ELayout.vSpace.sm,
         DateTimeSection(

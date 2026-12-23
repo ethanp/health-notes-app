@@ -80,8 +80,7 @@ class _HealthToolCategoryFormState()
       ],
       body: Form(
         key: _formKey,
-        child: ListView(
-          padding: ELayout.pagePadding.plusBottomInset(context),
+        child: EPageList(
           children: [
             nameSection(),
             ELayout.vSpace.lg,

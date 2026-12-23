@@ -47,7 +47,10 @@ class const SeverityActivityCalendar({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Severity 0–10', style: EText.body.medium.white.semibold),
+        Text(
+          'Severity 0–10',
+          style: EText.body.medium.white.semibold.inChartFont,
+        ),
         ELayout.vSpace.sm,
         Wrap(
           spacing: 12,
@@ -83,7 +86,7 @@ class const SeverityActivityCalendar({
         ELayout.hSpace.xs,
         Text(
           label,
-          style: EText.body.small.copyWith(
+          style: EText.body.small.inChartFont.copyWith(
             color: Colors.white.withValues(alpha: 0.8),
           ),
         ),

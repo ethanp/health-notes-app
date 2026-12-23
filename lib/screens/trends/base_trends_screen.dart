@@ -134,12 +134,12 @@ abstract class BaseTrendsState<T extends BaseTrendsScreen, V extends num>()
 
     return EPullToRefresh(
       onRefresh: reloadNotes,
-      child: CustomScrollView(
+      child: EPageSliverScrollView(
         controller: _trendsScrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: ELayout.pagePadding.plusBottomInset(context),
+            padding: ELayout.pagePadding,
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 buildViewSelector(segments, activeIndex),

@@ -70,7 +70,7 @@ class const ConditionsScreen() extends ConsumerWidget {
 
     return EPullToRefresh(
       onRefresh: () => ref.read(syncProvider.notifier).syncAllData(),
-      child: CustomScrollView(
+      child: EPageSliverScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           if (activeConditions.isNotEmpty) ...[
@@ -119,9 +119,7 @@ class const ConditionsScreen() extends ConsumerWidget {
               ),
             ),
           ],
-          SliverToBoxAdapter(
-            child: SizedBox(height: 32 + MediaQuery.paddingOf(context).bottom),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 32)),
         ],
       ),
     );

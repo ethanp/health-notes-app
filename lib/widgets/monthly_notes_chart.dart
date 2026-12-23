@@ -55,7 +55,7 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                       space: 4,
                       child: Text(
                         _monthAbbreviation(monthKey),
-                        style: EText.body.tiny.muted,
+                        style: EText.body.tiny.muted.inChartFont,
                       ),
                     );
                   },
@@ -72,7 +72,7 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                   getTitlesWidget: (value, meta) {
                     return Text(
                       value.toInt().toString(),
-                      style: EText.body.tiny.muted,
+                      style: EText.body.tiny.muted.inChartFont,
                     );
                   },
                 ),
@@ -115,14 +115,14 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                   final count = spot.y.toInt();
                   return LineTooltipItem(
                     '$count notes\n',
-                    EText.body.tiny.copyWith(
+                    EText.body.tiny.inChartFont.copyWith(
                       color: EColors.accent,
                       fontWeight: FontWeight.w600,
                     ),
                     children: [
                       TextSpan(
                         text: _monthAbbreviationAndYear(monthKey),
-                        style: EText.body.tiny.copyWith(color: Colors.white),
+                        style: EText.body.tiny.inChartFont.copyWith(color: Colors.white),
                       ),
                     ],
                   );
