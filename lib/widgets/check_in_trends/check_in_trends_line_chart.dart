@@ -132,13 +132,7 @@ class const CheckInTrendsLineChart({
   FlTitlesData _chartTitlesData(List<DateTime> sortedDates) {
     return FlTitlesData(
       show: true,
-      rightTitles: AxisTitles(
-        sideTitles: SideTitles(
-          showTitles: true,
-          reservedSize: 16,
-          getTitlesWidget: (value, meta) => const Text(''),
-        ),
-      ),
+      rightTitles: _ratingExtentAndMidpointTitles(),
       topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
       bottomTitles: _monthDayBottomTitles(sortedDates),
       leftTitles: _ratingExtentAndMidpointTitles(),

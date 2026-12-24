@@ -18,6 +18,23 @@ class const RecentSymptomsChart({
         .map((e) => e.value)
         .reduce((a, b) => a > b ? a : b);
 
+    final countTitles = AxisTitles(
+      sideTitles: SideTitles(
+        showTitles: true,
+        reservedSize: 28,
+        interval: (maxValue / 3).ceilToDouble().clamp(1, double.infinity),
+        getTitlesWidget: (value, meta) {
+          return SideTitleWidget(
+            meta: meta,
+            child: Text(
+              value.toInt().toString(),
+              style: EText.body.tiny.muted.inChartFont,
+            ),
+          );
+        },
+      ),
+    );
+
     return ECard(
       child: SizedBox(
         height: 200,
@@ -51,7 +68,9 @@ class const RecentSymptomsChart({
                     children: [
                       TextSpan(
                         text: '${symptom.value} times',
-                        style: EText.body.tiny.inChartFont.copyWith(color: EColors.accent),
+                        style: EText.body.tiny.inChartFont.copyWith(
+                          color: EColors.accent,
+                        ),
                       ),
                     ],
                   );
@@ -60,9 +79,7 @@ class const RecentSymptomsChart({
             ),
             titlesData: FlTitlesData(
               show: true,
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(showTitles: false),
-              ),
+              rightTitles: countTitles,
               topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
@@ -92,22 +109,7 @@ class const RecentSymptomsChart({
                   },
                 ),
               ),
-              leftTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 28,
-                  interval: (maxValue / 3).ceilToDouble().clamp(
-                    1,
-                    double.infinity,
-                  ),
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      value.toInt().toString(),
-                      style: EText.body.tiny.muted.inChartFont,
-                    );
-                  },
-                ),
-              ),
+              leftTitles: countTitles,
             ),
             gridData: FlGridData(
               show: true,

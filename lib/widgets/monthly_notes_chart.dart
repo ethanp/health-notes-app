@@ -17,6 +17,23 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
       return FlSpot(e.key.toDouble(), e.value.value.toDouble());
     }).toList();
 
+    final countTitles = AxisTitles(
+      sideTitles: SideTitles(
+        showTitles: true,
+        reservedSize: 32,
+        interval: (maxValue / 4).ceilToDouble().clamp(1, double.infinity),
+        getTitlesWidget: (value, meta) {
+          return SideTitleWidget(
+            meta: meta,
+            child: Text(
+              value.toInt().toString(),
+              style: EText.body.tiny.muted.inChartFont,
+            ),
+          );
+        },
+      ),
+    );
+
     return ECard(
       child: SizedBox(
         height: 180,
@@ -35,9 +52,7 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
               ),
             ),
             titlesData: FlTitlesData(
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(showTitles: false),
-              ),
+              rightTitles: countTitles,
               topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
@@ -61,22 +76,7 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                   },
                 ),
               ),
-              leftTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 32,
-                  interval: (maxValue / 4).ceilToDouble().clamp(
-                    1,
-                    double.infinity,
-                  ),
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      value.toInt().toString(),
-                      style: EText.body.tiny.muted.inChartFont,
-                    );
-                  },
-                ),
-              ),
+              leftTitles: countTitles,
             ),
             borderData: FlBorderData(show: false),
             minX: 0,
@@ -122,7 +122,9 @@ class const MonthlyNotesChart({required final Map<String, int> monthlyStats})
                     children: [
                       TextSpan(
                         text: _monthAbbreviationAndYear(monthKey),
-                        style: EText.body.tiny.inChartFont.copyWith(color: Colors.white),
+                        style: EText.body.tiny.inChartFont.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                     ],
                   );
