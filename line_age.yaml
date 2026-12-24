@@ -1,0 +1,34 @@
+# What Line age in Workbench counts in this repo, by what the code is for.
+# Only the paths listed here count, and each file goes to the first match.
+user_code:
+  Tests:
+    - test
+  Medications:
+    - lib/**/*medication*
+    - lib/**/*drug*
+    - lib/**/*dose*
+  Check-ins:
+    - lib/**/*check_in*
+    - lib/**/*metric*
+  Conditions:
+    - lib/**/*condition*
+  Tools that help:
+    - lib/**/*tool*
+  Trends:
+    - lib/**/*trends*
+    - lib/**/*chart*
+    - lib/widgets/activity_calendar.dart
+    - lib/widgets/searchable_stats_table.dart
+    - lib/widgets/stats_card.dart
+  Symptoms and notes:
+    - lib/**/*symptom*
+    - lib/**/*note*
+    - lib/**/*component*
+    - lib/utils/rating_color.dart
+  Saved data and sync:
+    - lib/sync
+    - lib/services
+    - db
+    - scripts
+  App shell and shared UI:
+    - lib
