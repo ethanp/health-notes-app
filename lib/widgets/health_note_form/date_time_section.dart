@@ -14,12 +14,11 @@ class const DateTimeSection({
   }
 
   Widget _editableLayout(BuildContext context) {
-    return ECard(
+    return EPanel(
+      title: 'Date & time',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Date & time', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(

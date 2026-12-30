@@ -78,12 +78,11 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
   }
 
   Widget nameSection() {
-    return ECard(
+    return EPanel(
+      title: 'Tool name',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tool name', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -104,12 +103,11 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
   }
 
   Widget descriptionSection() {
-    return ECard(
+    return EPanel(
+      title: 'Description',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Description', style: EText.sectionTitle),
-          ELayout.vSpace.sm,
           Text(
             'Describe what this tool is and how to use it',
             style: EText.body.medium.tertiary,
@@ -137,12 +135,11 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
   }
 
   Widget categorySection(AsyncValue<List<HealthToolCategory>> categoriesAsync) {
-    return ECard(
+    return EPanel(
+      title: 'Category',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Category', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           categoriesAsync.when(
             skipLoadingOnReload: true,
             data: (categories) => categoryContent(categories),

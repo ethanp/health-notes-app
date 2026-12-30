@@ -96,12 +96,11 @@ class _HealthToolCategoryFormState()
   }
 
   Widget nameSection() {
-    return ECard(
+    return EPanel(
+      title: 'Category name',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Category name', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           TextField(
             controller: _nameController,
             style: EText.body.medium,
@@ -122,12 +121,11 @@ class _HealthToolCategoryFormState()
   }
 
   Widget descriptionSection() {
-    return ECard(
+    return EPanel(
+      title: 'Description',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Description', style: EText.sectionTitle),
-          ELayout.vSpace.sm,
           Text(
             'Describe what this category is for',
             style: EText.body.medium.tertiary,
@@ -155,12 +153,11 @@ class _HealthToolCategoryFormState()
   }
 
   Widget iconSection() {
-    return ECard(
+    return EPanel(
+      title: 'Icon',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Icon', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           iconChoices(),
         ],
       ),
@@ -200,12 +197,11 @@ class _HealthToolCategoryFormState()
   }
 
   Widget colorSection() {
-    return ECard(
+    return EPanel(
+      title: 'Color',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Color', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           colorChoices(),
         ],
       ),

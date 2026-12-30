@@ -16,12 +16,11 @@ class const ConditionStatisticsSection({
         : entries.map((entry) => entry.severity).reduce((a, b) => a + b) /
               entries.length;
 
-    return ECard(
+    return EPanel(
+      title: 'Statistics',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Statistics', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(

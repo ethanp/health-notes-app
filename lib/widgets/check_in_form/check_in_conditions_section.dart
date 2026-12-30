@@ -15,12 +15,12 @@ class const CheckInConditionsSection({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ECard(
+    return EPanel(
+      title: 'Active conditions',
+      status: _addConditionButton(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _header(),
-          ELayout.vSpace.sm,
           Text(
             'Log entries for active conditions',
             style: EText.body.small.tertiary,
@@ -43,17 +43,17 @@ class const CheckInConditionsSection({
     );
   }
 
-  Widget _header() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text('Active conditions', style: EText.sectionTitle),
-        TextButton.icon(
-          onPressed: onAddCondition,
-          icon: const Icon(Icons.add, size: 18),
-          label: Text('Add', style: EText.body.medium.semibold.accent),
-        ),
-      ],
+  Widget _addConditionButton() {
+    return TextButton.icon(
+      onPressed: onAddCondition,
+      style: TextButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceXs),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      icon: const Icon(Icons.add, size: 16),
+      label: Text('Add', style: EText.label.medium.copyWith(height: 1.2)),
     );
   }
 

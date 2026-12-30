@@ -197,12 +197,11 @@ class _ToolDetailScreenState() extends ConsumerState<ToolDetailScreen> {
         : 1.0;
     final avgPerMonth = (totalUses / monthsSpan).toStringAsFixed(1);
 
-    return ECard(
+    return EPanel(
+      title: 'Statistics',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Statistics', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           Row(
             children: [
               Expanded(child: statItem('Total Uses', '$totalUses')),

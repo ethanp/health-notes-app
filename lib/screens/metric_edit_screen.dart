@@ -84,12 +84,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
   }
 
   Widget nameSection() {
-    return ECard(
+    return EPanel(
+      title: 'Metric Name',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Metric Name', style: EText.body.medium.semibold),
-          ELayout.vSpace.sm,
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
@@ -108,12 +107,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
   }
 
   Widget typeSection() {
-    return ECard(
+    return EPanel(
+      title: 'Value Preference',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Value Preference', style: EText.body.medium.semibold),
-          ELayout.vSpace.md,
           ...MetricType.values.map(typeOption),
         ],
       ),
@@ -174,12 +172,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
   }
 
   Widget colorSection() {
-    return ECard(
+    return EPanel(
+      title: 'Color',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Color', style: EText.body.medium.semibold),
-          ELayout.vSpace.md,
           ColorPickerGrid(
             colors: MetricColorPalette.colors,
             selectedColor: _selectedColor,
@@ -192,12 +189,11 @@ class _MetricEditScreenState() extends ConsumerState<MetricEditScreen> {
   }
 
   Widget iconSection() {
-    return ECard(
+    return EPanel(
+      title: 'Icon',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Icon', style: EText.body.medium.semibold),
-          ELayout.vSpace.md,
           Wrap(
             spacing: 12,
             runSpacing: 12,

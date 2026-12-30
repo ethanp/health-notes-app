@@ -11,12 +11,11 @@ class const CheckInMetricsSection({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ECard(
+    return EPanel(
+      title: 'Your ratings',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Your ratings', style: EText.sectionTitle),
-          ELayout.vSpace.lg,
           ...selectedMetrics.entries.map(_metricRatingSelector),
         ],
       ),
