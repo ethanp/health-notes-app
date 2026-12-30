@@ -2,48 +2,23 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/applied_tool.dart';
-import 'package:health/models/health_tool.dart';
-import 'package:health/widgets/applied_tool_picker_sheet.dart';
-import 'package:health/widgets/form_section_container.dart';
+import 'package:health/ui/note_entry_kind.dart';
+import 'package:health/widgets/health_note_form/folding_note_field.dart';
 import 'package:health/widgets/note_summary_rows.dart';
 
 class const AppliedToolsSection({
   required final bool isEditable,
   required final List<AppliedTool> appliedTools,
   required final Map<int, TextEditingController> noteControllers,
-  required final Function(HealthTool) onAdd,
   required final Function(int) onRemove,
   required final Function(int, String) onUpdateNote,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return FormSectionContainer(
-      isEditable: isEditable,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(context), ELayout.vSpace.sm, _content(context)],
-      ),
-    );
+    return EPanel(title: 'Applied tools', child: _content());
   }
 
-  Widget _header(BuildContext context) {
-    return ESectionHeader(
-      title: 'Applied tools',
-      trailing: isEditable
-          ? IconButton(
-              tooltip: 'Add tool',
-              onPressed: () => _showToolPicker(context),
-              icon: const Icon(Icons.add),
-            )
-          : null,
-    );
-  }
-
-  Widget _content(BuildContext context) {
-    if (appliedTools.isEmpty) {
-      return Text('No tools applied', style: EText.body.medium);
-    }
-
+  Widget _content() {
     if (!isEditable) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,12 +30,12 @@ class const AppliedToolsSection({
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: appliedTools.asMap().entries.map((entry) {
-        final index = entry.key;
-        final tool = entry.value;
-        final controller = noteControllers[index]!;
-        return _editableItem(index, tool, controller);
-      }).toList(),
+      children: [
+        for (final (index, tool) in appliedTools.indexed) ...[
+          if (index > 0) const Divider(height: ELayout.spaceLg),
+          _editableItem(index, tool, noteControllers[index]!),
+        ],
+      ],
     );
   }
 
@@ -69,48 +44,31 @@ class const AppliedToolsSection({
     AppliedTool tool,
     TextEditingController noteController,
   ) {
-    return ECard(
-      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
-      child: Column(
+    return FoldingNoteField(
+      controller: noteController,
+      onChanged: (value) => onUpdateNote(index, value),
+      minLines: 2,
+      decoration: NoteEntryKind.tool.sunkenFieldDecoration(
+        label: 'Note',
+        hint: 'Optional',
+      ),
+      builder: (noteField, startWriting) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Expanded(child: Text(tool.toolName, style: EText.cardTitle)),
+              if (noteField == null)
+                NoteEntryKind.tool.addNoteButton(onPressed: startWriting),
               IconButton(
                 tooltip: 'Remove tool',
                 onPressed: () => onRemove(index),
-                icon: const Icon(Icons.delete, color: EColors.danger),
+                icon: const Icon(Icons.delete_outline, color: EColors.danger),
               ),
             ],
           ),
-          ELayout.vSpace.sm,
-          TextField(
-            controller: noteController,
-            style: EText.body.medium,
-            maxLines: 2,
-            onChanged: (value) => onUpdateNote(index, value),
-            decoration: InputDecoration(
-              hintText: 'Note for this tool (optional)',
-              hintStyle: EText.body.medium.muted,
-            ),
-          ),
+          if (noteField != null) ...[ELayout.vSpace.sm, noteField],
         ],
-      ),
-    );
-  }
-
-  void _showToolPicker(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => AppliedToolPickerSheet(
-        appliedTools: appliedTools,
-        onSelect: (t) {
-          onAdd(t);
-          Navigator.of(context).pop();
-        },
       ),
     );
   }

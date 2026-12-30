@@ -7,6 +7,7 @@ import 'package:health/models/drug_name.dart';
 import 'package:health/models/medication_schedule.dart';
 import 'package:health/providers/medication_recommendations_provider.dart';
 import 'package:health/providers/medication_schedules_provider.dart';
+import 'package:health/ui/note_entry_kind.dart';
 
 class const MedicationSuggestion({
   required final String label,
@@ -38,9 +39,11 @@ class const MedicationSuggestionChips({
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: EColors.surface,
-          borderRadius: ELayout.borderRadiusSm,
-          border: Border.all(color: EColors.surfaceRaised),
+          color: NoteEntryKind.medication.color.withValues(alpha: 0.12),
+          borderRadius: ELayout.borderRadiusLg,
+          border: Border.all(
+            color: NoteEntryKind.medication.color.withValues(alpha: 0.35),
+          ),
         ),
         child: Text(suggestion.label, style: EText.body.medium),
       ),

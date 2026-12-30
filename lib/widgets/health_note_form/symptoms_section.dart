@@ -9,10 +9,11 @@ import 'package:health/providers/conditions_provider.dart';
 import 'package:health/providers/pinned_symptom_components_provider.dart';
 import 'package:health/providers/symptom_component_provider.dart';
 import 'package:health/screens/condition_form.dart';
+import 'package:health/ui/note_entry_kind.dart';
 import 'package:health/ui/condition_appearance.dart';
 import 'package:health/widgets/component_picker_sheet.dart';
 import 'package:health/widgets/condition_badge.dart';
-import 'package:health/widgets/form_section_container.dart';
+import 'package:health/widgets/health_note_form/folding_note_field.dart';
 import 'package:health/widgets/health_note_form/form_controllers.dart';
 import 'package:health/widgets/note_summary_rows.dart';
 
@@ -20,7 +21,6 @@ class const SymptomsSection({
   required final bool isEditable,
   required final List<Symptom> symptoms,
   required final Map<int, SymptomControllers> controllers,
-  required final VoidCallback onAdd,
   required final Function(int) onRemove,
   required final Function(
     int, {
@@ -40,33 +40,10 @@ class const SymptomsSection({
       ref.watch(conditionsProvider);
     }
 
-    return FormSectionContainer(
-      isEditable: isEditable,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [_header(), ELayout.vSpace.sm, _content(context, ref)],
-      ),
-    );
-  }
-
-  Widget _header() {
-    return ESectionHeader(
-      title: 'Symptoms',
-      trailing: isEditable
-          ? IconButton(
-              tooltip: 'Add symptom',
-              onPressed: onAdd,
-              icon: const Icon(Icons.add),
-            )
-          : null,
-    );
+    return EPanel(title: 'Symptoms', child: _content(context, ref));
   }
 
   Widget _content(BuildContext context, WidgetRef ref) {
-    if (symptoms.isEmpty) {
-      return Text('No symptoms recorded', style: EText.body.medium);
-    }
-
     if (!isEditable) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,11 +55,13 @@ class const SymptomsSection({
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: symptoms.asMap().entries.map((entry) {
-        final index = entry.key;
-        final symptom = entry.value;
-        return _editableItem(context, ref, index, symptom, controllers[index]!);
-      }).toList(),
+      children: [
+        for (final (index, symptom) in symptoms.indexed) ...[
+          if (index > 0) const Divider(height: ELayout.spaceLg),
+          ELayout.vSpace.sm,
+          _editableItem(context, ref, index, symptom, controllers[index]!),
+        ],
+      ],
     );
   }
 
@@ -93,20 +72,47 @@ class const SymptomsSection({
     Symptom symptom,
     SymptomControllers controllers,
   ) {
-    return ECard(
-      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _componentSelectors(context, ref, index, symptom),
-          ELayout.vSpace.sm,
-          _severityRow(index, symptom, controllers),
-          ELayout.vSpace.sm,
-          _editableNotes(index, controllers),
-          ELayout.vSpace.sm,
-          _conditionLinkRow(context, ref, index, symptom),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _componentSelectors(context, ref, index, symptom),
+        ELayout.vSpace.sm,
+        _severityRow(index, symptom, controllers),
+        FoldingNoteField(
+          controller: controllers.additionalNotes,
+          onChanged: (value) => onUpdate(index, additionalNotes: value),
+          minLines: 2,
+          decoration: NoteEntryKind.symptom.sunkenFieldDecoration(
+            label: 'Note',
+            hint: 'Optional',
+          ),
+          builder: (noteField, startWriting) => Column(
+            children: [
+              if (noteField != null) ...[ELayout.vSpace.md, noteField],
+              ELayout.vSpace.sm,
+              Row(
+                children: [
+                  Expanded(
+                    child: _conditionLinkRow(context, ref, index, symptom),
+                  ),
+                  if (noteField == null)
+                    NoteEntryKind.symptom.addNoteButton(
+                      onPressed: startWriting,
+                    ),
+                  IconButton(
+                    tooltip: 'Remove symptom',
+                    onPressed: () => onRemove(index),
+                    icon: const Icon(
+                      Icons.delete_outline,
+                      color: EColors.danger,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -120,77 +126,54 @@ class const SymptomsSection({
       children: [
         Expanded(
           child: _componentSelector(
-            context: context,
-            ref: ref,
-            label: !symptom.hasMajorComponent
-                ? 'Select major...'
-                : symptom.majorComponent,
-            isEmpty: !symptom.hasMajorComponent,
+            label: 'Major',
+            chosen: symptom.majorComponent,
             onTap: () => _showMajorPicker(context, ref, index, symptom),
           ),
         ),
         ELayout.hSpace.sm,
         Expanded(
           child: _componentSelector(
-            context: context,
-            ref: ref,
-            label: symptom.minorComponent.isEmpty
-                ? 'Select minor...'
-                : symptom.minorComponent,
-            isEmpty: symptom.minorComponent.isEmpty,
+            label: 'Minor',
+            chosen: symptom.minorComponent,
             onTap: !symptom.hasMajorComponent
                 ? null
                 : () => _showMinorPicker(context, ref, index, symptom),
           ),
-        ),
-        ELayout.hSpace.sm,
-        IconButton(
-          tooltip: 'Remove symptom',
-          onPressed: () => onRemove(index),
-          icon: const Icon(Icons.delete, color: EColors.danger),
         ),
       ],
     );
   }
 
   Widget _componentSelector({
-    required BuildContext context,
-    required WidgetRef ref,
     required String label,
-    required bool isEmpty,
+    required String chosen,
     required VoidCallback? onTap,
   }) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: ELayout.spaceMd,
-          vertical: ELayout.spaceSm,
-        ),
-        decoration: BoxDecoration(
-          color: EColors.surface,
-          borderRadius: ELayout.borderRadiusSm,
-          border: Border.all(
-            color: onTap == null
-                ? EColors.textMuted.withValues(alpha: 0.3)
-                : EColors.textMuted,
-          ),
-        ),
+      borderRadius: ELayout.borderRadiusMd,
+      child: InputDecorator(
+        decoration: NoteEntryKind.symptom
+            .sunkenFieldDecoration(label: label)
+            .copyWith(enabled: onTap != null),
         child: Row(
           children: [
             Expanded(
               child: Text(
-                label,
-                style: isEmpty ? EText.body.medium.muted : EText.body.medium,
+                chosen.isEmpty ? 'Choose' : chosen,
+                style: chosen.isEmpty
+                    ? EText.body.medium.muted
+                    : EText.body.medium,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             Icon(
-              Icons.expand_more,
-              size: 14,
-              color: onTap == null
-                  ? EColors.textMuted.withValues(alpha: 0.3)
-                  : EColors.textMuted,
+              Icons.unfold_more,
+              size: 18,
+              color: NoteEntryKind.symptom.color.withValues(
+                alpha: onTap == null ? 0.3 : 1,
+              ),
             ),
           ],
         ),
@@ -346,14 +329,21 @@ class const SymptomsSection({
   ) {
     return Row(
       children: [
-        Text('Severity:', style: EText.label.medium),
-        ELayout.hSpace.lg,
+        // InputDecorator draws a floating label at 3/4 of its style's size.
+        Text(
+          'SEVERITY',
+          style: NoteEntryKind.symptom.fieldLabelStyle.apply(
+            fontSizeFactor: 0.75,
+          ),
+        ),
+        ELayout.hSpace.sm,
         Expanded(
           child: Slider(
             value: symptom.severityLevel.toDouble(),
             min: 1,
             max: 10,
             divisions: 9,
+            activeColor: NoteEntryKind.symptom.color,
             onChanged: (value) {
               onUpdate(index, severityLevel: value.round());
               controllers.severity.text = value.round().toString();
@@ -395,12 +385,15 @@ class const SymptomsSection({
       );
     }
 
-    return TextButton.icon(
-      onPressed: () => _showConditionPicker(context, ref, index),
-      icon: const Icon(Icons.healing, size: 14),
-      label: Text(
-        'Link Condition',
-        style: EText.body.small.copyWith(color: EColors.accent),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        onPressed: () => _showConditionPicker(context, ref, index),
+        icon: const Icon(Icons.healing, size: 14),
+        label: Text(
+          'Link Condition',
+          style: EText.body.small.copyWith(color: EColors.accent),
+        ),
       ),
     );
   }
@@ -464,19 +457,6 @@ class const SymptomsSection({
       },
       loading: () {},
       error: (e, st) {},
-    );
-  }
-
-  Widget _editableNotes(int index, SymptomControllers controllers) {
-    return TextField(
-      controller: controllers.additionalNotes,
-      style: EText.body.medium,
-      maxLines: 2,
-      onChanged: (value) => onUpdate(index, additionalNotes: value),
-      decoration: InputDecoration(
-        hintText: 'Additional notes (optional)',
-        hintStyle: EText.body.medium.muted,
-      ),
     );
   }
 }

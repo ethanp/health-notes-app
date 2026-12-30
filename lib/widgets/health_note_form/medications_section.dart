@@ -3,11 +3,10 @@ import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health/models/drug_dose.dart';
 import 'package:health/models/drug_name.dart';
-import 'package:health/models/medication_schedule.dart';
+import 'package:health/ui/note_entry_kind.dart';
 import 'package:health/utils/whole_number_or_trimmed_decimal.dart';
-import 'package:health/widgets/form_section_container.dart';
+import 'package:health/widgets/health_note_form/folding_note_field.dart';
 import 'package:health/widgets/health_note_form/form_controllers.dart';
-import 'package:health/widgets/medication_schedule/due_dose_chip.dart';
 import 'package:health/widgets/medication_suggestion_chips.dart';
 import 'package:health/widgets/note_summary_rows.dart';
 
@@ -15,58 +14,23 @@ class const MedicationsSection({
   required final bool isEditable,
   required final List<DrugDose> drugDoses,
   required final Map<int, DrugDoseControllers> controllers,
-  required final VoidCallback onAdd,
   required final Function(int) onRemove,
-  required final Function(int, {DrugName? name, double? dosage, String? unit})
+  required final Function(
+    int, {
+    DrugName? name,
+    double? dosage,
+    String? unit,
+    String? note,
+  })
   onUpdate,
-  final List<ScheduledDoseOccurrence> dueOccurrences = const [],
-  final ScheduledDoseOccurrence? nearestDue,
-  final ValueChanged<ScheduledDoseOccurrence>? onDueActivated,
-  final VoidCallback? onManageSchedules,
-  final bool hasSchedules = false,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: FormSectionContainer(
-        isEditable: isEditable,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [_header(), ELayout.vSpace.sm, _content(context)],
-        ),
-      ),
-    );
+    return EPanel(title: 'Medications', child: _content());
   }
 
-  Widget _header() {
-    return ESectionHeader(
-      title: 'Medications',
-      trailing: isEditable
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  tooltip: 'Medication schedules',
-                  onPressed: onManageSchedules,
-                  icon: const Icon(Icons.calendar_month_outlined),
-                ),
-                IconButton(
-                  tooltip: 'Add medication',
-                  onPressed: onAdd,
-                  icon: const Icon(Icons.add),
-                ),
-              ],
-            )
-          : null,
-    );
-  }
-
-  Widget _content(BuildContext context) {
+  Widget _content() {
     if (!isEditable) {
-      if (drugDoses.isEmpty) {
-        return Text('No medications recorded', style: EText.body.medium);
-      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: drugDoses.mapL((dose) => MedicationSummaryRow(dose: dose)),
@@ -76,45 +40,11 @@ class const MedicationsSection({
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (dueOccurrences.isNotEmpty) ...[_dueToday(), ELayout.vSpace.lg],
-        if (drugDoses.isEmpty && dueOccurrences.isEmpty) _emptyEditable(),
-        ...drugDoses.asMap().entries.map((entry) {
-          final index = entry.key;
-          return _editableItem(index, entry.value, controllers[index]!);
-        }),
-      ],
-    );
-  }
-
-  Widget _emptyEditable() {
-    if (!hasSchedules) {
-      return TextButton(
-        onPressed: onManageSchedules,
-        child: const Text('Set up a schedule'),
-      );
-    }
-    return Text('No medications recorded', style: EText.body.medium);
-  }
-
-  Widget _dueToday() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Due today', style: EText.label.large.size(12)),
-        ELayout.vSpace.sm,
-        Wrap(
-          spacing: 8,
-          runSpacing: 16,
-          children: dueOccurrences.mapL(
-            (occurrence) => DueDoseChip(
-              occurrence: occurrence,
-              isNearest:
-                  nearestDue?.scheduledDoseId == occurrence.scheduledDoseId &&
-                  nearestDue?.scheduleId == occurrence.scheduleId,
-              onActivated: () => onDueActivated?.call(occurrence),
-            ),
-          ),
-        ),
+        for (final (index, dose) in drugDoses.indexed) ...[
+          if (index > 0) const Divider(height: ELayout.spaceLg),
+          ELayout.vSpace.sm,
+          _editableItem(index, dose, controllers[index]!),
+        ],
       ],
     );
   }
@@ -124,63 +54,76 @@ class const MedicationsSection({
     DrugDose dose,
     DrugDoseControllers doseControllers,
   ) {
-    return ECard(
-      margin: const EdgeInsets.only(bottom: ELayout.spaceMd),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: doseControllers.name,
+          style: EText.body.medium,
+          decoration: NoteEntryKind.medication.sunkenFieldDecoration(
+            label: 'Name',
+            hint: 'Medication',
+            suffixIcon: IconButton(
+              tooltip: 'Remove medication',
+              onPressed: () => onRemove(index),
+              icon: const Icon(Icons.delete_outline, color: EColors.danger),
+            ),
+          ),
+          onChanged: (value) => onUpdate(index, name: DrugName(value)),
+        ),
+        ELayout.vSpace.md,
+        FoldingNoteField(
+          controller: doseControllers.note,
+          onChanged: (value) => onUpdate(index, note: value),
+          minLines: 2,
+          decoration: NoteEntryKind.medication.sunkenFieldDecoration(
+            label: 'Note',
+            hint: 'Optional',
+          ),
+          builder: (noteField, startWriting) => Column(
             children: [
-              Expanded(
-                child: TextField(
-                  controller: doseControllers.name,
-                  style: EText.body.medium,
-                  decoration: _inputDecoration(hint: 'Medication name'),
-                  onChanged: (value) => onUpdate(index, name: DrugName(value)),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: doseControllers.dosage,
+                      style: EText.body.medium,
+                      keyboardType: TextInputType.number,
+                      decoration: NoteEntryKind.medication
+                          .sunkenFieldDecoration(label: 'Dose', hint: '0'),
+                      onChanged: (value) {
+                        final dosage = double.tryParse(value) ?? 0.0;
+                        onUpdate(index, dosage: dosage);
+                      },
+                    ),
+                  ),
+                  ELayout.hSpace.sm,
+                  SizedBox(
+                    width: 96,
+                    child: TextField(
+                      controller: doseControllers.unit,
+                      style: EText.body.medium,
+                      decoration: NoteEntryKind.medication
+                          .sunkenFieldDecoration(label: 'Unit'),
+                      onChanged: (value) => onUpdate(index, unit: value),
+                    ),
+                  ),
+                  if (noteField == null)
+                    NoteEntryKind.medication.addNoteButton(
+                      onPressed: startWriting,
+                    ),
+                ],
               ),
-              ELayout.hSpace.sm,
-              IconButton(
-                tooltip: 'Remove medication',
-                onPressed: () => onRemove(index),
-                icon: const Icon(Icons.delete_outline, color: EColors.danger),
-              ),
+              if (noteField != null) ...[ELayout.vSpace.md, noteField],
             ],
           ),
-          ELayout.vSpace.sm,
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: doseControllers.dosage,
-                  style: EText.body.medium,
-                  keyboardType: TextInputType.number,
-                  decoration: _inputDecoration(hint: 'Dosage'),
-                  onChanged: (value) {
-                    final dosage = double.tryParse(value) ?? 0.0;
-                    onUpdate(index, dosage: dosage);
-                  },
-                ),
-              ),
-              ELayout.hSpace.sm,
-              SizedBox(
-                width: 80,
-                child: TextField(
-                  controller: doseControllers.unit,
-                  style: EText.body.medium,
-                  decoration: _inputDecoration(hint: 'Unit'),
-                  onChanged: (value) => onUpdate(index, unit: value),
-                ),
-              ),
-            ],
-          ),
-          MedicationDoseSuggestionChips(
-            typedName: dose.name.display,
-            onDoseSelected: (recommendation) =>
-                _fillDoseFromRecommendation(index, recommendation),
-          ),
-        ],
-      ),
+        ),
+        MedicationDoseSuggestionChips(
+          typedName: dose.name.display,
+          onDoseSelected: (recommendation) =>
+              _fillDoseFromRecommendation(index, recommendation),
+        ),
+      ],
     );
   }
 
@@ -195,18 +138,5 @@ class const MedicationsSection({
     controllers[index]?.dosage.text =
         recommendation.dosage.wholeNumberOrTrimmedDecimal;
     controllers[index]?.unit.text = recommendation.unit;
-  }
-
-  InputDecoration _inputDecoration({required String hint}) {
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: EText.body.medium.muted,
-      filled: true,
-      fillColor: EColors.surface,
-      border: OutlineInputBorder(
-        borderRadius: ELayout.borderRadiusSm,
-        borderSide: const BorderSide(color: EColors.surfaceRaised),
-      ),
-    );
   }
 }

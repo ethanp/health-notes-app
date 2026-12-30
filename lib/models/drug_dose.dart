@@ -32,6 +32,7 @@ abstract class DrugDose with _$DrugDose {
     @DrugNameConverter() required DrugName name,
     required double dosage,
     @Default('mg') String unit,
+    @Default('') String note,
     LoggedFromSchedule? fromSchedule,
   }) = _DrugDose;
 

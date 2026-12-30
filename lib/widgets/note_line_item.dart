@@ -21,7 +21,7 @@ class const NoteLineItem({
 }) {
   /// Every item of [note] as a one-line candidate, or null when the note has
   /// general notes or an item that needs more than a name and a badge (a
-  /// symptom with a linked condition or details, a tool with a note), which
+  /// symptom with a linked condition or details, a dose or tool with a note), which
   /// only the stacked layout can show.
   static List<NoteLineItem>? listForOneLine(HealthNote note) {
     if (note.notes.isNotEmpty) return null;
@@ -31,6 +31,7 @@ class const NoteLineItem({
     )) {
       return null;
     }
+    if (note.validDrugDoses.any((dose) => dose.note.isNotEmpty)) return null;
     if (note.appliedTools.any((tool) => tool.note.isNotEmpty)) return null;
     final List<NoteLineItem> lineItems = [
       ...note.validSymptoms.mapL(NoteLineItem.fromSymptom),

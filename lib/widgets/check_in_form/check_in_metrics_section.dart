@@ -15,9 +15,7 @@ class const CheckInMetricsSection({
       title: 'Your ratings',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ...selectedMetrics.entries.map(_metricRatingSelector),
-        ],
+        children: [...selectedMetrics.entries.map(_metricRatingSelector)],
       ),
     );
   }

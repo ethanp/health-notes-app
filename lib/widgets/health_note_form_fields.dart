@@ -11,6 +11,7 @@ import 'package:health/models/symptom.dart';
 import 'package:health/providers/health_notes_provider.dart';
 import 'package:health/providers/medication_schedules_provider.dart';
 import 'package:health/screens/medication_schedules_screen.dart';
+import 'package:health/widgets/health_note_form/add_entry_tiles.dart';
 import 'package:health/widgets/health_note_form/applied_tools_section.dart';
 import 'package:health/widgets/health_note_form/date_time_section.dart';
 import 'package:health/widgets/health_note_form/form_controllers.dart';
@@ -74,6 +75,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
       return dose1.name == dose2.name &&
           dose1.dosage == dose2.dosage &&
           dose1.unit == dose2.unit &&
+          dose1.note == dose2.note &&
           dose1.fromSchedule == dose2.fromSchedule;
     });
   }
@@ -164,64 +166,70 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
       excludingNoteId: widget.note?.id,
     );
 
-    return EPageList(
-      children: [
-        ELayout.vSpace.sm,
-        DateTimeSection(
-          isEditable: widget.isEditable,
-          selectedDateTime: _selectedDateTime,
-          onDateTimeChanged: (newDateTime) {
-            setState(() => _selectedDateTime = newDateTime);
-            widget.onDateTimeChanged?.call(newDateTime);
-          },
-        ),
-        ELayout.vSpace.lg,
-        SymptomsSection(
-          isEditable: widget.isEditable,
+    final List<Widget> blocks = [
+      DateTimeSection(
+        isEditable: widget.isEditable,
+        selectedDateTime: _selectedDateTime,
+        onDateTimeChanged: (newDateTime) {
+          setState(() => _selectedDateTime = newDateTime);
+          widget.onDateTimeChanged?.call(newDateTime);
+        },
+      ),
+      if (widget.isEditable)
+        AddEntryTiles(
           symptoms: _symptoms,
-          controllers: _symptomControllers,
-          onAdd: addSymptom,
-          onRemove: removeSymptom,
-          onUpdate: updateSymptom,
-        ),
-        ELayout.vSpace.lg,
-        MedicationsSection(
-          isEditable: widget.isEditable,
           drugDoses: _drugDoses,
-          controllers: _drugDoseControllers,
-          onAdd: addDrugDose,
-          onRemove: removeDrugDose,
-          onUpdate: updateDrugDose,
+          appliedTools: _appliedTools,
           dueOccurrences: waiting.waiting,
           nearestDue: waiting.nearestTo(_selectedDateTime),
-          onDueActivated: addScheduledOccurrence,
-          onManageSchedules: () => Navigator.of(context).push(
+          onBlankSymptomRequested: () => addSymptom(Symptom.empty),
+          onSymptomSelected: addSymptom,
+          onBlankDoseRequested: () => addDrugDose(DrugDose.empty),
+          onDoseSelected: addDrugDose,
+          onDueDoseSelected: (occurrence) => addDrugDose(occurrence.asDrugDose),
+          onSchedulesRequested: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => const MedicationSchedulesScreen(),
             ),
           ),
-          hasSchedules: schedules.when(
-            skipLoadingOnReload: true,
-            data: (data) => data.isNotEmpty,
-            loading: () => false,
-            error: (_, _) => false,
-          ),
+          onToolSelected: addAppliedToolFromHealthTool,
         ),
-        ELayout.vSpace.lg,
+      if (_symptoms.isNotEmpty)
+        SymptomsSection(
+          isEditable: widget.isEditable,
+          symptoms: _symptoms,
+          controllers: _symptomControllers,
+          onRemove: removeSymptom,
+          onUpdate: updateSymptom,
+        ),
+      if (_drugDoses.isNotEmpty)
+        MedicationsSection(
+          isEditable: widget.isEditable,
+          drugDoses: _drugDoses,
+          controllers: _drugDoseControllers,
+          onRemove: removeDrugDose,
+          onUpdate: updateDrugDose,
+        ),
+      if (_appliedTools.isNotEmpty)
         AppliedToolsSection(
           isEditable: widget.isEditable,
           appliedTools: _appliedTools,
           noteControllers: _appliedToolNoteControllers,
-          onAdd: addAppliedToolFromHealthTool,
           onRemove: removeAppliedTool,
           onUpdateNote: updateAppliedToolNote,
         ),
-        ELayout.vSpace.lg,
+      if (widget.isEditable || _notesController!.text.isNotEmpty)
         GeneralNotesSection(
           isEditable: widget.isEditable,
           notesController: _notesController,
           onNotesChanged: widget.onNotesChanged,
         ),
+    ];
+
+    return EPageList(
+      children: [
+        ELayout.vSpace.sm,
+        for (final block in blocks) ...[block, ELayout.vSpace.md],
         const SizedBox(height: 40),
       ],
     );
@@ -233,23 +241,10 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
   List<DrugDose> get currentDrugDoses => _drugDoses;
   List<AppliedTool> get currentAppliedTools => _appliedTools;
 
-  void addScheduledOccurrence(ScheduledDoseOccurrence occurrence) {
+  void addDrugDose(DrugDose dose) {
     setState(() {
-      final newIndex = _drugDoses.length;
-      final dose = occurrence.asDrugDose;
+      _drugDoseControllers[_drugDoses.length] = DrugDoseControllers(dose);
       _drugDoses.add(dose);
-      _drugDoseControllers[newIndex] = DrugDoseControllers(dose);
-    });
-    widget.onDrugDosesChanged?.call(_drugDoses);
-  }
-
-  void addDrugDose() {
-    setState(() {
-      final newIndex = _drugDoses.length;
-      _drugDoses.add(DrugDose.empty);
-      _drugDoseControllers[newIndex] = DrugDoseControllers(
-        _drugDoses[newIndex],
-      );
     });
     widget.onDrugDosesChanged?.call(_drugDoses);
   }
@@ -273,24 +268,24 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
     DrugName? name,
     double? dosage,
     String? unit,
+    String? note,
   }) {
     setState(() {
       final currentDose = _drugDoses[index];
-      _drugDoses[index] = DrugDose(
+      _drugDoses[index] = currentDose.copyWith(
         name: name ?? currentDose.name,
         dosage: dosage ?? currentDose.dosage,
         unit: unit ?? currentDose.unit,
-        fromSchedule: currentDose.fromSchedule,
+        note: note ?? currentDose.note,
       );
     });
     widget.onDrugDosesChanged?.call(_drugDoses);
   }
 
-  void addSymptom() {
+  void addSymptom(Symptom symptom) {
     setState(() {
-      final newIndex = _symptoms.length;
-      _symptoms.add(Symptom.empty);
-      _symptomControllers[newIndex] = SymptomControllers(_symptoms[newIndex]);
+      _symptomControllers[_symptoms.length] = SymptomControllers(symptom);
+      _symptoms.add(symptom);
     });
   }
 
@@ -339,16 +334,14 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
 
   void removeAppliedTool(int index) {
     setState(() {
-      _appliedToolNoteControllers[index]?.dispose();
-      _appliedToolNoteControllers.remove(index);
+      // In list order, so that each later tool keeps the field with its note.
+      final List<TextEditingController> noteControllers = [
+        for (var position = 0; position < _appliedTools.length; position++)
+          _appliedToolNoteControllers[position]!,
+      ];
+      noteControllers.removeAt(index).dispose();
       _appliedTools.removeAt(index);
-      _appliedToolNoteControllers = _appliedTools.asMap().map(
-        (key, value) => MapEntry(
-          key,
-          _appliedToolNoteControllers[key] ??
-              TextEditingController(text: value.note),
-        ),
-      );
+      _appliedToolNoteControllers = {...noteControllers.asMap()};
     });
   }
 

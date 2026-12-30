@@ -68,6 +68,7 @@ const drugDose = object({
   name: { check: filledText },
   dosage: { check: positiveNumber },
   unit: { check: filledText, ifMissing: 'mg' },
+  note: { check: text, ifMissing: '' },
   fromSchedule: {
     check: nullable(object({
       scheduleId: { check: filledText },

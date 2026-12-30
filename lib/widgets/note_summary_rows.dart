@@ -144,23 +144,32 @@ class const MedicationSummaryRow({
                 builder: (_) => DrugTrendsScreen(drugName: dose.name),
               ),
             ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Flexible(
-            child: SizedBox(
-              width: badgeAlignedTitleWidth,
-              child: Text(_title, style: _titleStyle),
-            ),
-          ),
-          if (dose.dosage > 0) ...[
-            ELayout.hSpace.md,
-            _inBadgeColumn(
-              StatusTintChip(
-                text: dose.displayDosage,
-                color: EColors.accentGlow,
-                isCompact: true,
+          Row(
+            children: [
+              Flexible(
+                child: SizedBox(
+                  width: badgeAlignedTitleWidth,
+                  child: Text(_title, style: _titleStyle),
+                ),
               ),
-            ),
+              if (dose.dosage > 0) ...[
+                ELayout.hSpace.md,
+                _inBadgeColumn(
+                  StatusTintChip(
+                    text: dose.displayDosage,
+                    color: EColors.accentGlow,
+                    isCompact: true,
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (dose.note.isNotEmpty) ...[
+            ELayout.vSpace.xs,
+            Text(dose.note, style: EText.body.small.secondary),
           ],
         ],
       ),

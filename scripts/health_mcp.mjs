@@ -27,7 +27,7 @@ const since = text('Date or time, inclusive, e.g. 2026-12-01.');
 const until = text('Date or time, inclusive; a date covers that whole day.');
 
 const recordShapes = [
-  'health_notes {date_time, symptoms_list: [{major_component: the symptom, minor_component: its subsymptom, severity_level 1-10, additional_notes, condition_id}], drug_doses: [{name, dosage, unit, fromSchedule}], applied_tools: [{tool_id, tool_name, note}], notes}',
+  'health_notes {date_time, symptoms_list: [{major_component: the symptom, minor_component: its subsymptom, severity_level 1-10, additional_notes, condition_id}], drug_doses: [{name, dosage, unit, note, fromSchedule}], applied_tools: [{tool_id, tool_name, note}], notes}',
   'check_ins {metric_name, rating 1-10, date_time}',
   'check_in_metrics {name, type: lowerIsBetter|middleIsBest|higherIsBetter, color_value, icon_code_point, sort_order}',
   'conditions {name, start_date, end_date, condition_status: active|resolved, color_value, icon_code_point, notes}',

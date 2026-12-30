@@ -11,11 +11,13 @@ class DrugDoseControllers(DrugDose dose) {
     text: dose.dosage == 0 ? '' : dose.dosage.wholeNumberOrTrimmedDecimal,
   );
   final TextEditingController unit = TextEditingController(text: dose.unit);
+  final TextEditingController note = TextEditingController(text: dose.note);
 
   void dispose() {
     name.dispose();
     dosage.dispose();
     unit.dispose();
+    note.dispose();
   }
 }
 

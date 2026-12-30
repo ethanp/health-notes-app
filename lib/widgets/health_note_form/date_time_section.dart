@@ -9,54 +9,51 @@ class const DateTimeSection({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    if (isEditable) return _editableLayout(context);
-    return _readOnlyLayout();
-  }
-
-  Widget _editableLayout(BuildContext context) {
     return EPanel(
       title: 'Date & time',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.calendar_today),
-                  title: Text(
-                    DateFormat('EEEE, MMMM d, yyyy').format(selectedDateTime),
-                  ),
-                  subtitle: Text(DateFormat('h:mm a').format(selectedDateTime)),
-                  onTap: () => _pickDateTime(context),
-                ),
-              ),
-              _timeShiftButtons(),
-            ],
-          ),
-        ],
-      ),
+      child: isEditable ? _editableLayout(context) : _dateAndTime(),
     );
   }
 
-  Widget _timeShiftButtons() {
+  Widget _editableLayout(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _timeShiftButton('+1hr', const Duration(hours: 1)),
-            _timeShiftButton('+15min', const Duration(minutes: 15)),
-          ],
+        InkWell(
+          onTap: () => _pickDateTime(context),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: ELayout.spaceXs),
+            child: _dateAndTime(),
+          ),
         ),
+        ELayout.vSpace.sm,
         Row(
-          mainAxisSize: MainAxisSize.min,
+          spacing: ELayout.spaceSm,
           children: [
             _timeShiftButton('-1hr', const Duration(hours: -1)),
             _timeShiftButton('-15min', const Duration(minutes: -15)),
+            _timeShiftButton('+15min', const Duration(minutes: 15)),
+            _timeShiftButton('+1hr', const Duration(hours: 1)),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _dateAndTime() {
+    return Row(
+      children: [
+        const Icon(Icons.calendar_today, size: 18, color: EColors.accentGlow),
+        ELayout.hSpace.md,
+        Expanded(
+          child: Text(
+            DateFormat('EEE, MMM d, yyyy').format(selectedDateTime),
+            style: EText.body.large.primary,
+          ),
+        ),
+        ELayout.hSpace.md,
+        Text(
+          DateFormat('h:mm a').format(selectedDateTime),
+          style: EText.body.large.primary,
         ),
       ],
     );
@@ -65,19 +62,20 @@ class const DateTimeSection({
   /// Disabled when the shift would land after now: a note can't be in the future.
   Widget _timeShiftButton(String label, Duration shift) {
     final DateTime shiftedDateTime = selectedDateTime.add(shift);
-    return SizedBox(
-      width: 64,
-      child: TextButton(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+    return Expanded(
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: EColors.accentGlow,
+          padding: EdgeInsets.zero,
           minimumSize: const Size(0, 30),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.compact,
+          shape: RoundedRectangleBorder(borderRadius: ELayout.borderRadiusSm),
+          side: const BorderSide(color: EColors.border),
         ),
         onPressed: shiftedDateTime.isAfter(DateTime.now())
             ? null
             : () => onDateTimeChanged(shiftedDateTime),
-        child: Text(label),
+        child: Text(label, maxLines: 1),
       ),
     );
   }
@@ -102,26 +100,6 @@ class const DateTimeSection({
         pickedDate.day,
         pickedTime.hour,
         pickedTime.minute,
-      ),
-    );
-  }
-
-  Widget _readOnlyLayout() {
-    return ECard(
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              DateFormat('EEEE, MMMM d, yyyy').format(selectedDateTime),
-              style: EText.body.large.primary,
-            ),
-          ),
-          ELayout.hSpace.lg,
-          Text(
-            DateFormat('h:mm a').format(selectedDateTime),
-            style: EText.body.medium.tertiary,
-          ),
-        ],
       ),
     );
   }
