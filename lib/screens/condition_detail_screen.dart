@@ -219,29 +219,13 @@ class _ConditionDetailScreenState()
               ),
               onTap: () async {
                 Navigator.of(sheetContext).pop();
-                final confirmed = await showDialog<bool>(
-                  context: context,
-                  builder: (dialogContext) => AlertDialog(
-                    title: const Text('Delete Condition'),
-                    content: const Text(
-                      'Are you sure you want to delete this condition and all its entries? This cannot be undone.',
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.of(dialogContext).pop(false),
-                        child: const Text('Cancel'),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.of(dialogContext).pop(true),
-                        child: Text(
-                          'Delete',
-                          style: TextStyle(color: EColors.danger),
-                        ),
-                      ),
-                    ],
-                  ),
+                final confirmed = await context.confirm(
+                  title: 'Delete Condition',
+                  message: 'Are you sure you want to delete this condition and all its entries? This cannot be undone.',
+                  actionLabel: 'Delete',
+                  isDestructive: true,
                 );
-                if (confirmed == true) {
+                if (confirmed) {
                   await ref
                       .read(conditionsProvider.notifier)
                       .deleteCondition(widget.conditionId);

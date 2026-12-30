@@ -116,40 +116,17 @@ class const AppAlertDialogAction({
 });
 
 class AppAlertDialogs() {
-  static AppAlertDialog confirmDestructive({
-    required String title,
-    required String content,
-    String confirmText = 'Confirm',
-    String cancelText = 'Cancel',
-    bool isDestructive = true,
-  }) {
-    return AppAlertDialog(
-      title: title,
-      content: content,
-      showCancelButton: true,
-      cancelText: cancelText,
-      actions: [
-        AppAlertDialogAction(text: confirmText, isDestructive: isDestructive),
-      ],
-    );
-  }
-
   /// Asks whether to delete [note]; true only when the user confirms.
   static Future<bool> confirmDeletingNote(
     BuildContext context,
     HealthNote note,
-  ) async {
-    return await showDialog<bool>(
-          context: context,
-          builder: (_) => confirmDestructive(
-            title: 'Delete Note',
-            content:
-                'Are you sure you want to delete this note from ${DateFormat('M/d/yyyy').format(note.dateTime)}?',
-            confirmText: 'Delete',
-          ),
-        ) ??
-        false;
-  }
+  ) => context.confirm(
+    title: 'Delete Note',
+    message:
+        'Are you sure you want to delete this note from ${DateFormat('M/d/yyyy').format(note.dateTime)}?',
+    actionLabel: 'Delete',
+    isDestructive: true,
+  );
 
   static AppAlertDialog error({
     required String title,

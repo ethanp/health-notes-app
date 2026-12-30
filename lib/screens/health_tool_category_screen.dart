@@ -193,19 +193,14 @@ class _HealthToolCategoryScreenState()
     );
   }
 
-  void _showDeleteConfirmation(HealthTool tool) {
-    showDialog(
-      context: context,
-      builder: (context) => AppAlertDialogs.confirmDestructive(
-        title: 'Delete Tool',
-        content: 'Are you sure you want to delete "${tool.name}"?',
-        confirmText: 'Delete',
-      ),
-    ).then((confirmed) {
-      if (confirmed == true) {
-        _deleteTool(tool);
-      }
-    });
+  Future<void> _showDeleteConfirmation(HealthTool tool) async {
+    final bool confirmed = await context.confirm(
+      title: 'Delete Tool',
+      message: 'Are you sure you want to delete "${tool.name}"?',
+      actionLabel: 'Delete',
+      isDestructive: true,
+    );
+    if (confirmed && mounted) await _deleteTool(tool);
   }
 
   Future<void> _deleteTool(HealthTool tool) async {

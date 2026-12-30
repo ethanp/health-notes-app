@@ -7,7 +7,6 @@ import 'package:health/providers/check_in_metrics_provider.dart';
 import 'package:health/providers/sync_provider.dart';
 import 'package:health/screens/metric_edit_screen.dart';
 import 'package:health/ui/check_in_metric_appearance.dart';
-import 'package:health/widgets/app_dialogs.dart';
 import 'package:health/widgets/health_notes_page.dart';
 
 class const MetricsManagementScreen() extends ConsumerStatefulWidget {
@@ -188,23 +187,18 @@ class _MetricsManagementScreenState()
     );
   }
 
-  void _showDeleteMetricDialog(BuildContext context, CheckInMetric metric) {
-    showDialog(
-      context: context,
-      builder: (context) => AppAlertDialogs.confirmDestructive(
-        title: 'Delete Metric',
-        content:
-            'Are you sure you want to delete "${metric.name}"? This action cannot be undone.',
-        confirmText: 'Delete',
-        cancelText: 'Cancel',
-        isDestructive: true,
-      ),
-    ).then((result) async {
-      if (result == true) {
-        await ref
-            .read(checkInMetricsProvider.notifier)
-            .deleteCheckInMetric(metric.id);
-      }
-    });
+  Future<void> _showDeleteMetricDialog(
+    BuildContext context,
+    CheckInMetric metric,
+  ) async {
+    final metricsNotifier = ref.read(checkInMetricsProvider.notifier);
+    final bool confirmed = await context.confirm(
+      title: 'Delete Metric',
+      message:
+          'Are you sure you want to delete "${metric.name}"? This action cannot be undone.',
+      actionLabel: 'Delete',
+      isDestructive: true,
+    );
+    if (confirmed) await metricsNotifier.deleteCheckInMetric(metric.id);
   }
 }
