@@ -93,13 +93,8 @@ class ConditionsDao(final SqliteConnection _localDatabase) {
     );
   }
 
-  Future<void> deleteCondition(String id) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? WHERE id = ?',
-      [now, id],
-    );
-  }
+  Future<void> deleteCondition(String id) =>
+      _localDatabase.softDelete(_tableName, id);
 
   static Condition _mapToCondition(Map<String, dynamic> conditionRow) {
     return Condition(

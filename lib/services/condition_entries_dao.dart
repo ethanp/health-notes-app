@@ -73,31 +73,14 @@ class ConditionEntriesDao(final SqliteConnection _localDatabase) {
     );
   }
 
-  Future<void> deleteEntry(String id) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? WHERE id = ?',
-      [now, id],
-    );
-  }
+  Future<void> deleteEntry(String id) =>
+      _localDatabase.softDelete(_tableName, id);
 
-  Future<void> deleteEntriesForCondition(String conditionId) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? '
-      'WHERE condition_id = ?',
-      [now, conditionId],
-    );
-  }
+  Future<void> deleteEntriesForCondition(String conditionId) => _localDatabase
+      .softDeleteWhere(_tableName, 'condition_id = ?', [conditionId]);
 
-  Future<void> deleteEntriesForCheckIn(String checkInId) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? '
-      'WHERE linked_check_in_id = ?',
-      [now, checkInId],
-    );
-  }
+  Future<void> deleteEntriesForCheckIn(String checkInId) => _localDatabase
+      .softDeleteWhere(_tableName, 'linked_check_in_id = ?', [checkInId]);
 
   static ConditionEntry _mapToConditionEntry(Map<String, dynamic> entryRow) {
     return ConditionEntry(

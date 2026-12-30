@@ -53,22 +53,16 @@ class CheckInsDao(final SqliteConnection _localDatabase) {
     );
   }
 
-  Future<void> deleteCheckIn(String id) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? WHERE id = ?',
-      [now, id],
-    );
-  }
+  Future<void> deleteCheckIn(String id) =>
+      _localDatabase.softDelete(_tableName, id);
 
   Future<void> deleteCheckInGroup(List<String> ids) async {
     if (ids.isEmpty) return;
-    final now = DateTime.now().toIso8601String();
     final placeholders = List.filled(ids.length, '?').join(',');
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? '
-      'WHERE id IN ($placeholders)',
-      [now, ...ids],
+    await _localDatabase.softDeleteWhere(
+      _tableName,
+      'id IN ($placeholders)',
+      ids,
     );
   }
 

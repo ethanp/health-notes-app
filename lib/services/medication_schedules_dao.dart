@@ -67,13 +67,8 @@ class MedicationSchedulesDao(final SqliteConnection _localDatabase) {
     );
   }
 
-  Future<void> deleteSchedule(String id) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? WHERE id = ?',
-      [now, id],
-    );
-  }
+  Future<void> deleteSchedule(String id) =>
+      _localDatabase.softDelete(_tableName, id);
 
   static Map<String, Object?> _rowFromSchedule(
     MedicationSchedule schedule, {

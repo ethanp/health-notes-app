@@ -58,13 +58,8 @@ class CheckInMetricsDao(final SqliteConnection _localDatabase) {
   }
 
   /// Soft-delete so existing check-ins can still show the metric name.
-  Future<void> deleteCheckInMetric(String id) async {
-    final now = DateTime.now().toIso8601String();
-    await _localDatabase.execute(
-      'UPDATE $_tableName SET is_deleted = 1, updated_at = ? WHERE id = ?',
-      [now, id],
-    );
-  }
+  Future<void> deleteCheckInMetric(String id) =>
+      _localDatabase.softDelete(_tableName, id);
 
   Future<void> updateSortOrder(List<CheckInMetric> metrics) async {
     final now = DateTime.now().toIso8601String();
