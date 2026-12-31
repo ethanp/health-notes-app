@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'package:ethan_sync/ethan_sync.dart';
@@ -31,7 +32,7 @@ class HealthNotesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> insertNote(HealthNote note, String userId) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.upsert(_tableName, {
       'id': note.id,
       'user_id': userId,
@@ -43,7 +44,7 @@ class HealthNotesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateNote(HealthNote note) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET date_time = ?, symptoms_list = ?, drug_doses = ?, '
       'applied_tools = ?, notes = ?, updated_at = ? WHERE id = ?',

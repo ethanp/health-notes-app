@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/health_tool.dart';
@@ -29,7 +30,7 @@ class HealthToolsDao(final SqliteConnection _localDatabase) {
       'sort_order': category.sortOrder,
       'is_active': category.isActive ? 1 : 0,
       'created_at': category.createdAt.toIso8601String(),
-      'updated_at': DateTime.now().toIso8601String(),
+      'updated_at': clock.now().toIso8601String(),
     });
   }
 
@@ -53,7 +54,7 @@ class HealthToolsDao(final SqliteConnection _localDatabase) {
       'sort_order': tool.sortOrder,
       'is_active': tool.isActive ? 1 : 0,
       'created_at': tool.createdAt.toIso8601String(),
-      'updated_at': DateTime.now().toIso8601String(),
+      'updated_at': clock.now().toIso8601String(),
     });
   }
 

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
@@ -351,7 +352,7 @@ class _TrendsScreenState() extends ConsumerState<TrendsScreen> {
   }
 
   Map<String, int> _majorSymptomCountsInPast30Days(List<HealthNote> notes) {
-    final thirtyDaysAgo = DateTime.now().shiftedByDays(-30);
+    final thirtyDaysAgo = clock.now().shiftedByDays(-30);
 
     return CaseInsensitiveAggregator.countByCaseInsensitiveDisplay(
       notes

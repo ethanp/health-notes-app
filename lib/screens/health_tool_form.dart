@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -258,8 +259,8 @@ class _HealthToolFormState() extends ConsumerState<HealthToolForm> {
       name: _nameController.text.trim(),
       description: _descriptionController.text.trim(),
       categoryId: _selectedCategoryId,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: clock.now(),
+      updatedAt: clock.now(),
     );
   }
 }

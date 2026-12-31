@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -36,7 +37,7 @@ abstract class Condition with _$Condition {
 
   int get durationDays => endDate != null
       ? endDate!.difference(startDate).inDays + 1
-      : DateTime.now().difference(startDate).inDays + 1;
+      : clock.now().difference(startDate).inDays + 1;
 
   bool get isActive => status == ConditionStatus.active;
   bool get isResolved => status == ConditionStatus.resolved;

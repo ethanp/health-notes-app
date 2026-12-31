@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 
 /// Date range filter options for trends data
@@ -15,7 +16,7 @@ enum DateRangeFilter({
   DateTime? getCutoffDate() {
     final days = lookbackDays;
     if (days == null) return null;
-    return DateTime.now().shiftedByDays(-days);
+    return clock.now().shiftedByDays(-days);
   }
 
   /// Whether [date] is within this date range.

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'health_tool.freezed.dart';
@@ -31,7 +32,7 @@ abstract class HealthTool with _$HealthTool {
       'category_id': categoryId,
       'sort_order': sortOrder,
       'is_active': isActive,
-      'updated_at': DateTime.now().toIso8601String(),
+      'updated_at': clock.now().toIso8601String(),
     };
   }
 }

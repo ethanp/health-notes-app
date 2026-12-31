@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/models/check_in.dart';
 import 'package:health/models/condition_entry.dart';
@@ -62,7 +63,7 @@ class const CheckInSaveCoordinator({required final WidgetRef ref}) {
           metricName: entry.key,
           rating: entry.value,
           dateTime: dateTime,
-          createdAt: DateTime.now(),
+          createdAt: clock.now(),
         ),
       );
     }

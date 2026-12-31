@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:health/app_identity.dart';
 import 'package:health/models/condition.dart';
@@ -52,7 +53,7 @@ class ConditionsNotifier() extends _$ConditionsNotifier {
     String notes = '',
   }) async {
     final conditionsDao = await ref.read(conditionsDaoProvider.future);
-    final now = DateTime.now();
+    final now = clock.now();
     final newCondition = Condition(
       id: DataUtils.uuid.v4(),
       userId: AppIdentity.localUserId,
@@ -76,7 +77,7 @@ class ConditionsNotifier() extends _$ConditionsNotifier {
 
   Future<void> resolveCondition(String id, {DateTime? endDate}) async {
     final conditionsDao = await ref.read(conditionsDaoProvider.future);
-    await conditionsDao.resolveCondition(id, endDate ?? DateTime.now());
+    await conditionsDao.resolveCondition(id, endDate ?? clock.now());
   }
 
   Future<void> deleteCondition(String id) async {
@@ -113,7 +114,7 @@ class ConditionEntriesNotifier() extends _$ConditionEntriesNotifier {
     required String linkedCheckInId,
   }) async {
     final entriesDao = await ref.read(conditionEntriesDaoProvider.future);
-    final now = DateTime.now();
+    final now = clock.now();
     final newEntry = ConditionEntry(
       id: DataUtils.uuid.v4(),
       conditionId: conditionId,

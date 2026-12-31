@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ class _CheckInFormState() extends ConsumerState<CheckInForm> {
   @override
   void initState() {
     super.initState();
-    _selectedDateTime = widget.checkIn?.dateTime ?? DateTime.now();
+    _selectedDateTime = widget.checkIn?.dateTime ?? clock.now();
 
     if (widget.checkIn != null) {
       _selectedMetrics[widget.checkIn!.metricName] = widget.checkIn!.rating;

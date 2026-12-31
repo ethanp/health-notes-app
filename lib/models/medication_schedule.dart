@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:health/models/drug_dose.dart';
@@ -177,17 +178,17 @@ abstract class MedicationSchedule with _$MedicationSchedule {
     return true;
   }
 
-  bool get isUpcoming => isUpcomingOn(DateTime.now());
+  bool get isUpcoming => isUpcomingOn(clock.now());
 
   bool isListedAsActiveOn(DateTime day) => covers(day) || isUpcomingOn(day);
 
-  bool get isListedAsActive => isListedAsActiveOn(DateTime.now());
+  bool get isListedAsActive => isListedAsActiveOn(clock.now());
 
   bool get hasEnded => !isListedAsActive;
 
   String get listCaption {
     if (isUpcoming) return 'Starts ${startDay.monthDayCaption}';
-    final progress = progressOn(DateTime.now());
+    final progress = progressOn(clock.now());
     if (progress != null) return progress.caption;
     return _endedCaption;
   }

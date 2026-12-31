@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:health/models/user_profile.dart';
@@ -26,7 +27,7 @@ class UserProfileDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateProfile(UserProfile profile) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET email = ?, full_name = ?, avatar_url = ?, '
       'updated_at = ? WHERE id = ?',

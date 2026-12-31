@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -123,7 +124,7 @@ class const MedicationScheduleDetailScreen({required final String scheduleId})
     ScheduleStep step,
     _StepDateRange range,
   ) {
-    final today = DateTime.now();
+    final today = clock.now();
     final isCurrent = schedule.stepOn(today)?.id == step.id;
     final isPast =
         range.end != null &&

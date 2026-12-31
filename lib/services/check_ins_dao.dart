@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/check_in.dart';
@@ -25,7 +26,7 @@ class CheckInsDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> insertCheckIn(CheckIn checkIn, String userId) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.upsert(_tableName, {
       'id': checkIn.id,
       'user_id': userId,
@@ -39,7 +40,7 @@ class CheckInsDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateCheckIn(CheckIn checkIn) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET metric_name = ?, rating = ?, date_time = ?, '
       'updated_at = ? WHERE id = ?',

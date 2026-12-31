@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +52,7 @@ class _MedicationScheduleFormState()
     );
     _unitController = TextEditingController(text: editedSchedule?.unit ?? 'mg');
     _notesController = TextEditingController(text: editedSchedule?.notes ?? '');
-    _startDate = editedSchedule?.startDate ?? DateTime.now().startOfDay;
+    _startDate = editedSchedule?.startDate ?? clock.now().startOfDay;
     _steps = editedSchedule == null
         ? []
         : editedSchedule.steps.map(ScheduleStepDraft.fromStep).toList();
@@ -324,7 +325,7 @@ class _MedicationScheduleFormState()
     if (!_canSave) return;
     setState(() => _isSaving = true);
     try {
-      final now = DateTime.now();
+      final now = clock.now();
       final editedSchedule = widget.existing;
       final schedule = _draftSchedule(
         id: editedSchedule?.id ?? DataUtils.uuid.v4(),

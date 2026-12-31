@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:health/app_identity.dart';
 import 'package:health/models/check_in.dart';
@@ -23,7 +24,7 @@ class CheckInsNotifier() extends _$CheckInsNotifier {
       metricName: checkIn.metricName,
       rating: checkIn.rating,
       dateTime: checkIn.dateTime,
-      createdAt: DateTime.now(),
+      createdAt: clock.now(),
     );
     await checkInsDao.insertCheckIn(newCheckIn, AppIdentity.localUserId);
   }

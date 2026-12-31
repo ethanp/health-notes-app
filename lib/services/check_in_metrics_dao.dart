@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/check_in_metric.dart';
@@ -41,7 +42,7 @@ class CheckInMetricsDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateCheckInMetric(CheckInMetric metric) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET name = ?, type = ?, color_value = ?, '
       'icon_code_point = ?, sort_order = ?, updated_at = ? WHERE id = ?',
@@ -62,7 +63,7 @@ class CheckInMetricsDao(final SqliteConnection _localDatabase) {
       _localDatabase.softDelete(_tableName, id);
 
   Future<void> updateSortOrder(List<CheckInMetric> metrics) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     for (final metric in metrics) {
       await _localDatabase.execute(
         'UPDATE $_tableName SET sort_order = ?, updated_at = ? WHERE id = ?',

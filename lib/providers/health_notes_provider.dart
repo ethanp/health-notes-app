@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:health/app_identity.dart';
 import 'package:health/models/applied_tool.dart';
@@ -48,7 +49,7 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
       drugDoses: drugDoses,
       appliedTools: appliedTools,
       notes: notes,
-      createdAt: DateTime.now(),
+      createdAt: clock.now(),
     );
     await notesDao.insertNote(note, AppIdentity.localUserId);
   }

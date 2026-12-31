@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'package:ethan_sync/ethan_sync.dart';
@@ -32,7 +33,7 @@ class MedicationSchedulesDao(final SqliteConnection _localDatabase) {
     MedicationSchedule schedule,
     String userId,
   ) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.upsert(_tableName, {
       ..._rowFromSchedule(schedule, userId: userId),
       'created_at': schedule.createdAt.toIso8601String(),
@@ -42,7 +43,7 @@ class MedicationSchedulesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateSchedule(MedicationSchedule schedule) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET medication_name = ?, unit = ?, start_date = ?, '
       'end_date = ?, steps = ?, notes = ?, updated_at = ? WHERE id = ?',
@@ -60,7 +61,7 @@ class MedicationSchedulesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> stopSchedule(String id, DateTime endDate) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET end_date = ?, updated_at = ? WHERE id = ?',
       [endDate.toIso8601String(), now, id],

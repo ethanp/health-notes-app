@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health/models/condition_entry.dart';
@@ -222,7 +223,7 @@ class _ConditionEntryEditModalState() extends State<ConditionEntryEditModal> {
         severity: severity,
         phase: phase,
         notes: notesController.text.trim(),
-        updatedAt: DateTime.now(),
+        updatedAt: clock.now(),
       );
       await widget.onSave(updatedEntry);
     } catch (e) {

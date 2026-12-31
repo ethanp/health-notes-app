@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/app_identity.dart';
@@ -43,7 +44,7 @@ class MedicationSchedulesNotifier() extends _$MedicationSchedulesNotifier {
     final schedulesDao = await ref.read(medicationSchedulesDaoProvider.future);
     final lastCoveredDay =
         endDate?.startOfDay ??
-        MedicationSchedule.lastCoveredDayWhenStoppedOn(DateTime.now());
+        MedicationSchedule.lastCoveredDayWhenStoppedOn(clock.now());
     await schedulesDao.stopSchedule(id, lastCoveredDay);
   }
 

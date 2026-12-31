@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,7 +130,7 @@ class const HealthNotesMonthStack({
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
+    final now = clock.now();
     final showCharts =
         ActivityChartMode.showChartsOf(context) && quantityOn != null;
     return ECard(

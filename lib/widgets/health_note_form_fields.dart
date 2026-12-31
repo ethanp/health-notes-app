@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,7 +118,7 @@ class HealthNoteFormFieldsState() extends ConsumerState<HealthNoteFormFields> {
       _appliedTools = List.from(note.appliedTools);
     } else {
       _notesController = TextEditingController();
-      _selectedDateTime = DateTime.now();
+      _selectedDateTime = clock.now();
       _drugDoses = <DrugDose>[];
       _symptoms = <Symptom>[];
       _appliedTools = <AppliedTool>[];

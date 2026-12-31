@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:health/models/drug_name.dart';
@@ -169,9 +170,9 @@ class _FilterModalState() extends State<FilterModal> {
           ),
           ELayout.vSpace.lg,
           CalendarDatePicker(
-            initialDate: _tempSelectedDate ?? DateTime.now(),
-            firstDate: DateTime(DateTime.now().year - 5),
-            lastDate: DateTime(DateTime.now().year + 5),
+            initialDate: _tempSelectedDate ?? clock.now(),
+            firstDate: DateTime(clock.now().year - 5),
+            lastDate: DateTime(clock.now().year + 5),
             onDateChanged: (date) => setState(() => _tempSelectedDate = date),
           ),
         ],

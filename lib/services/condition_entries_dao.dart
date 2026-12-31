@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/condition_entry.dart';
@@ -49,7 +50,7 @@ class ConditionEntriesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> insertEntry(ConditionEntry entry) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.upsert(_tableName, {
       'id': entry.id,
       'condition_id': entry.conditionId,
@@ -65,7 +66,7 @@ class ConditionEntriesDao(final SqliteConnection _localDatabase) {
   }
 
   Future<void> updateEntry(ConditionEntry entry) async {
-    final now = DateTime.now().toIso8601String();
+    final now = clock.now().toIso8601String();
     await _localDatabase.execute(
       'UPDATE $_tableName SET severity = ?, phase = ?, notes = ?, '
       'updated_at = ? WHERE id = ?',

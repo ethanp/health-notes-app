@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -295,8 +296,8 @@ class _HealthToolCategoryFormState()
       description: _descriptionController.text.trim(),
       iconName: _selectedIcon,
       colorHex: _selectedColor,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: clock.now(),
+      updatedAt: clock.now(),
     );
   }
 }

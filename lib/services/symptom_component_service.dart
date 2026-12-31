@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:health/models/health_note.dart';
 import 'package:health/models/pinned_symptom_components.dart';
@@ -12,7 +13,7 @@ class SymptomComponentService() {
     List<HealthNote> notes,
     PinnedSymptomComponents pinned,
   ) {
-    final now = DateTime.now();
+    final now = clock.now();
     final recentCutoff = now.shiftedByDays(-_recentDays);
 
     final majorCounts = <String, int>{};

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:health/app_identity.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
@@ -424,7 +425,7 @@ class _HealthNotesHomePageState()
   }
 
   String _todayYesterdayOrWeekdayDate(DateTime date) {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = now.startOfDay;
     final yesterday = today.shiftedByDays(-1);
     final groupDate = date.startOfDay;

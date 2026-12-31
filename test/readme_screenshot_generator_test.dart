@@ -1,5 +1,6 @@
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
+import 'package:ethan_ui/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +20,7 @@ void main() {
     await ETheme.loadAssetsForWidgetTests();
   });
 
-  testWidgets('writes notes list for README', (tester) async {
+  testWidgetsAtScreenshotMoment('writes notes list for README', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.binding.setSurfaceSize(_phoneSize);
@@ -61,7 +62,7 @@ class _OverviewNotes() extends HealthNotesNotifier {
   Future<List<HealthNote>> build() async => [
     HealthNote(
       id: 'note-today',
-      dateTime: DateTime(2026, 9, 12, 8, 15),
+      dateTime: DateTime(2026, 3, 18, 8, 15),
       symptomsList: const [
         Symptom(
           majorComponent: 'Headache',
@@ -74,11 +75,11 @@ class _OverviewNotes() extends HealthNotesNotifier {
         DrugDose(name: DrugName('Magnesium'), dosage: 200, unit: 'mg'),
       ],
       notes: 'Slept 6 hours. Better after water.',
-      createdAt: DateTime(2026, 9, 12, 8, 16),
+      createdAt: DateTime(2026, 3, 18, 8, 16),
     ),
     HealthNote(
       id: 'note-yesterday',
-      dateTime: DateTime(2026, 9, 11, 21, 40),
+      dateTime: DateTime(2026, 3, 17, 21, 40),
       symptomsList: const [
         Symptom(majorComponent: 'Sore throat', severityLevel: 2),
       ],
@@ -86,17 +87,17 @@ class _OverviewNotes() extends HealthNotesNotifier {
         DrugDose(name: DrugName('Vitamin D'), dosage: 2000, unit: 'IU'),
       ],
       notes: '',
-      createdAt: DateTime(2026, 9, 11, 21, 41),
+      createdAt: DateTime(2026, 3, 17, 21, 41),
     ),
     HealthNote(
       id: 'note-earlier',
-      dateTime: DateTime(2026, 9, 8, 7, 5),
+      dateTime: DateTime(2026, 3, 14, 7, 5),
       symptomsList: const [
         Symptom(majorComponent: 'Fatigue', severityLevel: 4),
       ],
       drugDoses: const [],
       notes: 'Long walk in the afternoon helped.',
-      createdAt: DateTime(2026, 9, 8, 7, 6),
+      createdAt: DateTime(2026, 3, 14, 7, 6),
     ),
   ];
 }

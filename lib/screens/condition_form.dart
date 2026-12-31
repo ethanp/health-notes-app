@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,7 +50,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
     notesController = TextEditingController(
       text: widget.condition?.notes ?? '',
     );
-    startDate = widget.condition?.startDate ?? DateTime.now();
+    startDate = widget.condition?.startDate ?? clock.now();
     selectedColorValue =
         widget.condition?.colorValue ??
         ColorPickerGrid.defaultColors.first.toARGB32();
@@ -249,7 +250,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
       context: context,
       initialDate: startDate,
       firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
+      lastDate: clock.now(),
     );
     if (picked == null) return;
     setState(() => startDate = picked);
@@ -307,7 +308,7 @@ class _ConditionFormState() extends ConsumerState<ConditionForm> {
           colorValue: selectedColorValue,
           iconCodePoint: selectedIconCodePoint,
           notes: notesController.text.trim(),
-          updatedAt: DateTime.now(),
+          updatedAt: clock.now(),
         );
         await ref.read(conditionsProvider.notifier).updateCondition(updated);
       } else {

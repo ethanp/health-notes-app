@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'check_in_metric.freezed.dart';
@@ -38,15 +39,15 @@ abstract class CheckInMetric with _$CheckInMetric {
       colorValue: colorValue,
       iconCodePoint: iconCodePoint,
       sortOrder: sortOrder ?? 0,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: clock.now(),
+      updatedAt: clock.now(),
     );
   }
 
   bool get isValid => name.isNotEmpty && name.trim().isNotEmpty;
 
   CheckInMetric withUpdatedTimestamp() {
-    return copyWith(updatedAt: DateTime.now());
+    return copyWith(updatedAt: clock.now());
   }
 }
 

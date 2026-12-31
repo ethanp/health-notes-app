@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -72,7 +73,7 @@ class const DateTimeSection({
           shape: RoundedRectangleBorder(borderRadius: ELayout.borderRadiusSm),
           side: const BorderSide(color: EColors.border),
         ),
-        onPressed: shiftedDateTime.isAfter(DateTime.now())
+        onPressed: shiftedDateTime.isAfter(clock.now())
             ? null
             : () => onDateTimeChanged(shiftedDateTime),
         child: Text(label, maxLines: 1),
@@ -85,7 +86,7 @@ class const DateTimeSection({
       context: context,
       initialDate: selectedDateTime,
       firstDate: DateTime(2000),
-      lastDate: DateTime.now().add(const Duration(days: 1)),
+      lastDate: clock.now().add(const Duration(days: 1)),
     );
     if (pickedDate == null || !context.mounted) return;
     final pickedTime = await showTimePicker(
