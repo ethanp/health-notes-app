@@ -48,7 +48,7 @@ void main() {
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
-  });
+  }, tags: 'smoke');
 }
 
 class _AMonthOfNotes() extends HealthNotesNotifier {
