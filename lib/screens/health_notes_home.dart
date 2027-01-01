@@ -1,7 +1,11 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quick_actions/quick_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:health/bothering/bothering_answer.dart';
 import 'package:health/providers/sync_provider.dart';
 import 'package:health/screens/add_health_note_screen.dart';
 import 'package:health/screens/health_notes_home_page.dart';
@@ -35,17 +39,38 @@ class const HealthNotesHome() extends ConsumerStatefulWidget {
 class _HealthNotesHomeState() extends ConsumerState<HealthNotesHome> {
   static const _addNoteQuickActionType = 'add_note';
 
+  /// The address another app opens to ask "Anything bothering you?".
+  static final _botheringLink = Uri.parse('healthnotes://bothering');
+
   late final SyncNotifier _syncNotifier;
+  late final StreamSubscription<Uri> _openedLinks;
+  final _showNotesTab = ValueNotifier<int>(0);
 
   @override
   void initState() {
     super.initState();
     _syncNotifier = ref.read(syncProvider.notifier);
     _registerAddNoteQuickAction();
+    // Includes the link that launched the app.
+    _openedLinks = AppLinks().uriLinkStream.listen(_openLink);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncNotifier.forceSyncAllData();
     });
+  }
+
+  @override
+  void dispose() {
+    _openedLinks.cancel();
+    _showNotesTab.dispose();
+    super.dispose();
+  }
+
+  void _openLink(Uri link) {
+    if (link != _botheringLink || !mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    _showNotesTab.value++;
+    ref.read(botheringProvider.notifier).startListening();
   }
 
   /// The "Note" item (plus icon) on the app icon's long-press menu opens the Add
@@ -66,5 +91,6 @@ class _HealthNotesHomeState() extends ConsumerState<HealthNotesHome> {
   }
 
   @override
-  Widget build(BuildContext context) => const EMainTabScreen(tabs: _mainTabs);
+  Widget build(BuildContext context) =>
+      EMainTabScreen(tabs: _mainTabs, returnToFirstTab: _showNotesTab);
 }

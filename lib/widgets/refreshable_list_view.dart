@@ -6,6 +6,9 @@ class const RefreshableListView<T>({
   required final Future<void> Function() onReloadRequested,
   required final List<T> items,
   required final Widget Function(T) itemBuilder,
+
+  /// Scrolls above the first item.
+  final Widget? header,
   final EdgeInsetsGeometry? padding = const EdgeInsets.all(ELayout.spaceLg),
   final ScrollController? controller,
   final bool? primary = true,
@@ -20,7 +23,15 @@ class const RefreshableListView<T>({
         primary: primary,
         physics: physics,
         slivers: [
-          SliverPadding(padding: _pagePadding(context), sliver: sliverList()),
+          SliverPadding(
+            padding: _pagePadding(context),
+            sliver: SliverMainAxisGroup(
+              slivers: [
+                if (header != null) SliverToBoxAdapter(child: header),
+                sliverList(),
+              ],
+            ),
+          ),
         ],
       ),
     );

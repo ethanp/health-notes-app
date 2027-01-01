@@ -34,7 +34,8 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
     return notesDao.getAllNotes(AppIdentity.localUserId);
   }
 
-  Future<void> addNote({
+  /// Returns the new note's id.
+  Future<String> addNote({
     required DateTime dateTime,
     required List<Symptom> symptomsList,
     required List<DrugDose> drugDoses,
@@ -52,6 +53,7 @@ class HealthNotesNotifier() extends _$HealthNotesNotifier {
       createdAt: clock.now(),
     );
     await notesDao.insertNote(note, AppIdentity.localUserId);
+    return note.id;
   }
 
   Future<void> deleteNote(String id) async {

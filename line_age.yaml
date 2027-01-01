@@ -21,6 +21,7 @@ user_code:
     - lib/widgets/searchable_stats_table.dart
     - lib/widgets/stats_card.dart
   Symptoms and notes:
+    - lib/bothering
     - lib/**/*symptom*
     - lib/**/*note*
     - lib/**/*component*

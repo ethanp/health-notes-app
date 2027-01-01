@@ -36,6 +36,9 @@ dependencies:
   sqlite3: ^2.7.0
   sqlite3_flutter_libs: ^0.5.41
   material_ui: ^1.11.1
+  speech_to_text: ^7.5.0
+  app_links: ^7.2.2
+  collection: ^1.19.1
 
 dev_dependencies:
   flutter_test:

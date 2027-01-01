@@ -1,4 +1,6 @@
 import 'package:clock/clock.dart';
+import 'package:health/bothering/bothering_answer.dart';
+import 'package:health/bothering/bothering_card.dart';
 import 'package:health/app_identity.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
@@ -76,6 +78,9 @@ class _HealthNotesHomePageState()
     });
   }
 
+  bool get _isFiltering =>
+      _searchQuery.isNotEmpty || _selectedDate != null || _selectedDrug != null;
+
   List<HealthNote> filterNotes(List<HealthNote> notes) {
     return notes.where((note) {
       bool matchesSearch = note.matchesSearch(_searchQuery);
@@ -102,8 +107,20 @@ class _HealthNotesHomePageState()
       ..sort();
   }
 
+  /// Brings the "Anything bothering you?" card into view when something,
+  /// such as a link from another app, starts it listening.
+  void _showBotheringCard() {
+    clearFilters();
+    if (_historyScrollController.hasClients) {
+      _historyScrollController.jumpTo(0);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(botheringProvider.select((answer) => answer.phase), (_, phase) {
+      if (phase == BotheringPhase.listening) _showBotheringCard();
+    });
     final groupedNotesAsync = ref.watch(groupedHealthNotesProvider);
 
     return EScaffoldShell(
@@ -142,11 +159,6 @@ class _HealthNotesHomePageState()
   Widget filteredContent(List<GroupedHealthNotes> groupedNotes) {
     final allNotes = groupedNotes.expand((group) => group.notes).toList();
     final filteredNotes = filterNotes(allNotes);
-    final hasActiveFilters =
-        _searchQuery.isNotEmpty ||
-        _selectedDate != null ||
-        _selectedDrug != null;
-
     return SlideTransition(
       position: Tween<Offset>(
         begin: const Offset(0, 0.1),
@@ -155,10 +167,10 @@ class _HealthNotesHomePageState()
       child: Column(
         children: [
           searchBar(),
-          if (hasActiveFilters) filterChips(allNotes),
+          if (_isFiltering) filterChips(allNotes),
           Expanded(
             child: filteredNotes.isEmpty
-                ? noResultsMessage(hasActiveFilters)
+                ? noResultsMessage(_isFiltering)
                 : groupedTable(groupedNotes, filteredNotes),
           ),
         ],
@@ -228,9 +240,7 @@ class _HealthNotesHomePageState()
               'Drug: ${_selectedDrug!.display}',
               () => setState(() => _selectedDrug = null),
             ),
-          if (_searchQuery.isNotEmpty ||
-              _selectedDate != null ||
-              _selectedDrug != null)
+          if (_isFiltering)
             filterChip('Clear All', clearFilters, isClearAll: true),
         ],
       ),
@@ -278,6 +288,12 @@ class _HealthNotesHomePageState()
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(ELayout.spaceLg),
+              child: BotheringCard(),
+            ),
+          ),
           SliverFillRemaining(
             hasScrollBody: false,
             child: AnimatedWelcomeCard(
@@ -320,6 +336,7 @@ class _HealthNotesHomePageState()
       ),
       scrollController: _historyScrollController,
       child: RefreshableListView<GroupedHealthNotes>(
+        header: _isFiltering ? null : const BotheringCard(),
         controller: _historyScrollController,
         primary: false,
         onReloadRequested: () async {
@@ -359,15 +376,22 @@ class _HealthNotesHomePageState()
   /// Consecutive notes of the same single item share one card; every other
   /// note keeps its own swipe-to-delete card.
   List<Widget> _noteCardsPackingRepeats(List<HealthNote> notes) {
+    final String? savedNoteId = ref.watch(
+      botheringProvider.select((answer) => answer.savedNoteId),
+    );
     final List<Widget> cards = [];
     var index = 0;
     while (index < notes.length) {
-      final String? repeatedIdentity = NoteLineItem.listForOneLine(notes[index])
-          ?.singleOrNull
-          ?.identity;
+      // The note just spoken stays on its own card, under its Undo.
+      final bool isJustSpoken = notes[index].id == savedNoteId;
+      if (isJustSpoken) cards.add(const BotheringSavedBanner());
+      final String? repeatedIdentity = isJustSpoken
+          ? null
+          : NoteLineItem.listForOneLine(notes[index])?.singleOrNull?.identity;
       var runEnd = index + 1;
       while (repeatedIdentity != null &&
           runEnd < notes.length &&
+          notes[runEnd].id != savedNoteId &&
           NoteLineItem.listForOneLine(notes[runEnd])?.singleOrNull?.identity ==
               repeatedIdentity) {
         runEnd++;
