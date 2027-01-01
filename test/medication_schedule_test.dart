@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/models/drug_dose.dart';
@@ -106,7 +107,7 @@ void main() {
 
   group('listCaption', () {
     test('active course includes today dose and month-day range', () {
-      final today = DateTime.now().startOfDay;
+      final today = clock.now().startOfDay;
       final start = today.shiftedByDays(-2);
       final schedule = morningCourse(startDate: start, durationDays: 16);
       final last = start.shiftedByDays(15);
@@ -118,7 +119,7 @@ void main() {
     });
 
     test('open-ended course omits of-N and uses the start day only', () {
-      final today = DateTime.now().startOfDay;
+      final today = clock.now().startOfDay;
       final start = today.shiftedByDays(-5);
       final schedule = MedicationSchedule(
         id: 'open-1',
@@ -149,7 +150,7 @@ void main() {
     });
 
     test('upcoming course names the start day', () {
-      final start = DateTime.now().startOfDay.shiftedByDays(3);
+      final start = clock.now().startOfDay.shiftedByDays(3);
       expect(
         morningCourse(startDate: start, durationDays: 10).listCaption,
         'Starts ${start.monthDayCaption}',
@@ -157,7 +158,7 @@ void main() {
     });
 
     test('ended course keeps day count and date range', () {
-      final today = DateTime.now().startOfDay;
+      final today = clock.now().startOfDay;
       final start = today.shiftedByDays(-20);
       final schedule = morningCourse(startDate: start, durationDays: 10);
       final last = start.shiftedByDays(9);
@@ -258,7 +259,7 @@ void main() {
     });
 
     test('stopping before the start day reads as ended before start', () {
-      final today = DateTime.now().startOfDay;
+      final today = clock.now().startOfDay;
       final schedule = gabapentin().copyWith(
         startDate: today.shiftedByDays(3),
         endDate: MedicationSchedule.lastCoveredDayWhenStoppedOn(today),

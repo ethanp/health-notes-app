@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,22 +33,22 @@ void main() {
           id: '1',
           metricName: 'Energy Level',
           rating: 8,
-          dateTime: DateTime.now().shiftedByDays(-2),
-          createdAt: DateTime.now(),
+          dateTime: clock.now().shiftedByDays(-2),
+          createdAt: clock.now(),
         ),
         CheckIn(
           id: '2',
           metricName: 'Mood',
           rating: 7,
-          dateTime: DateTime.now().shiftedByDays(-1),
-          createdAt: DateTime.now(),
+          dateTime: clock.now().shiftedByDays(-1),
+          createdAt: clock.now(),
         ),
         CheckIn(
           id: '3',
           metricName: 'Energy Level',
           rating: 6,
-          dateTime: DateTime.now(),
-          createdAt: DateTime.now(),
+          dateTime: clock.now(),
+          createdAt: clock.now(),
         ),
       ];
 
@@ -80,15 +81,15 @@ void main() {
           id: '1',
           metricName: 'Pain Level',
           rating: 3,
-          dateTime: DateTime.now().shiftedByDays(-1),
-          createdAt: DateTime.now(),
+          dateTime: clock.now().shiftedByDays(-1),
+          createdAt: clock.now(),
         ),
         CheckIn(
           id: '2',
           metricName: 'Pain Level',
           rating: 5,
-          dateTime: DateTime.now(),
-          createdAt: DateTime.now(),
+          dateTime: clock.now(),
+          createdAt: clock.now(),
         ),
       ];
 
@@ -114,15 +115,15 @@ void main() {
           id: '1',
           metricName: 'Energy Level',
           rating: 8,
-          dateTime: DateTime.now().shiftedByDays(-1),
-          createdAt: DateTime.now(),
+          dateTime: clock.now().shiftedByDays(-1),
+          createdAt: clock.now(),
         ),
         CheckIn(
           id: '2',
           metricName: 'Mood',
           rating: 7,
-          dateTime: DateTime.now(),
-          createdAt: DateTime.now(),
+          dateTime: clock.now(),
+          createdAt: clock.now(),
         ),
       ];
 

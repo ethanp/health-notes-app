@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,7 +33,7 @@ class _ChartToggleHarnessState() extends State<_ChartToggleHarness> {
 }
 
 void main() {
-  final DateTime now = DateTime.now();
+  final DateTime now = clock.now();
 
   testWidgets('shows the current month when older months have activity', (
     tester,

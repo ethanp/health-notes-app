@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/models/condition_entry.dart';
 import 'package:health/ui/condition_appearance.dart';
@@ -5,7 +6,7 @@ import 'package:health/ui/condition_appearance.dart';
 void main() {
   group('ConditionEntry', () {
     test('JSON serialization roundtrip', () {
-      final now = DateTime.now();
+      final now = clock.now();
       final entry = ConditionEntry(
         id: 'e1',
         conditionId: 'c1',
@@ -34,13 +35,13 @@ void main() {
         final entry = ConditionEntry(
           id: 'e1',
           conditionId: 'c1',
-          entryDate: DateTime.now(),
+          entryDate: clock.now(),
           severity: 5,
           phase: phase,
           notes: '',
           linkedCheckInId: 'ch1',
-          createdAt: DateTime.now(),
-          updatedAt: DateTime.now(),
+          createdAt: clock.now(),
+          updatedAt: clock.now(),
         );
 
         final json = entry.toJson();

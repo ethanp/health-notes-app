@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/models/drug_dose.dart';
 import 'package:health/models/drug_name.dart';
@@ -11,7 +12,7 @@ void main() {
     setUp(() {
       testNote = HealthNote(
         id: '1',
-        dateTime: DateTime.now(),
+        dateTime: clock.now(),
         symptomsList: [
           Symptom(majorComponent: 'headache', severityLevel: 5),
           Symptom(majorComponent: 'pain', severityLevel: 7),
@@ -21,7 +22,7 @@ void main() {
           DrugDose(name: const DrugName('ibuprofen'), dosage: 400, unit: 'mg'),
         ],
         notes: 'feeling better after taking medication',
-        createdAt: DateTime.now(),
+        createdAt: clock.now(),
       );
     });
 

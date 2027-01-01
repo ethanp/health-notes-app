@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/models/condition.dart';
@@ -5,7 +6,7 @@ import 'package:health/models/condition.dart';
 void main() {
   group('Condition', () {
     test('JSON serialization roundtrip', () {
-      final now = DateTime.now();
+      final now = clock.now();
       final condition = Condition(
         id: 'c1',
         userId: 'u1',
@@ -54,7 +55,7 @@ void main() {
     });
 
     test('durationDays calculates correctly for active condition', () {
-      final startDate = DateTime.now().shiftedByDays(-5);
+      final startDate = clock.now().shiftedByDays(-5);
       final condition = Condition(
         id: 'c1',
         userId: 'u1',
@@ -111,7 +112,7 @@ void main() {
     });
 
     test('dateRangeCaption omits year for dates in the current year', () {
-      final currentYear = DateTime.now().year;
+      final currentYear = clock.now().year;
       final condition = _condition(
         startDate: DateTime(currentYear, 3, 5),
         endDate: DateTime(currentYear, 3, 12),
@@ -132,7 +133,7 @@ void main() {
     test(
       'dateRangeCaption adds year only on the prior-year side of a range',
       () {
-        final currentYear = DateTime.now().year;
+        final currentYear = clock.now().year;
         final priorYear = currentYear - 1;
         final priorSuffix = (priorYear % 100).toString().padLeft(2, '0');
         final condition = _condition(
@@ -145,7 +146,7 @@ void main() {
     );
 
     test('dateRangeCaption for an open-ended condition omits current year', () {
-      final currentYear = DateTime.now().year;
+      final currentYear = clock.now().year;
       final condition = _condition(startDate: DateTime(currentYear, 3, 5));
 
       expect(condition.dateRangeCaption, 'Started Mar 5');

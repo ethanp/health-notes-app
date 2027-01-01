@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/models/health_note.dart';
@@ -17,11 +18,11 @@ void main() {
       final notes = [
         HealthNote(
           id: '1',
-          dateTime: DateTime.now(),
+          dateTime: clock.now(),
           symptomsList: [],
           drugDoses: [],
           notes: '',
-          createdAt: DateTime.now(),
+          createdAt: clock.now(),
         ),
       ];
 
@@ -37,7 +38,7 @@ void main() {
         final notes = [
           HealthNote(
             id: '1',
-            dateTime: DateTime.now(),
+            dateTime: clock.now(),
             symptomsList: [
               Symptom(
                 majorComponent: 'headache',
@@ -52,7 +53,7 @@ void main() {
             ],
             drugDoses: [],
             notes: '',
-            createdAt: DateTime.now(),
+            createdAt: clock.now(),
           ),
         ];
 
@@ -74,7 +75,7 @@ void main() {
       final notes = [
         HealthNote(
           id: '1',
-          dateTime: DateTime.now().shiftedByDays(-1),
+          dateTime: clock.now().shiftedByDays(-1),
           symptomsList: [
             Symptom(
               majorComponent: 'headache',
@@ -84,11 +85,11 @@ void main() {
           ],
           drugDoses: [],
           notes: '',
-          createdAt: DateTime.now().shiftedByDays(-1),
+          createdAt: clock.now().shiftedByDays(-1),
         ),
         HealthNote(
           id: '2',
-          dateTime: DateTime.now(),
+          dateTime: clock.now(),
           symptomsList: [
             Symptom(
               majorComponent: 'headache',
@@ -113,7 +114,7 @@ void main() {
           ],
           drugDoses: [],
           notes: '',
-          createdAt: DateTime.now(),
+          createdAt: clock.now(),
         ),
       ];
 
