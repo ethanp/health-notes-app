@@ -11,7 +11,8 @@ These notes cover only what is specific to Health.
 - Pull to refresh calls `ref.read(syncProvider.notifier).syncAllData()`.
 - `scripts/health_mcp.mjs` is the `health` MCP server: agents read and change
   records with it. Health has no Mac app, so it uses the home server's
-  PostgREST, the API the phone uploads to. Change records with its tools, not
+  PostgREST, the API the phone uploads to, signing in with `.env`'s
+  `POWERSYNC_JWT_SECRET`. Change records with its tools, not
   SQL: they check each value, log it for `undo_change`, and never overwrite a
   newer edit from the phone.
 - `scripts/mcp/health_tables.mjs` says what each table may hold. Change it with

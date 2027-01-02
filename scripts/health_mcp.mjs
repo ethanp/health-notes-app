@@ -8,12 +8,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runStdioMcpServer } from '../../ethan_sync/scripts/stdio_mcp.mjs';
 import { HealthChangeLog } from './mcp/health_change_log.mjs';
-import { HealthPostgrest, healthPostgrestUrls } from './mcp/health_postgrest.mjs';
+import { HealthPostgrest, healthJwtSecret, healthPostgrestUrls } from './mcp/health_postgrest.mjs';
 import { HealthRecords } from './mcp/health_records.mjs';
 import { healthTables } from './mcp/health_tables.mjs';
 
+const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+
 const healthRecords = new HealthRecords({
-  postgrest: new HealthPostgrest(healthPostgrestUrls(join(dirname(fileURLToPath(import.meta.url)), '..'))),
+  postgrest: new HealthPostgrest(healthPostgrestUrls(appRoot), healthJwtSecret(appRoot)),
   changeLog: new HealthChangeLog(join(homedir(), 'Library', 'Application Support', 'health_mcp', 'changes')),
 });
 

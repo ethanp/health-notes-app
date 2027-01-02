@@ -2,12 +2,14 @@
 // Drives HealthRecords against an in-memory stand-in for PostgREST.
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
+import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { HealthChangeLog } from '../scripts/mcp/health_change_log.mjs';
 import { HealthPostgrest } from '../scripts/mcp/health_postgrest.mjs';
+import { signReadOnlyToken } from '../../ethan_sync/scripts/sync_token.mjs';
 import { HealthRecords } from '../scripts/mcp/health_records.mjs';
 
 const stored = '2026-01-05T09:00:00.000001';
@@ -19,6 +21,18 @@ const note = (id, symptoms, extra = {}) => ({
   drug_doses: '[]', applied_tools: '[]', notes: '', created_at: stored, updated_at: stored, is_deleted: 0, ...extra,
 });
 
+const jwtSecret = 'shh';
+const decodedPart = (part) => JSON.parse(Buffer.from(part, 'base64url').toString());
+
+/** The header and claims of a token signed with Health's secret; fails on any other. */
+function verifiedToken(authorization) {
+  const [header, claims, signature] = authorization.replace(/^Bearer /, '').split('.');
+  assert.equal(signature, createHmac('sha256', jwtSecret).update(`${header}.${claims}`).digest('base64url'));
+  return { header: decodedPart(header), claims: decodedPart(claims) };
+}
+
+let requests;
+let refusesSignIn;
 let tables;
 let server;
 let changeLogDirectory;
@@ -31,9 +45,13 @@ beforeEach(async () => {
     health_tool_categories: [], health_tools: [],
   };
   beforeNextWrite = undefined;
+  requests = [];
+  refusesSignIn = false;
   server = createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const table = url.pathname.slice(1);
+    requests.push({ method: request.method, authorization: request.headers.authorization });
+    if (refusesSignIn) return response.writeHead(401).end();
     let body = '';
     for await (const chunk of request) body += chunk;
     const answer = (rows) => response.end(JSON.stringify(rows));
@@ -57,7 +75,7 @@ beforeEach(async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   changeLogDirectory = mkdtempSync(join(tmpdir(), 'health_mcp_test_'));
   health = new HealthRecords({
-    postgrest: new HealthPostgrest([`http://127.0.0.1:${server.address().port}`]),
+    postgrest: new HealthPostgrest([`http://127.0.0.1:${server.address().port}`], jwtSecret),
     changeLog: new HealthChangeLog(changeLogDirectory),
   });
 });
@@ -168,4 +186,29 @@ test('deleting takes the rows the app takes, and undo brings them back', async (
   await health.delete({ table: 'check_ins', ids: ['ci'] });
   assert.equal(tables.check_ins[0].is_deleted, 1);
   assert.equal(tables.condition_entries[0].is_deleted, 1);
+});
+
+test('every request, reads and writes alike, carries a current token for Health', async () => {
+  tables.health_notes = [note('a', [symptom('panic', '')])];
+  await health.renameSymptom({ from: 'panic', to: 'anxiety' });
+
+  assert.deepEqual([...new Set(requests.map(({ method }) => method))].sort(), ['GET', 'HEAD', 'PATCH']);
+  for (const { authorization } of requests) {
+    const { header, claims } = verifiedToken(authorization);
+    assert.equal(header.kid, 'health-dev-key');
+    assert.equal(claims.role, 'health_with_token');
+    assert.ok(claims.exp > Date.now() / 1000);
+  }
+});
+
+test('a refused sign-in is reported as one, not as a server out of reach', async () => {
+  refusesSignIn = true;
+  await assert.rejects(health.read({ table: 'conditions' }), /refused Health's sign-in \(401\)/);
+});
+
+test("the token another app holds names Health's read-only role and no PowerSync audience", () => {
+  const { claims } = verifiedToken(signReadOnlyToken({ secret: jwtSecret, appName: 'health', heldBy: 'workouts' }));
+  assert.equal(claims.role, 'health_read_only');
+  assert.equal(claims.sub, 'workouts');
+  assert.ok(!('aud' in claims));
 });

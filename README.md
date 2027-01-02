@@ -51,7 +51,9 @@ Health helps you keep track of your health over time. You can:
 
 ### Environment Configuration
 Copy `.env.example` to `.env` and set `POWERSYNC_JWT_SECRET`. The home-server
-hosts live in `../ethan_sync/home_server.env`.
+hosts live in `../ethan_sync/home_server.env`. After changing the secret, sign a
+new read-only token for Workouts with
+`scripts/sign_read_only_token_for_workouts.mjs`.
 
 ## Running on Your iPhone
 
